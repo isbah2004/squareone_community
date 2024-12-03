@@ -40,6 +40,7 @@ dependencies:
   http: ^1.2.2
   get_storage: ^2.1.1
   flutter_svg: ^2.0.16
+  dot_navigation_bar: ^1.0.2
 
 dev_dependencies:
   flutter_test:
