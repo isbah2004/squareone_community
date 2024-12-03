@@ -1,6 +1,12 @@
 import 'package:squareone_community/constants/app_exports.dart';
 
-class DashboardConstants extends ChangeNotifier{
+class DashboardProviders extends ChangeNotifier {
+  int _selectedIndex = 0;
+  int get selectedIndex => _selectedIndex;
+  void changeIndex(int index) {
+    _selectedIndex = index;
+    notifyListeners();
+  }
   List<DotNavigationBarItem> bottomBarItem = [
     DotNavigationBarItem(
       icon: const Icon(Icons.discount),
@@ -23,9 +29,9 @@ class DashboardConstants extends ChangeNotifier{
       selectedColor: AppTheme.red,
     ),
   ];
-   final List<Widget> dashboardTabs = [
+  final List<Widget> dashboardTabs = [
     const DiscountTab(),
-    const FoodTab(),
+    const FoodDiscountTab(),
     const EventsTab(),
     const SupportTab(),
     const ProfileTab(),

@@ -1,7 +1,9 @@
 import 'package:squareone_community/constants/app_exports.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MultiProvider(providers: [
+    ChangeNotifierProvider(create: (context) => DashboardProviders())
+  ], child: const MyApp()));
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: AppTheme.transparent,
@@ -19,7 +21,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'SquareOne Community',
       theme: AppTheme.lightTheme,
-      home: DashboardScreen(),
+      home: const DashboardScreen(),
     );
   }
 }

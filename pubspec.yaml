@@ -41,6 +41,7 @@ dependencies:
   get_storage: ^2.1.1
   flutter_svg: ^2.0.16
   dot_navigation_bar: ^1.0.2
+  carousel_slider: ^5.0.0
 
 dev_dependencies:
   flutter_test:

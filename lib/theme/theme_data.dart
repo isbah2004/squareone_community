@@ -74,8 +74,8 @@ class AppTheme {
       secondary: grey,
       onPrimary: white,
       tertiary: darkGrey,
-      inversePrimary: darkGrey,
-      brightness: Brightness.dark,
+      inversePrimary: lightGrey,
+      brightness: Brightness.light,
     ),
   );
   // static ThemeData darkTheme = ThemeData(

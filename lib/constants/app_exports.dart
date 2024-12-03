@@ -16,4 +16,11 @@ export 'package:squareone_community/screens/dashboard/dashboard_screen.dart';
 export 'package:squareone_community/screens/dashboard/dashboard_provider.dart';
 export 'package:squareone_community/screens/dashboard/tabs/discount/discount_tab.dart';
 export 'package:squareone_community/screens/dashboard/tabs/events/event_tab.dart';
+export 'package:carousel_slider/carousel_slider.dart';
+export 'package:squareone_community/screens/dashboard/tabs/fooddiscount/food_discount_tab.dart';
+export 'package:squareone_community/screens/dashboard/tabs/profile/profile_tab.dart';
+export 'package:squareone_community/screens/dashboard/tabs/support/support_tab.dart';
+export 'package:squareone_community/screens/dashboard/tabs/discount/components/carousel.dart';
+export 'dart:async';
 
+export 'package:squareone_community/screens/dashboard/tabs/discount/components/brand_list.dart';
