@@ -1,4 +1,3 @@
-
 import 'package:squareone_community/constants/app_exports.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -27,7 +26,7 @@ class _LoginScreenState extends State<LoginScreen> {
             scrollDirection: Axis.vertical,
             child: Column(
               children: [
-                const ButtonBack(),
+
                 Padding(padding: EdgeInsets.only(top: context.height / 8)),
                 Center(
                   child: Image.asset(
@@ -67,16 +66,22 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(
                   height: 50,
                 ),
-                Container(
-                  alignment: Alignment.center,
-                  height: 60,
-                  width: context.width,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: Theme.of(context).colorScheme.primary),
-                  child: Text(
-                    'LOGIN',
-                    style: AppTheme.whiteText(fontSize: 20, isBold: true),
+                InkWell(
+                     onTap: (){
+                    // Navigate to dashboard
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const DashboardScreen()));
+                  },
+                  child: Container(
+                    alignment: Alignment.center,
+                    height: 60,
+                    width: context.width,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Theme.of(context).colorScheme.primary),
+                    child: Text(
+                      'LOGIN',
+                      style: AppTheme.whiteText(fontSize: 20, isBold: true),
+                    ),
                   ),
                 ),
                 const SizedBox(
@@ -84,7 +89,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 GestureDetector(
                   onTap: () {
-                   Navigator.push(context, MaterialPageRoute(builder: (context) => SignupScreen()));
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const SignupScreen()));
                   },
                   child: Text(
                     "Don't have an account? Sign Up",

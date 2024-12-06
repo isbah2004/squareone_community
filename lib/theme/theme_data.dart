@@ -13,7 +13,7 @@ class AppTheme {
     double? fontSize,
     bool? isBold,
   }) {
-    return GoogleFonts.roboto(
+    return GoogleFonts.montserrat(
       fontSize: fontSize ?? 18,
       fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
       color: green,
@@ -25,7 +25,7 @@ class AppTheme {
     double? fontSize,
     bool? isBold,
   }) {
-    return GoogleFonts.roboto(
+    return GoogleFonts.montserrat(
       fontSize: fontSize ?? 18,
       fontWeight: isBold ?? false ? FontWeight.w600 : FontWeight.normal,
       color: Theme.of(context).colorScheme.tertiary,
@@ -36,7 +36,7 @@ class AppTheme {
     double? fontSize,
     bool? isBold,
   }) {
-    return GoogleFonts.roboto(
+    return GoogleFonts.montserrat(
       fontSize: fontSize ?? 18,
       fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
       color: white,
@@ -47,7 +47,7 @@ class AppTheme {
     double? fontSize,
     bool? isBold,
   }) {
-    return GoogleFonts.roboto(
+    return GoogleFonts.montserrat(
       fontSize: fontSize ?? 18,
       fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
       color: red,
@@ -59,7 +59,7 @@ class AppTheme {
     double? fontSize,
     bool? isBold,
   }) {
-    return GoogleFonts.roboto(
+    return GoogleFonts.montserrat(
       fontSize: fontSize ?? 18,
       fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
       color: Theme.of(context).colorScheme.tertiary,
@@ -69,7 +69,7 @@ class AppTheme {
   static ThemeData lightTheme = ThemeData(
     iconTheme: const IconThemeData(color: red),
     colorScheme: const ColorScheme.light(
-    surface: white,
+      surface: white,
       primary: red,
       secondary: grey,
       onPrimary: white,

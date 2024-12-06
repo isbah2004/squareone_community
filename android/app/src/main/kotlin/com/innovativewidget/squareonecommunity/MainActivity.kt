@@ -1,4 +1,4 @@
-package com.example.squareone_community
+package com.innovativewidget.squareonecommunity
 
 import io.flutter.embedding.android.FlutterActivity
 

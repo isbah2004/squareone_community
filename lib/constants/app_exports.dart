@@ -9,7 +9,7 @@ export 'package:squareone_community/screens/authscreens/login/login_screen.dart'
 export 'package:flutter/services.dart';
 export 'package:squareone_community/theme/theme_data.dart';
 export 'package:squareone_community/components/common/button_back.dart';
-export 'package:squareone_community/components/reusable_text_field.dart';
+export 'package:squareone_community/components/textfields/reusable_text_field.dart';
 export 'package:dot_navigation_bar/dot_navigation_bar.dart';
 export 'package:squareone_community/screens/authscreens/signup/signup_screen.dart';
 export 'package:squareone_community/screens/dashboard/dashboard_screen.dart';
@@ -22,5 +22,7 @@ export 'package:squareone_community/screens/dashboard/tabs/profile/profile_tab.d
 export 'package:squareone_community/screens/dashboard/tabs/support/support_tab.dart';
 export 'package:squareone_community/screens/dashboard/tabs/discount/components/carousel.dart';
 export 'dart:async';
-
+export 'package:squareone_community/components/dashboard/discount_card.dart';
 export 'package:squareone_community/screens/dashboard/tabs/discount/components/brand_list.dart';
+export 'package:lottie/lottie.dart';
+export 'package:squareone_community/screens/splashscreen/splash_screen.dart';

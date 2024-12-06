@@ -53,8 +53,9 @@ class ReusableTextField extends StatelessWidget {
           focusNode: focusNode,
           cursorColor: AppTheme.red,
           decoration: InputDecoration(
-            hintStyle: GoogleFonts.roboto(),
+            hintStyle: AppTheme.darkText(context: context),
             hintText: hintText,
+            
             prefixIcon: prefix,
             suffixIcon: suffix,
           ),

@@ -1,14 +1,15 @@
 import 'package:squareone_community/constants/app_exports.dart';
-
 void main() {
   runApp(MultiProvider(providers: [
-    ChangeNotifierProvider(create: (context) => DashboardProviders())
+    ChangeNotifierProvider(
+      create: (context) => DashboardProviders(),
+    )
   ], child: const MyApp()));
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: AppTheme.transparent,
-      statusBarIconBrightness: Brightness.dark,
-      statusBarBrightness: Brightness.dark,
+      statusBarIconBrightness: Brightness.light,
+      statusBarBrightness: Brightness.light,
     ),
   );
 }
@@ -21,7 +22,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'SquareOne Community',
       theme: AppTheme.lightTheme,
-      home: const DashboardScreen(),
+      home: const SplashScreen(),
     );
   }
 }

@@ -26,7 +26,6 @@ class _SignupScreenState extends State<SignupScreen> {
             scrollDirection: Axis.vertical,
             child: Column(
               children: [
-                const ButtonBack(),
                 const SizedBox(
                   height: 30,
                 ),
@@ -65,16 +64,22 @@ class _SignupScreenState extends State<SignupScreen> {
                 const SizedBox(
                   height: 50,
                 ),
-                Container(
-                  alignment: Alignment.center,
-                  height: 60,
-                  width: context.width,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: Theme.of(context).colorScheme.primary),
-                  child: Text(
-                    'REGISTER',
-                    style: AppTheme.whiteText(fontSize: 20, isBold: true),
+                InkWell(
+                  onTap: (){
+                    // Navigate to dashboard
+                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const DashboardScreen()));
+                  },
+                  child: Container(
+                    alignment: Alignment.center,
+                    height: 60,
+                    width: context.width,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Theme.of(context).colorScheme.primary),
+                    child: Text(
+                      'REGISTER',
+                      style: AppTheme.whiteText(fontSize: 20, isBold: true),
+                    ),
                   ),
                 ),
                 const SizedBox(
