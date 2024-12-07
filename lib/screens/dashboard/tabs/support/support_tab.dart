@@ -50,6 +50,7 @@ class _SupportTabState extends State<SupportTab> {
                   height: 30,
                 ),
                 TextFormField(
+                  
                   maxLines: 5,
                   cursorColor: AppTheme.red,
                   decoration: InputDecoration(

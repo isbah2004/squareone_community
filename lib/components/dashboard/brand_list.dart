@@ -1,7 +1,5 @@
-import 'dart:async';
+import 'package:squareone_community/constants/app_exports.dart';
 import 'dart:developer';
-import 'package:flutter/material.dart';
-
 class BrandList extends StatefulWidget {
   const BrandList({super.key});
 
@@ -66,13 +64,7 @@ class BrandListState extends State<BrandList> {
     });
   }
 
-  void _stopAutoScroll() {
-    _timer.cancel();
-  }
 
-  void _resumeAutoScroll() {
-    _startAutoScroll();
-  }
 
   @override
   void dispose() {
@@ -84,8 +76,7 @@ class BrandListState extends State<BrandList> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTapDown: (_) => _stopAutoScroll(), 
-      onTapCancel: _resumeAutoScroll, 
+    
       child: SizedBox(
         height: 120,
         child: ListView.builder(

@@ -1,101 +1,43 @@
+
 import 'package:squareone_community/constants/app_exports.dart';
 
-class EventsTab extends StatelessWidget {
+class EventsTab extends StatefulWidget {
   const EventsTab({super.key});
 
+  @override
+  State<EventsTab> createState() => _EventsTabState();
+}
+
+class _EventsTabState extends State<EventsTab> {
+  final TextEditingController searchController = TextEditingController();
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-          child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.vertical,
-          child: Column(
-            children: [
-              TextFormField(
-                decoration: InputDecoration(
-                  filled: true,
-                  fillColor: Colors.grey[300],
-                  prefixIcon: const Icon(Icons.search),
-                  hintText: 'Search Discounts',
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide.none,
-                    borderRadius: BorderRadius.circular(20),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.vertical,
+            child: Column(
+              children: [
+                 GreyBgField(controller: searchController,),
+                const SizedBox(
+                  height: 20,
+                ),
+                CarouselExample(),
+                Column(
+                  children: List.generate(
+                    5,
+                    (index) {
+                      return const DiscountCard(imagePath: 'https://images.unsplash.com/photo-1513623935135-c896b59073c1?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8ZXZlbnR8ZW58MHwwfDB8fHww', discount: 25, title: 'Zellburry', location: 'At SquareOne',category: 'Clothing',); },
                   ),
-                ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              CarouselExample(),
-              Column(
-                children: List.generate(
-                  5,
-                  (index) {
-                    return Container(
-                      margin: const EdgeInsets.symmetric(vertical: 15),
-                      height: context.height / 6,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.inversePrimary,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      width: context.width,
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: context.width / 1.8,
-                            child: ClipRRect(
-                              borderRadius: const BorderRadius.only(
-                                  topLeft: Radius.circular(10),
-                                  bottomLeft: Radius.circular(10)),
-                              child: Image.network(
-                                'https://images.unsplash.com/photo-1513623935135-c896b59073c1?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8ZXZlbnR8ZW58MHwwfDB8fHww',
-                                fit: BoxFit.fill,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(
-                            width: 15,
-                          ),
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Flat',
-                                style: AppTheme.darkText(
-                                    fontSize: 21,
-                                    context: context,
-                                    isBold: true),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                '25%',
-                                style: AppTheme.redText(
-                                    isBold: true, fontSize: 35),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                'off',
-                                style: AppTheme.darkText(
-                                  context: context,
-                                  isBold: true,
-                                  fontSize: 21,
-                                ),
-                              ),
-                            ],
-                          )
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              )
-            ],
-          ),
-        ),
-      )),
+                )
+              ],
+            ),
+          )),
     );
   }
 }

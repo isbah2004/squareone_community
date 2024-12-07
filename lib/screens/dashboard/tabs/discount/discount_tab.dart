@@ -10,34 +10,28 @@ class DiscountTab extends StatefulWidget {
 class _DiscountTabState extends State<DiscountTab> {
   final TextEditingController searchController = TextEditingController();
   @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.vertical,
-            child: Column(
-              children: [
-                TextFormField(
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: Colors.grey[300],
-                    prefixIcon: const Icon(Icons.search),
-                    hintText: 'Search Discounts',
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide.none,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                CarouselExample(),
-                const SizedBox(height: 20),
-                Row(
+        child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: Column(
+            children: [
+               GreyBgField(controller: searchController,),
+              const SizedBox(
+                height: 20,
+              ),
+              CarouselExample(),
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
@@ -72,115 +66,32 @@ class _DiscountTabState extends State<DiscountTab> {
                     ),
                   ],
                 ),
-                const BrandList(),
-                Align(
-                  alignment: Alignment.centerLeft,
+              ),
+              const BrandList(),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 15),
                   child: Text(
                     'Recommended Discounts',
                     style: AppTheme.darkText(context: context, isBold: true),
                   ),
                 ),
-                Column(
-                  children: List.generate(
-                    2,
-                    (index) {
-                      return Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.symmetric(vertical: 15),
-                            height: context.height / 6,
-                            decoration: BoxDecoration(
-                              color:
-                                  Theme.of(context).colorScheme.inversePrimary,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            width: context.width,
-                            child: Row(
-                              children: [
-                                SizedBox(
-                                  width: context.width / 1.8,
-                                  child: ClipRRect(
-                                    borderRadius: const BorderRadius.only(
-                                        topLeft: Radius.circular(10),
-                                        bottomLeft: Radius.circular(10)),
-                                    child: Image.network(
-                                      'https://images.unsplash.com/photo-1506915925765-ed31516b9080?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cGVyZnVtZXxlbnwwfDB8MHx8fDA%3D',
-                                      fit: BoxFit.fill,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(
-                                  width: 5,
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(10),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        textAlign: TextAlign.end,
-                                        'FLAT',
-                                        style: AppTheme.darkText(
-                                            fontSize: 12,
-                                            context: context,
-                                            isBold: true),
-                                      ),
-                                      Text(
-                                        textAlign: TextAlign.start,
-                                        '25%',
-                                        style: AppTheme.redText(
-                                            isBold: true, fontSize: 27),
-                                      ),
-                                      Text(
-                                        'OFF',
-                                        style: AppTheme.darkText(
-                                          fontSize: 12,
-                                          context: context,
-                                          isBold: true,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'KFC',
-                                style: AppTheme.darkText(
-                                    context: context,
-                                    isBold: true,
-                                    fontSize: 14),
-                              ),
-                              Text(
-                                'At SquareOne',
-                                style: AppTheme.redText(
-                                    isBold: true, fontSize: 14),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 5,
-                          ),
-                          Container(
-                            margin: const EdgeInsets.only(top: 2),
-                            height: 3,
-                            width: context.width,
-                            color: const Color.fromARGB(79, 117, 117, 117),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                )
-              ],
-            ),
+              ),
+              Column(
+                children: List.generate(
+                  2,
+                  (index) {
+                    return const DiscountCard(
+                        imagePath:
+                            'https://images.unsplash.com/photo-1506915925765-ed31516b9080?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cGVyZnVtZXxlbnwwfDB8MHx8fDA%3D',
+                        discount: 25,
+                        title: 'KFC',
+                        location: 'At SquareOne', category: 'Food and Beverages',);
+                  },
+                ),
+              )
+            ],
           ),
         ),
       ),

@@ -13,7 +13,7 @@ class AppTheme {
     double? fontSize,
     bool? isBold,
   }) {
-    return GoogleFonts.montserrat(
+    return GoogleFonts.poppins(
       fontSize: fontSize ?? 18,
       fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
       color: green,
@@ -25,9 +25,9 @@ class AppTheme {
     double? fontSize,
     bool? isBold,
   }) {
-    return GoogleFonts.montserrat(
+    return GoogleFonts.poppins(
       fontSize: fontSize ?? 18,
-      fontWeight: isBold ?? false ? FontWeight.w600 : FontWeight.normal,
+      fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
       color: Theme.of(context).colorScheme.tertiary,
     );
   }
@@ -36,7 +36,7 @@ class AppTheme {
     double? fontSize,
     bool? isBold,
   }) {
-    return GoogleFonts.montserrat(
+    return GoogleFonts.poppins(
       fontSize: fontSize ?? 18,
       fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
       color: white,
@@ -47,7 +47,7 @@ class AppTheme {
     double? fontSize,
     bool? isBold,
   }) {
-    return GoogleFonts.montserrat(
+    return GoogleFonts.poppins(
       fontSize: fontSize ?? 18,
       fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
       color: red,
@@ -59,7 +59,7 @@ class AppTheme {
     double? fontSize,
     bool? isBold,
   }) {
-    return GoogleFonts.montserrat(
+    return GoogleFonts.poppins(
       fontSize: fontSize ?? 18,
       fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
       color: Theme.of(context).colorScheme.tertiary,
