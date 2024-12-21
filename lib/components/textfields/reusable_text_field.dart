@@ -42,6 +42,7 @@ class ReusableTextField extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         TextFormField(
+          
           inputFormatters: inputFormatters,
           maxLines: maxLines,
           obscureText: obscureText ?? false,
@@ -52,7 +53,7 @@ class ReusableTextField extends StatelessWidget {
           focusNode: focusNode,
           cursorColor: AppTheme.red,
           maxLength: maxLength,
-          decoration: InputDecoration(
+          decoration: InputDecoration(suffixIconColor: Theme.of(context).colorScheme.inversePrimary,  
             hintStyle: AppTheme.darkText(context: context),
             hintText: hintText,
             prefixIcon: prefix,

@@ -57,7 +57,7 @@ class _SupportTabState extends State<SupportTab> {
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    hintStyle: GoogleFonts.roboto(),
+                    hintStyle: GoogleFonts.poppins(),
                     hintText: 'Message',
                   ),
                 ),

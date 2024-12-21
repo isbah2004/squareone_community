@@ -29,6 +29,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             scrollDirection: Axis.vertical,
             child: Column(
               children: [
+                const ButtonBack(),
                 SizedBox(height: context.height / 8),
                 Center(
                   child: Image.asset(
@@ -46,23 +47,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 const SizedBox(height: 30),
                 PrimaryButton(
                   onTap: () {
-                    // Handle reset password logic
+                Navigator.push(context, MaterialPageRoute(builder: (context)=> const OTPReceiverScreen()));
                   },
                   title: 'Send OTP',
                   isLoading: false,
-                ),
-                const SizedBox(height: 20),
-                GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const LoginScreen()));
-                  },
-                  child: Text(
-                    "Back to Login",
-                    style: AppTheme.redText(fontSize: 16),
-                  ),
                 ),
               ],
             ),

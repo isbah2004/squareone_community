@@ -45,12 +45,13 @@ class AppTheme {
 
   static TextStyle redText({
     double? fontSize,
+    required context,
     bool? isBold,
   }) {
     return GoogleFonts.poppins(
       fontSize: fontSize ?? 18,
       fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
-      color: red,
+      color: Theme.of(context).colorScheme.onTertiary,
     );
   }
 
@@ -67,26 +68,35 @@ class AppTheme {
   }
 
   static ThemeData lightTheme = ThemeData(
-    iconTheme: const IconThemeData(color: red),
+    iconTheme: const IconThemeData(color: darkGrey),
     colorScheme: const ColorScheme.light(
+      onSurface: darkGrey, // Light grey for skeleton
       surface: white,
       primary: red,
       secondary: grey,
-      onPrimary: white,
+      onPrimary: Color(0xFFE0E0E0),
       tertiary: darkGrey,
+      onTertiary: red,
+      onSecondary: Color(0xFFFAFAFA),
+      inversePrimary: darkGrey,
+      brightness: Brightness.dark,
+    ),
+    brightness: Brightness.dark,
+  );
+  static ThemeData darkTheme = ThemeData(
+    iconTheme: const IconThemeData(color: lightGrey),
+    colorScheme: ColorScheme.dark(
+      onSurface: lightGrey,
+      surface: const Color.fromARGB(255, 24, 24, 27),
+      primary: red,
+      secondary: Colors.black,
+      tertiary: Colors.grey.shade300,
+      onTertiary: Colors.grey.shade300,
+      onPrimary: Colors.grey.shade900,
+      onSecondary: const Color(0xFF191919),
       inversePrimary: lightGrey,
       brightness: Brightness.light,
     ),
+    brightness: Brightness.light,
   );
-  // static ThemeData darkTheme = ThemeData(
-  //   colorScheme: ColorScheme.dark(
-  //     surface: Colors.grey.shade900,
-  //     primary: green,
-  //     secondary: Colors.black,
-  //     tertiary: const Color(0xFFFFFFFF),
-  //     onPrimary: Colors.grey.shade900,
-  //     inversePrimary: lightGrey,
-  //   brightness: Brightness.light
-  //   ),
-  // );
 }

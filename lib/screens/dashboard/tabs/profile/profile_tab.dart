@@ -30,72 +30,8 @@ class ProfileTab extends StatelessWidget {
                             alignment: Alignment.topRight,
                             child: InkWell(
                               onTap: () {
-                                showModalBottomSheet(
-                                  context: context,
-                                  builder: (BuildContext context) {
-                                    return Container(
-                                      width: context.width,
-                                      decoration: const BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.only(
-                                          topLeft: Radius.circular(20),
-                                          topRight: Radius.circular(20),
-                                        ),
-                                      ),
-                                      height: 200,
-                                      child: Column(
-                                        children: <Widget>[
-                                          SizedBox(
-                                            height: 60,
-                                            child: ListTile(
-                                              leading: const Icon(
-                                                Icons.account_circle,
-                                                color: AppTheme.red,
-                                              ),
-                                              title: const Text('Profile'),
-                                              onTap: () {
-                                                Navigator.pop(context);
-                                              },
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            height: 60,
-                                            child: ListTile(
-                                              leading: const Icon(
-                                                Icons.settings,
-                                                color: AppTheme.red,
-                                              ),
-                                              title: const Text('Settings'),
-                                              onTap: () {
-                                                Navigator.pop(context);
-                                              },
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            height: 60,
-                                            child: ListTile(
-                                              leading: const Icon(
-                                                Icons.logout,
-                                                color: AppTheme.red,
-                                              ),
-                                              title: const Text('Logout'),
-                                              onTap: () {
-                                                Navigator.pushAndRemoveUntil(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            const LoginScreen()),
-                                                    (route) => false);
-                                                Navigator.pop(context);
-                                              },
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                );
-                              },
+                           Scaffold.of(context).openEndDrawer();
+                               },
                               child: const Icon(
                                 Icons.menu,
                                 color: AppTheme.white,
@@ -120,11 +56,29 @@ class ProfileTab extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 15, vertical: 20),
                               child: Align(
-                                  alignment: Alignment.topRight,
+                                alignment: Alignment.topRight,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const ProfileUpdateScreen(
+                                                  initialFullname: 'John Doe',
+                                                  initialWhatsappNumber:
+                                                      '+1234567890',
+                                                  initialDob: '01 January 1990',
+                                                  initialLocation:
+                                                      'New York, USA',
+                                                  initialGender: 'Male',
+                                                )));
+                                  },
                                   child: CircleAvatar(
                                       backgroundColor:
                                           Theme.of(context).colorScheme.primary,
-                                      child: const Icon(Icons.edit))),
+                                      child: const Icon(Icons.edit)),
+                                ),
+                              ),
                             ),
                             Padding(
                               padding: const EdgeInsets.fromLTRB(15, 30, 15, 0),
@@ -134,7 +88,9 @@ class ProfileTab extends StatelessWidget {
                                   const SizedBox(height: 20),
                                   Container(
                                     decoration: BoxDecoration(
-                                      color: Colors.grey.shade50,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSecondary,
                                       borderRadius: BorderRadius.circular(
                                         20,
                                       ),
@@ -157,7 +113,9 @@ class ProfileTab extends StatelessWidget {
                                   const SizedBox(height: 20),
                                   Container(
                                     decoration: BoxDecoration(
-                                      color: Colors.grey.shade50,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSecondary,
                                       borderRadius: BorderRadius.circular(
                                         20,
                                       ),
@@ -180,7 +138,9 @@ class ProfileTab extends StatelessWidget {
                                   const SizedBox(height: 20),
                                   Container(
                                     decoration: BoxDecoration(
-                                      color: Colors.grey.shade50,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSecondary,
                                       borderRadius: BorderRadius.circular(
                                         20,
                                       ),
@@ -203,7 +163,9 @@ class ProfileTab extends StatelessWidget {
                                   const SizedBox(height: 20),
                                   Container(
                                     decoration: BoxDecoration(
-                                      color: Colors.grey.shade50,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSecondary,
                                       borderRadius: BorderRadius.circular(
                                         20,
                                       ),
@@ -226,7 +188,9 @@ class ProfileTab extends StatelessWidget {
                                   const SizedBox(height: 20),
                                   Container(
                                     decoration: BoxDecoration(
-                                      color: Colors.grey.shade50,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSecondary,
                                       borderRadius: BorderRadius.circular(
                                         20,
                                       ),

@@ -38,7 +38,7 @@ class _DiscountTabState extends State<DiscountTab> {
                       height: context.height / 8,
                       width: context.width / 2.25,
                       decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.inversePrimary,
+                        color: Theme.of(context).colorScheme.onPrimary,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: ClipRRect(
@@ -53,7 +53,7 @@ class _DiscountTabState extends State<DiscountTab> {
                       height: context.height / 8,
                       width: context.width / 2.25,
                       decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.inversePrimary,
+                        color: Theme.of(context).colorScheme.onPrimary,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: ClipRRect(
@@ -67,7 +67,7 @@ class _DiscountTabState extends State<DiscountTab> {
                   ],
                 ),
               ),
-              const BrandList(),
+               BrandList(),
               Align(
                 alignment: Alignment.centerLeft,
                 child: Padding(

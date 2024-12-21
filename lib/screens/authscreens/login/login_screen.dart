@@ -8,11 +8,18 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController emailController = TextEditingController();
+  final TextEditingController phoneController =
+      TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  final FocusNode phoneFocusNode = FocusNode();
+  final FocusNode passwordFocusNode = FocusNode();
+
   @override
   void dispose() {
-    emailController.dispose();
+    phoneController.dispose();
+    passwordController.dispose();
+    phoneFocusNode.dispose();
+    passwordFocusNode.dispose();
     super.dispose();
   }
 
@@ -38,14 +45,16 @@ class _LoginScreenState extends State<LoginScreen> {
                   height: context.height / 12,
                 ),
                 ReusableTextField(
-                    hintText: 'Username',
-                    controller: emailController,
-                    keyboardType: TextInputType.emailAddress),
+                    hintText: 'Phone No',
+                    controller: phoneController,
+                    focusNode: phoneFocusNode,
+                    keyboardType: TextInputType.phone),
                 const SizedBox(
                   height: 30,
                 ),
                 PasswordTextField(
                   controller: passwordController,
+                  focusNode: passwordFocusNode,
                 ),
                 const SizedBox(
                   height: 15,
@@ -54,11 +63,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   alignment: Alignment.centerRight,
                   child: GestureDetector(
                     onTap: () {
-                      // Navigate to reset password screen
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  const ResetPasswordScreen()));
                     },
                     child: Text(
                       'Forgot Password?',
-                      style: AppTheme.redText(fontSize: 16),
+                      style: AppTheme.redText(context:context,fontSize: 16),
                     ),
                   ),
                 ),
@@ -68,7 +81,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(
                   height: 20,
                 ),
-                PrimaryButton(onTap: () {}, title: 'Login', isLoading: false),
+                PrimaryButton(
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const DashboardScreen()));
+                    },
+                    title: 'Login',
+                    isLoading: false),
                 const SizedBox(
                   height: 30,
                 ),
@@ -81,7 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   },
                   child: Text(
                     "Don't have an account? Sign Up",
-                    style: AppTheme.redText(fontSize: 16),
+                    style: AppTheme.redText(fontSize: 16, context: context),
                   ),
                 ),
               ],

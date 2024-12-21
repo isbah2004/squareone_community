@@ -1,43 +1,37 @@
 import 'app_exports.dart';
 
 class Utils {
-  static void handleFocusChange(
-      BuildContext context, FocusNode focusNode, String fieldName) {
-    focusNode.addListener(() {
-      if (!focusNode.hasFocus) {
-        // Perform validation or any other action when the focus is lost
-        if (fieldName == 'email') {
-          // Validate email
-          final email = (focusNode.context as Element).widget.toString();
-          if (!isEmailValid(email)) {
-            showFailureFlushbar(context, 'Invalid email address');
-          }
-        } else if (fieldName == 'password') {
-          // Validate password
-          final password = (focusNode.context as Element).widget.toString();
-          if (!isPasswordValid(password)) {
-            showFailureFlushbar(
-                context, 'Password must be at least 8 characters long');
-          }
-        }
-      }
-    });
-  }
 
-  static void fieldFocusChange(BuildContext context, FocusNode currentFocus,
-      FocusNode nextFocus, String currentFieldName) {
-    handleFocusChange(context, currentFocus, currentFieldName);
+
+  static void fieldFocusChange(BuildContext context, FocusNode currentFocus, FocusNode nextFocus) {
     currentFocus.unfocus();
     FocusScope.of(context).requestFocus(nextFocus);
   }
 
-  static bool isEmailValid(String email) {
-    final RegExp regex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
-    return regex.hasMatch(email);
+ static String? validateEmail(String email) {
+    if (email.isEmpty) {
+      return 'Please enter your email';
+    }
+
+    final RegExp emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
+    if (!emailRegex.hasMatch(email)) {
+      return 'Please enter a valid email';
+    }
+    return null;
   }
 
-  static bool isPasswordValid(String password) {
-    return password.length >= 8;
+ static String? validatePassword(String password) {
+    if (password.isEmpty) return 'Enter your password';
+    if (password.length < 8) return 'At least 8 characters';
+    if (!RegExp(r'[A-Z]').hasMatch(password)) return 'Add an uppercase letter';
+    if (!RegExp(r'[a-z]').hasMatch(password)) return 'Add a lowercase letter';
+    if (!RegExp(r'[0-9]').hasMatch(password)) return 'Add a number';
+
+    if (!RegExp(r'[`~!@#\$%^&*()\-_=\+\[\{\|;:<>?,./"}]').hasMatch(password)) {
+      return 'Add a special character';
+    }
+
+    return null;
   }
 
   static void showSuccessFlushbar(BuildContext context, String message) {

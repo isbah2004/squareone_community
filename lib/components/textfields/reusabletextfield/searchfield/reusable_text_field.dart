@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:squareone_community/constants/app_exports.dart';
 
 class GreyBgField extends StatelessWidget {
   final String? hintText;
   final IconData? prefixIcon;
-  final Color fillColor;
+  final Color? fillColor;
   final int? maxLines;
 
   final Widget? prefix, suffix;
@@ -23,7 +22,7 @@ class GreyBgField extends StatelessWidget {
     super.key,
     this.hintText = 'Search Discounts',
     this.prefixIcon = Icons.search,
-    this.fillColor = const Color(0xFFE0E0E0),
+    this.fillColor ,
     this.maxLines = 1,
     this.prefix,
     this.suffix,
@@ -55,10 +54,12 @@ class GreyBgField extends StatelessWidget {
         inputFormatters: inputFormatters,
         maxLines: maxLines,
         decoration: InputDecoration(
+          prefixIconColor: Theme.of(context).colorScheme.inversePrimary,
           filled: true,
-          fillColor: fillColor,
+          fillColor: fillColor??Theme.of(context).colorScheme.onPrimary,
           prefixIcon: prefix ?? Icon(prefixIcon),
           suffixIcon: suffix,
+          hintStyle: AppTheme.darkText(context: context),
           hintText: hintText,
           contentPadding: padding,
           border: OutlineInputBorder(

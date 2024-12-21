@@ -33,7 +33,7 @@ class CarouselExample extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(horizontal: 5.0),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: Theme.of(context).colorScheme.inversePrimary,
+                  color: Theme.of(context).colorScheme.onPrimary,
                 ),
                 child: ClipRRect(
                     borderRadius: BorderRadius.circular(10),

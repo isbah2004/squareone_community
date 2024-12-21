@@ -72,7 +72,7 @@ class OTPReceiverScreen extends StatelessWidget {
                     otpProvider.isResendEnabled
                         ? "Resend OTP"
                         : "Resend OTP in ${otpProvider.start} seconds",
-                    style: AppTheme.redText(fontSize: 16),
+                    style: AppTheme.redText(fontSize: 16, context: context),
                   ),
                 ),
                 const SizedBox(height: 30),

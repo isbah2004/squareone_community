@@ -22,6 +22,7 @@ export 'package:squareone_community/screens/dashboard/tabs/profile/profile_tab.d
 export 'package:squareone_community/screens/dashboard/tabs/support/support_tab.dart';
 export 'package:squareone_community/components/dashboard/carousel.dart';
 export 'dart:async';
+export 'package:squareone_community/screens/profileupdate/profile_update_screen.dart';
 export 'package:squareone_community/components/dashboard/discount_card.dart';
 export 'package:squareone_community/components/dashboard/brand_list.dart';
 export 'package:lottie/lottie.dart';
@@ -36,3 +37,14 @@ export 'package:squareone_community/components/textfields/reusabledropdown/reusa
 export 'package:squareone_community/screens/authscreens/otpreceiver/otp_receiver_screen.dart';
 export 'package:squareone_community/screens/authscreens/resetpassword/reset_password_screen.dart';
 export 'package:squareone_community/components/textfields/reusabletextfield/searchfield/reusable_text_field.dart';
+export 'package:squareone_community/screens/brandscreen/brand_screen.dart';
+export 'package:auto_scroll_row/auto_scroll_row.dart';
+export 'package:squareone_community/provider/brand_provider.dart';
+export 'package:squareone_community/screens/redeemscreen/redeem_screen.dart';
+export 'package:squareone_community/screens/brandscreen/tabs/brand_discount_tab.dart';
+export 'package:squareone_community/screens/brandscreen/tabs/brand_info_tab.dart';
+export 'package:intl_phone_field/intl_phone_field.dart';
+export 'package:squareone_community/constants/utils.dart';
+export 'package:squareone_community/components/textfields/reusabletextfield/phone_number_field.dart';
+export 'package:get_storage/get_storage.dart';
+export 'package:squareone_community/components/drawers/profile_drawer.dart';
