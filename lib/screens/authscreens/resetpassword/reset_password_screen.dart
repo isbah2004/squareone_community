@@ -42,7 +42,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   hintText: 'Whatsapp Number',
                   controller: emailController,
                   focusNode: emailFocusNode,
-                  keyboardType: TextInputType.emailAddress,
+                  keyboardType: TextInputType.emailAddress, enabled: true,
                 ),
                 const SizedBox(height: 30),
                 PrimaryButton(

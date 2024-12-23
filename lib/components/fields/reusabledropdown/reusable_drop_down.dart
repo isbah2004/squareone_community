@@ -5,8 +5,9 @@ class ReusableDropdownField extends StatelessWidget {
   final String? value;
   final List<String> items;
   final String? Function(String?)? validator;
-  final FocusNode focusNode;
+  final FocusNode? focusNode;
   final void Function(String?)? onChanged;
+  final bool enabled;
 
   const ReusableDropdownField({
     super.key,
@@ -15,7 +16,8 @@ class ReusableDropdownField extends StatelessWidget {
     required this.items,
     this.onChanged,
     this.validator,
-    required this.focusNode,
+    this.focusNode,
+    required this.enabled ,
   });
 
   @override
@@ -29,6 +31,7 @@ class ReusableDropdownField extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         DropdownButtonFormField<String>(
+          
           style: AppTheme.darkText(context: context),
           validator: validator,
           focusNode: focusNode,
@@ -46,8 +49,7 @@ class ReusableDropdownField extends StatelessWidget {
           }).toList(),
           onChanged: onChanged,
           icon: Padding(
-            padding: const EdgeInsets.only(
-                right: 14.0), // Adjust the value as needed
+            padding: const EdgeInsets.only(right: 14.0),
             child: Icon(Icons.arrow_drop_down,
                 color: Theme.of(context).colorScheme.tertiary),
           ),

@@ -43,6 +43,7 @@ class _SupportTabState extends State<SupportTab> {
                   height: context.height / 12,
                 ),
                 ReusableTextField(
+                  enabled: true,
                     hintText: 'Title',
                     controller: usernameController,
                     keyboardType: TextInputType.text),

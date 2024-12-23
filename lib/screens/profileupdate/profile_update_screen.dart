@@ -84,7 +84,7 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
                   ),
                 ),
                 const SizedBox(height: 50),
-                VisibleTextField(
+                VisibleTextField(enabled: true,
                   hintText: 'Username',
                   controller: fullnameController,
                   focusNode: fullnameFocusNode,
@@ -94,6 +94,7 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
                   height: 30,
                 ),
                 VisibleTextField(
+                  enabled: true,
                   hintText: 'Whatsapp Number',
                   controller: whatsappNumberController,
                   focusNode: whatsappNumberFocusNode,
@@ -114,12 +115,11 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
                     if (pickedDate != null) {
                       dobController.text =
                           "${pickedDate.day}/${pickedDate.month}/${pickedDate.year}";
-                      Provider.of<SignupProvider>(context, listen: false)
-                          .setDob(dobController.text);
+                     
                     }
                   },
                   child: AbsorbPointer(
-                    child: VisibleTextField(
+                    child: VisibleTextField(enabled: true,
                       suffix: const Icon(Icons.arrow_drop_down),
                       hintText: 'Date of Birth',
                       controller: dobController,
@@ -132,16 +132,14 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
                   height: 30,
                 ),
                 // Location Field
-                Consumer<SignupProvider>(
+                Consumer(
                   builder: (context, signupProvider, child) {
-                    return ReusableDropdownField(
+                    return ReusableDropdownField(enabled: true,
                       hintText: 'Location',
-                      value: signupProvider.location.isEmpty
-                          ? null
-                          : signupProvider.location,
-                      items: AuthConstants.areas,
+                      value: '',
+                      items: const [],
                       onChanged: (String? newValue) {
-                        signupProvider.setLocation(newValue!);
+                       
                       },
                       focusNode: locationFocusNode,
                     );
@@ -151,20 +149,14 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
                   height: 30,
                 ),
                 // Gender Field
-                Consumer<SignupProvider>(
-                  builder: (context, signupProvider, child) {
-                    return ReusableDropdownField(
-                      hintText: 'Gender',
-                      value: signupProvider.gender.isEmpty
-                          ? null
-                          : signupProvider.gender,
-                      items: const ['Male', 'Female'],
-                      onChanged: (String? newValue) {
-                        signupProvider.setGender(newValue!);
-                      },
-                      focusNode: genderFocusNode,
-                    );
+                ReusableDropdownField(enabled: true,
+                  hintText: 'Gender',
+                  value: '',
+                  items: const ['Male', 'Female'],
+                  onChanged: (String? newValue) {
+                   
                   },
+                  focusNode: genderFocusNode,
                 ),
                 const SizedBox(
                   height: 30,

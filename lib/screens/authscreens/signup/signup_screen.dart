@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:squareone_community/constants/app_exports.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -10,15 +12,15 @@ class SignupScreen extends StatefulWidget {
 class _SignupScreenState extends State<SignupScreen> {
   final TextEditingController fullnameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController whatsappNumberController = TextEditingController();
+  final TextEditingController whatsappNumberController =
+      TextEditingController();
   final TextEditingController dobController = TextEditingController();
-
+  final TextEditingController emailController = TextEditingController();
   final FocusNode fullnameFocusNode = FocusNode();
   final FocusNode passwordFocusNode = FocusNode();
   final FocusNode whatsappNumberFocusNode = FocusNode();
-  final FocusNode dobFocusNode = FocusNode();
-  final FocusNode locationFocusNode = FocusNode();
-  final FocusNode genderFocusNode = FocusNode();
+
+  final FocusNode emailFocusNode = FocusNode();
 
   final _formKey = GlobalKey<FormState>();
 
@@ -28,31 +30,29 @@ class _SignupScreenState extends State<SignupScreen> {
     passwordController.dispose();
     whatsappNumberController.dispose();
     dobController.dispose();
+    emailController.dispose();
+    emailFocusNode.dispose();
 
     fullnameFocusNode.dispose();
     passwordFocusNode.dispose();
     whatsappNumberFocusNode.dispose();
-    dobFocusNode.dispose();
-    locationFocusNode.dispose();
-    genderFocusNode.dispose();
-
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => SignupProvider(),
-      child: Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.vertical,
-              child: Form(
-                key: _formKey,
-                child: Column(
+    return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.vertical,
+            child: Form(
+              key: _formKey,
+              child:
+                  Consumer<SignUpProvider>(builder: (context, provider, child) {
+                return Column(
                   children: [
                     const ButtonBack(),
                     const SizedBox(
@@ -66,28 +66,44 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                     const SizedBox(height: 50),
                     VisibleTextField(
+                      enabled: !provider.loading,
                       onFieldSubmitted: (value) {
-                        Utils.fieldFocusChange(context, fullnameFocusNode, passwordFocusNode);
+                        Utils.fieldFocusChange(
+                            context, fullnameFocusNode, emailFocusNode);
                       },
                       hintText: 'Username',
                       controller: fullnameController,
                       focusNode: fullnameFocusNode,
                       keyboardType: TextInputType.name,
-                      validator: (value) {
-                        return Utils.validateEmail(value!);
+                    ),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    VisibleTextField(
+                      enabled: !provider.loading,
+                      validator: (p0){
+                        return Utils.validateEmail(p0!);
                       },
+                      onFieldSubmitted: (value) {
+                        Utils.fieldFocusChange(
+                            context, emailFocusNode, passwordFocusNode);
+                      },
+                      hintText: 'Email',
+                      controller: emailController,
+                      focusNode: emailFocusNode,
+                      keyboardType: TextInputType.emailAddress,
                     ),
                     const SizedBox(
                       height: 30,
                     ),
                     PasswordTextField(
-                      onFieldSubmitted: (value) {
-                        Utils.fieldFocusChange(context, passwordFocusNode, dobFocusNode);
-                      },
-                     
+                      enabled: !provider.loading,
                       controller: passwordController,
                       focusNode: passwordFocusNode,
-                     
+                      onFieldSubmitted: (p0){
+                        Utils.fieldFocusChange(
+                            context, passwordFocusNode, whatsappNumberFocusNode);
+                      },
                       validator: (value) {
                         return Utils.validatePassword(value!);
                       },
@@ -95,7 +111,19 @@ class _SignupScreenState extends State<SignupScreen> {
                     const SizedBox(
                       height: 30,
                     ),
-                    // Date of Birth Field
+                    PhoneNumberField(
+                      enabled: !provider.loading,
+                      hintText: 'Whatsapp Number',
+                      controller: whatsappNumberController,
+                      focusNode: whatsappNumberFocusNode,
+                      onFieldSubmitted: (value) {
+                        log(whatsappNumberController.text.toString());
+                      },
+                    ),
+              SizedBox(
+                      height: provider.loading ? 30:0,
+                    ),
+
                     GestureDetector(
                       onTap: () async {
                         DateTime? pickedDate = await showDatePicker(
@@ -106,9 +134,8 @@ class _SignupScreenState extends State<SignupScreen> {
                         );
                         if (pickedDate != null) {
                           dobController.text =
-                              "${pickedDate.day}/${pickedDate.month}/${pickedDate.year}";
-                          Provider.of<SignupProvider>(context, listen: false)
-                              .setDob(dobController.text);
+                              "${pickedDate.day}-${pickedDate.month}-${pickedDate.year}";
+                          provider.dateOfBirth = dobController.text;
                         }
                       },
                       child: AbsorbPointer(
@@ -116,83 +143,68 @@ class _SignupScreenState extends State<SignupScreen> {
                           suffix: const Icon(Icons.arrow_drop_down),
                           hintText: 'Date of Birth',
                           controller: dobController,
-                          focusNode: dobFocusNode,
                           keyboardType: TextInputType.datetime,
-                          onFieldSubmitted: (p0){
-                            Utils.fieldFocusChange(context, dobFocusNode, whatsappNumberFocusNode);
-                          },
+                          onFieldSubmitted: (p0) {},
+                          enabled: !provider.loading,
                         ),
                       ),
-                    ), const SizedBox(
-                      height: 30,
-                    ), PhoneNumberField(
-                      hintText: 'Whatsapp Number',
-                      controller: whatsappNumberController,
-                      focusNode: whatsappNumberFocusNode,
-                      onFieldSubmitted: (value) {
-                       
-                      },
                     ),
-                   
-                   
-                    // Location Field
-                    Consumer<SignupProvider>(
-                      builder: (context, signupProvider, child) {
-                        return ReusableDropdownField(
-                       
-                          hintText: 'Location',
-                          value: signupProvider.location.isEmpty
-                              ? null
-                              : signupProvider.location,
-                          items: AuthConstants.areas,
-                          onChanged: (String? newValue) {
-                            signupProvider.setLocation(newValue!);
-                          },
-                          focusNode: locationFocusNode,
-                        );
+                    const SizedBox(
+                      height: 30,
+                    ),
+
+                    ReusableDropdownField(
+                      hintText: 'Location',
+                      value: provider.location,
+                      items: provider.areas,
+                      onChanged: (String? newValue) {
+                        provider.location = newValue!;
                       },
+                      enabled: !provider.loading,
                     ),
                     const SizedBox(
                       height: 30,
                     ),
                     // Gender Field
-                    Consumer<SignupProvider>(
-                      builder: (context, signupProvider, child) {
-                        return ReusableDropdownField(
-                          hintText: 'Gender',
-                          value: signupProvider.gender.isEmpty
-                              ? null
-                              : signupProvider.gender,
-                          items: const ['Male', 'Female'],
-                          onChanged: (String? newValue) {
-                            signupProvider.setGender(newValue!);
-                          },
-                          focusNode: genderFocusNode,
-                        );
+                    ReusableDropdownField(
+                      hintText: 'Gender',
+                      value: provider.gender,
+                      items: provider.genders,
+                      onChanged: (String? newValue) {
+                        provider.gender = newValue!;
                       },
+                      enabled: !provider.loading,
                     ),
                     const SizedBox(
                       height: 30,
                     ),
-                   
+
                     PrimaryButton(
                       onTap: () {
                         // if (_formKey.currentState!.validate()) {
                         //   log(whatsappNumberController.text.toString());
                         // }
-                            Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const DashboardScreen()));
+                       if (_formKey.currentState!.validate()) {
+                          provider.register(
+                            fullName: fullnameController.text,
+                            email: emailController.text,
+                            password: passwordController.text,
+                            whatsAppNo: whatsappNumberController.text,
+
+
+                            );
+                          
+                        }
                       },
                       title: 'Register',
-                      isLoading: false,
+                      isLoading: provider.loading,
                     ),
                     const SizedBox(
                       height: 20,
                     ),
                     GestureDetector(
                       onTap: () {
+                       
                         Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -200,12 +212,12 @@ class _SignupScreenState extends State<SignupScreen> {
                       },
                       child: Text(
                         "Already have an Account? Login",
-                        style: AppTheme.redText(context: context,fontSize: 16),
+                        style: AppTheme.redText(context: context, fontSize: 16),
                       ),
                     ),
                   ],
-                ),
-              ),
+                );
+              }),
             ),
           ),
         ),

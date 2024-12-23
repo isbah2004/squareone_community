@@ -9,7 +9,7 @@ class PasswordTextField extends StatefulWidget {
   final void Function(String)? onFieldSubmitted;
   final List<TextInputFormatter>? inputFormatters;
   final EdgeInsetsGeometry? margin, padding;
-
+ final bool enabled;
   const PasswordTextField({
     super.key,
     this.initialObscureText = true,
@@ -19,7 +19,7 @@ class PasswordTextField extends StatefulWidget {
     this.onFieldSubmitted,
     this.inputFormatters,
     this.margin,
-    this.padding,
+    this.padding, required this.enabled,
   });
 
   @override
@@ -52,7 +52,7 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
           focusNode: widget.focusNode,
           validator: widget.validator,
           onFieldSubmitted: widget.onFieldSubmitted,
-          keyboardType: TextInputType.text,
+          keyboardType: TextInputType.visiblePassword,
           obscureText: value,
           inputFormatters: widget.inputFormatters,
           margin: widget.margin,
@@ -64,7 +64,7 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
             onPressed: () {
               _obscureText.value = !_obscureText.value;
             },
-          ),
+          ), enabled: widget.enabled,
         );
       },
     );

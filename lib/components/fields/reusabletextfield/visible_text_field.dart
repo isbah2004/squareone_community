@@ -14,7 +14,7 @@ class VisibleTextField extends StatelessWidget {
   final int? maxLines;
   final List<TextInputFormatter>? inputFormatters;
   final EdgeInsetsGeometry? margin, padding;
-
+  final bool enabled;
   const VisibleTextField({
     super.key,
     required this.hintText,
@@ -29,7 +29,7 @@ class VisibleTextField extends StatelessWidget {
     this.maxLines = 1,
     this.inputFormatters,
     this.margin,
-    this.padding,
+    this.padding, required this.enabled ,
   });
 
   @override
@@ -37,29 +37,24 @@ class VisibleTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          hintText,
-          style: AppTheme.darkText(context: context, isBold: true),
-        ),
-        const SizedBox(height: 10),
-        TextFormField(
-          inputFormatters: inputFormatters,
-          maxLines: maxLines,
-          obscureText: obscureText ?? false,
-          onFieldSubmitted: onFieldSubmitted,
-          keyboardType: keyboardType,
-          validator: validator,
+        ReusableTextField(
+          enabled: enabled,
+          hintText: hintText,
           controller: controller,
+          keyboardType: keyboardType,
+          prefix: prefix,
+          suffix: suffix,
           focusNode: focusNode,
-          cursorColor: AppTheme.red,
-          decoration: InputDecoration(
-            hintStyle: AppTheme.darkText(context: context),
-            hintText: hintText,
-            prefixIcon: prefix,
-            suffixIcon: suffix,
-          ),
+          validator: validator,
+          onFieldSubmitted: onFieldSubmitted,
+          obscureText: obscureText,
+          maxLines: maxLines,
+          inputFormatters: inputFormatters,
+          margin: margin,
+          padding: padding,
         ),
-      ],
+            ],
+      
     );
   }
 }

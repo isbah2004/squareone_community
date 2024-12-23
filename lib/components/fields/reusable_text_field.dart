@@ -13,7 +13,7 @@ class ReusableTextField extends StatelessWidget {
   final int? maxLength;
   final List<TextInputFormatter>? inputFormatters;
   final EdgeInsetsGeometry? margin, padding;
-
+  final bool enabled ;
   const ReusableTextField(
       {super.key,
       this.prefix,
@@ -29,6 +29,7 @@ class ReusableTextField extends StatelessWidget {
       this.maxLength,
       this.inputFormatters,
       this.margin,
+      required this.enabled,
       this.padding});
   
   @override
@@ -42,6 +43,7 @@ class ReusableTextField extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         TextFormField(
+          enabled: enabled,
           
           inputFormatters: inputFormatters,
           maxLines: maxLines,
@@ -56,6 +58,7 @@ class ReusableTextField extends StatelessWidget {
           decoration: InputDecoration(suffixIconColor: Theme.of(context).colorScheme.inversePrimary,  
             hintStyle: AppTheme.darkText(context: context),
             hintText: hintText,
+          
             prefixIcon: prefix,
             suffixIcon: suffix,
           ),

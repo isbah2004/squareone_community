@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:intl_phone_field/phone_number.dart';
 
@@ -10,7 +8,7 @@ class PhoneNumberField extends StatefulWidget {
   final FutureOr<String?> Function(PhoneNumber?)? validator;
   final void Function(String)? onFieldSubmitted;
   final EdgeInsetsGeometry? margin, padding;
-
+  final bool enabled;
   const PhoneNumberField({
     super.key,
     required this.hintText,
@@ -20,6 +18,7 @@ class PhoneNumberField extends StatefulWidget {
     this.onFieldSubmitted,
     this.margin,
     this.padding,
+   required this.enabled ,
   });
 
   @override
@@ -27,11 +26,8 @@ class PhoneNumberField extends StatefulWidget {
 }
 
 class _PhoneNumberFieldState extends State<PhoneNumberField> {
-  @override
-  void initState() {
-    widget.controller.text = '92';
-    super.initState();
-  }
+ 
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -43,6 +39,8 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
         ),
         const SizedBox(height: 10),
         IntlPhoneField(
+          enabled: widget.enabled,
+          keyboardType: TextInputType.phone,
           controller: widget.controller,
           focusNode: widget.focusNode,
           validator: widget.validator,
@@ -58,15 +56,13 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
             suffixStyle: AppTheme.darkText(context: context),
             floatingLabelStyle: AppTheme.darkText(context: context),
             contentPadding: widget.padding,
-         
-           
           ),
           initialCountryCode: 'PK',
-          onCountryChanged: (code){
-           widget.controller.text = code.dialCode;
+          onCountryChanged: (code) {
+           
           },
           onChanged: (phone) {
-          log(phone.countryCode.toString());
+         
           },
         ),
       ],

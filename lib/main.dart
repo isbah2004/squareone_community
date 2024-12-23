@@ -1,14 +1,15 @@
-import 'dart:convert';
-import 'dart:developer';
-import 'package:http/http.dart' as http;
+
 import 'package:squareone_community/constants/app_exports.dart';
 
-void main() {
+void main()async {
+ WidgetsFlutterBinding.ensureInitialized();
+  await GetStorage.init();
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(create: (context) => DashboardProviders()),
-    ChangeNotifierProvider(create: (context) => SignupProvider()),
     ChangeNotifierProvider(create: (context) => OTPReceiverProvider()),
     ChangeNotifierProvider(create: (context) => BrandProvider()),
+    ChangeNotifierProvider(create: (context)=>SignUpProvider()),
+    ChangeNotifierProvider(create: (context)=>LoginProvider()),
   ], child: const MyApp()));
 }
 
