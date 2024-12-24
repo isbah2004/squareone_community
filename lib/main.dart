@@ -1,15 +1,14 @@
-
 import 'package:squareone_community/constants/app_exports.dart';
-
-void main()async {
- WidgetsFlutterBinding.ensureInitialized();
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(create: (context) => DashboardProviders()),
-    ChangeNotifierProvider(create: (context) => OTPReceiverProvider()),
+    ChangeNotifierProvider(create: (context) => ResetPasswordProvider()),
     ChangeNotifierProvider(create: (context) => BrandProvider()),
-    ChangeNotifierProvider(create: (context)=>SignUpProvider()),
-    ChangeNotifierProvider(create: (context)=>LoginProvider()),
+    ChangeNotifierProvider(create: (context) => SignUpProvider()),
+    ChangeNotifierProvider(create: (context) => LoginProvider()),
+    ChangeNotifierProvider(create: (context) => ProfileProvider()),
   ], child: const MyApp()));
 }
 
@@ -38,7 +37,7 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       title: 'SquareOne Community',
       theme: AppTheme.lightTheme,
-      home: const LoginScreen(),
+      home: const SplashScreen(),
     );
   }
 }

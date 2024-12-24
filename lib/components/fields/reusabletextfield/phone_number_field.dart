@@ -1,5 +1,4 @@
 import 'package:squareone_community/constants/app_exports.dart';
-import 'package:intl_phone_field/phone_number.dart';
 
 class PhoneNumberField extends StatefulWidget {
   final String hintText;
@@ -9,6 +8,8 @@ class PhoneNumberField extends StatefulWidget {
   final void Function(String)? onFieldSubmitted;
   final EdgeInsetsGeometry? margin, padding;
   final bool enabled;
+  final void Function(PhoneNumber)? onChanged;
+
   const PhoneNumberField({
     super.key,
     required this.hintText,
@@ -18,7 +19,7 @@ class PhoneNumberField extends StatefulWidget {
     this.onFieldSubmitted,
     this.margin,
     this.padding,
-   required this.enabled ,
+    required this.enabled, this.onChanged,
   });
 
   @override
@@ -26,46 +27,36 @@ class PhoneNumberField extends StatefulWidget {
 }
 
 class _PhoneNumberFieldState extends State<PhoneNumberField> {
- 
-
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          widget.hintText,
-          style: AppTheme.darkText(context: context, isBold: true),
-        ),
-        const SizedBox(height: 10),
-        IntlPhoneField(
-          enabled: widget.enabled,
-          keyboardType: TextInputType.phone,
-          controller: widget.controller,
-          focusNode: widget.focusNode,
-          validator: widget.validator,
-          onSubmitted: widget.onFieldSubmitted,
-          decoration: InputDecoration(
-            hintStyle: AppTheme.darkText(context: context),
-            hintText: widget.hintText,
-            labelStyle: AppTheme.darkText(context: context),
-            counterStyle: AppTheme.darkText(context: context),
-            errorStyle: AppTheme.darkText(context: context),
-            helperStyle: AppTheme.darkText(context: context),
-            prefixStyle: AppTheme.darkText(context: context),
-            suffixStyle: AppTheme.darkText(context: context),
-            floatingLabelStyle: AppTheme.darkText(context: context),
-            contentPadding: widget.padding,
+    return Padding(
+      padding: widget.margin ?? EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            widget.hintText,
+            style: AppTheme.darkText(context: context, isBold: true),
           ),
-          initialCountryCode: 'PK',
-          onCountryChanged: (code) {
-           
-          },
-          onChanged: (phone) {
-         
-          },
-        ),
-      ],
+          const SizedBox(height: 10),
+          IntlPhoneField(
+            enabled: widget.enabled,
+            keyboardType: TextInputType.phone,
+            controller: widget.controller,
+            focusNode: widget.focusNode,
+            decoration: InputDecoration(
+              hintStyle: AppTheme.darkText(context: context),
+              hintText: widget.hintText,
+              contentPadding: widget.padding,
+            ),
+            initialCountryCode: 'PK',
+            validator: widget.validator,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly], // Add this line
+            onChanged: widget.onChanged,
+            onSubmitted: widget.onFieldSubmitted,
+          ),
+        ],
+      ),
     );
   }
 }

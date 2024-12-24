@@ -5,7 +5,7 @@ class OTPReceiverScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final otpProvider = Provider.of<OTPReceiverProvider>(context);
+    final otpProvider = Provider.of<ResetPasswordProvider>(context);
 
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
@@ -26,39 +26,42 @@ class OTPReceiverScreen extends StatelessWidget {
                 ),
                 SizedBox(height: MediaQuery.of(context).size.height / 10),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(6, (index) {
-                    return Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 5),
-                      width: 50,
-                      height: 60,
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade300,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Center(
-                        child: TextFormField(
-                          onChanged: (value) {
-                            if (value.length == 1) {
-                              FocusScope.of(context).nextFocus();
-                            }
-                          },
-                          textAlign: TextAlign.center,
-                          maxLength: 1,
-                          keyboardType: TextInputType.number,
-                          style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black,
-                          ),
-                          decoration: const InputDecoration(
-                            counterText: "",
-                            border: InputBorder.none,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: List.generate(
+                    6,
+                    (index) {
+                      return Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 0),
+                        width: 50,
+                        height: 60,
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade300,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Center(
+                          child: TextFormField(
+                            onChanged: (value) {
+                              if (value.length == 1) {
+                                FocusScope.of(context).nextFocus();
+                              }
+                            },
+                            textAlign: TextAlign.center,
+                            maxLength: 1,
+                            keyboardType: TextInputType.number,
+                            style: const TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black,
+                            ),
+                            decoration: const InputDecoration(
+                              counterText: "",
+                              border: InputBorder.none,
+                            ),
                           ),
                         ),
-                      ),
-                    );
-                  }),
+                      );
+                    },
+                  ),
                 ),
                 const SizedBox(height: 20),
                 GestureDetector(
@@ -78,55 +81,21 @@ class OTPReceiverScreen extends StatelessWidget {
                 const SizedBox(height: 30),
                 PrimaryButton(
                   onTap: () {
-                    // Handle OTP verification logic here
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const NewPasswordScreen()));
+                    //TODO: Handle OTP verification logic here
                   },
                   title: 'Verify OTP',
                   isLoading: false,
                 ),
                 const SizedBox(height: 20),
-              
               ],
             ),
           ),
         ),
       ),
     );
-  }
-}
-
-class OTPReceiverProvider with ChangeNotifier {
-  final TextEditingController otpController = TextEditingController();
-  final FocusNode otpFocusNode = FocusNode();
-  late Timer _timer;
-  int _start = 60;
-  bool _isResendEnabled = false;
-
-  int get start => _start;
-  bool get isResendEnabled => _isResendEnabled;
-
-  OTPReceiverProvider() {
-    startTimer();
-  }
-
-  void startTimer() {
-    _isResendEnabled = false;
-    _start = 60;
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (_start == 0) {
-        _isResendEnabled = true;
-        _timer.cancel();
-      } else {
-        _start--;
-      }
-      notifyListeners();
-    });
-  }
-
-  @override
-  void dispose() {
-    otpController.dispose();
-    otpFocusNode.dispose();
-    _timer.cancel();
-    super.dispose();
   }
 }

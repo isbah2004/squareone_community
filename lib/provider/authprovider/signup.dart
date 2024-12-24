@@ -3,9 +3,15 @@ import 'dart:developer';
 import 'package:squareone_community/constants/app_exports.dart';
 
 class SignUpProvider with ChangeNotifier {
+    String _phoneCode = '+92';
+  String get phoneCode => _phoneCode;
+  set phoneCode(String value) {
+    _phoneCode = value;
+    notifyListeners();
+  }
   bool _loading = false;
   bool get loading => _loading;
- set loading(bool value) {
+  set loading(bool value) {
     _loading = value;
     notifyListeners();
   }
@@ -17,7 +23,7 @@ class SignUpProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  String _gender = 'Male';
+  String _gender = 'male';
   String get gender => _gender;
   set gender(String value) {
     _gender = value;
@@ -31,89 +37,45 @@ class SignUpProvider with ChangeNotifier {
     notifyListeners();
   }
 
- List<String> genders= ['Male', 'Female'];
-
-    List<String> areas = [
-      
-    "Abdullah Harron Road",
-    "Abul Hassan Isphani Road",
-    "Airport",
-    "Bahadurabad",
-    "Bahria Town Karachi",
-    "Baldia Town",
-    "Buffer Zone 2",
-    "Cantt",
-    "Clifton",
-    "DHA Defence",
-    "Federal B Area",
-    "Gadap Town",
-    "Garden West",
-    "Gulberg Town",
-    "Gulistan e Johar",
-    "Gulshan e iqbal",
-    "Jamshed Road",
-    "Jamshed Town",
-    "Kemari Town",
-    "Korangi",
-    "Landhi",
-    "Landhi 1",
-    "Liaqatabad",
-    "Lyari Town",
-    "M.A Jinnah Road",
-    "Malir",
-    "Mehmoodabad",
-    "Nazimabad",
-    "New Karachi",
-    "North Karachi",
-    "North Karachi Buffer Zone",
-    "North Nazimabad",
-    "Orangi Town",
-    "Saddar Town",
-    "Scheme 33",
-    "Shah Faisal Town",
-    "Shahrah e Faisal",
-    "Sindh Industrial Trading Estate",
-    "Tariq Road",
-    "University Road"
-  ];
 
   void register({
+    required context,
     required String fullName,
     required String email,
     required String whatsAppNo,
     required String password,
-
-    
   }) async {
-    loading =true;
+    loading = true;
+    UserData userData = UserData(
+        profileImage: '',
+        fullName: fullName,
+        email: email,
+        whatsAppNo: _phoneCode+whatsAppNo,
+        password: password,
+        dateOfBirth: dateOfBirth,
+        location: location,
+        gender: gender);
+
     try {
       final Response response =
-          await Api.post(url: Url.signUp, body: {
-      'fullName': fullName,
-      'whatsAppNo': whatsAppNo,
-      'password': password,
-      'dateOfBirth': dateOfBirth.toString(),
-      'location': location,
-      'gender': gender,
-      'profileImage': '',
-      'email': email,
-    });
-      if (response.statusCode == 200) {
-        log(response.body);
+          await Api.post(url: Url.signUp, body: userData.toJson());
+      log(response.statusCode.toString());
+      final String message = jsonDecode(response.body)['message'];
+
+      if (response.statusCode == 201) {
+        Utils.showSuccessFlushbar(context: context, message: message);
+        Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(builder: (context) => const LoginScreen()),
+            (route) => false);
       } else {
-       
-        log(response.body);
-        log('Failed to load profile');
+        Utils.showFailureFlushbar(context: context, message: message);
       }
     } catch (e) {
-      log(e.toString());
+      Utils.showFailureFlushbar(
+          context: context, message: 'An unexpected error occurred');
     } finally {
-      loading =false;
+      loading = false;
     }
   }
-
-
-
-
-
 }

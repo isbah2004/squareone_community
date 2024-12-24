@@ -1,3 +1,5 @@
+
+
 import 'app_exports.dart';
 
 class Utils {
@@ -33,8 +35,14 @@ class Utils {
 
     return null;
   }
+ static String? validatePhoneNumber(PhoneNumber number) {
+    if (!number.isValidNumber()) return 'Invalid phone number';
+   
 
-  static void showSuccessFlushbar(BuildContext context, String message) {
+    return null;
+  }
+
+  static void showSuccessFlushbar({required   BuildContext context,required String message}) {
     Flushbar(
       message: message,
       backgroundColor: Theme.of(context).colorScheme.primary,
@@ -42,7 +50,7 @@ class Utils {
     ).show(context);
   }
 
-  static void showFailureFlushbar(BuildContext context, String message) {
+  static void showFailureFlushbar({required BuildContext context,required String message}) {
     Flushbar(
       message: message,
       backgroundColor: Theme.of(context).colorScheme.error,
@@ -50,7 +58,7 @@ class Utils {
     ).show(context);
   }
 
-  static void showNeutralFlushbar(BuildContext context, String message) {
+  static void showNeutralFlushbar({required BuildContext context,required String message}) {
     Flushbar(
       message: message,
       backgroundColor: Theme.of(context).colorScheme.secondary,

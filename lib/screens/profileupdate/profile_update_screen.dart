@@ -1,8 +1,9 @@
 import 'package:squareone_community/constants/app_exports.dart';
+import 'package:squareone_community/provider/profileprovider/profile.dart';
 
 class ProfileUpdateScreen extends StatefulWidget {
   final String initialFullname;
-  final String initialWhatsappNumber;
+
   final String initialDob;
   final String initialLocation;
   final String initialGender;
@@ -10,7 +11,7 @@ class ProfileUpdateScreen extends StatefulWidget {
   const ProfileUpdateScreen({
     super.key,
     required this.initialFullname,
-    required this.initialWhatsappNumber,
+
     required this.initialDob,
     required this.initialLocation,
     required this.initialGender,
@@ -21,44 +22,28 @@ class ProfileUpdateScreen extends StatefulWidget {
 }
 
 class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
+
+
   late TextEditingController fullnameController;
-  late FocusNode fullnameFocusNode;
-
-  late TextEditingController whatsappNumberController;
-  late FocusNode whatsappNumberFocusNode;
-
   late TextEditingController dobController;
-  late FocusNode dobFocusNode;
-
-  late FocusNode locationFocusNode;
-  late FocusNode genderFocusNode;
+  late TextEditingController locationController;
+  late TextEditingController genderController;
 
   @override
   void initState() {
     super.initState();
     fullnameController = TextEditingController(text: widget.initialFullname);
-    fullnameFocusNode = FocusNode();
-
-    whatsappNumberController = TextEditingController(text: widget.initialWhatsappNumber);
-    whatsappNumberFocusNode = FocusNode();
-
     dobController = TextEditingController(text: widget.initialDob);
-    dobFocusNode = FocusNode();
-
-    locationFocusNode = FocusNode();
-    genderFocusNode = FocusNode();
+    locationController = TextEditingController(text: widget.initialLocation);
+    genderController = TextEditingController(text: widget.initialGender);
   }
 
   @override
   void dispose() {
     fullnameController.dispose();
-    fullnameFocusNode.dispose();
-    whatsappNumberController.dispose();
-    whatsappNumberFocusNode.dispose();
     dobController.dispose();
-    dobFocusNode.dispose();
-    locationFocusNode.dispose();
-    genderFocusNode.dispose();
+    locationController.dispose();
+    genderController.dispose();
     super.dispose();
   }
 
@@ -70,104 +55,107 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SingleChildScrollView(
-            child: Column(
-              children: [
-                const ButtonBack(),
-                const SizedBox(
-                  height: 30,
-                ),
-                Align(
-                  alignment: Alignment.center,
-                  child: Image.asset(
-                    'assets/images/one group lpogo2.png',
-                    height: 120,
-                  ),
-                ),
-                const SizedBox(height: 50),
-                VisibleTextField(enabled: true,
-                  hintText: 'Username',
-                  controller: fullnameController,
-                  focusNode: fullnameFocusNode,
-                  keyboardType: TextInputType.name,
-                ),
-                const SizedBox(
-                  height: 30,
-                ),
-                VisibleTextField(
-                  enabled: true,
-                  hintText: 'Whatsapp Number',
-                  controller: whatsappNumberController,
-                  focusNode: whatsappNumberFocusNode,
-                  keyboardType: TextInputType.phone,
-                ),
-                const SizedBox(
-                  height: 30,
-                ),
-                // Date of Birth Field
-                GestureDetector(
-                  onTap: () async {
-                    DateTime? pickedDate = await showDatePicker(
-                      context: context,
-                      initialDate: DateTime.now(),
-                      firstDate: DateTime(1900),
-                      lastDate: DateTime.now(),
-                    );
-                    if (pickedDate != null) {
-                      dobController.text =
-                          "${pickedDate.day}/${pickedDate.month}/${pickedDate.year}";
-                     
-                    }
-                  },
-                  child: AbsorbPointer(
-                    child: VisibleTextField(enabled: true,
-                      suffix: const Icon(Icons.arrow_drop_down),
-                      hintText: 'Date of Birth',
-                      controller: dobController,
-                      focusNode: dobFocusNode,
-                      keyboardType: TextInputType.datetime,
+            child: Consumer<ProfileProvider>(
+              builder: (context,provider,child) {
+                return Column(
+                  children: [
+                    const ButtonBack(),
+                    const SizedBox(
+                      height: 30,
                     ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 30,
-                ),
-                // Location Field
-                Consumer(
-                  builder: (context, signupProvider, child) {
-                    return ReusableDropdownField(enabled: true,
-                      hintText: 'Location',
-                      value: '',
-                      items: const [],
-                      onChanged: (String? newValue) {
+                    Align(
+                      alignment: Alignment.center,
+                      child: Image.asset(
+                        'assets/images/one group lpogo2.png',
+                        height: 120,
+                      ),
+                    ),
+                    const SizedBox(height: 50),
+                   VisibleTextField(
+                          enabled: !provider.loading,
+                          onFieldSubmitted: (value) {
+                           
+                          },
+                          hintText: 'Username',
+                          controller: fullnameController,
+
+                          keyboardType: TextInputType.name,
+                        ),
+
+                        const SizedBox(
+                          height: 30,
+                        ),
                        
-                      },
-                      focusNode: locationFocusNode,
-                    );
-                  },
-                ),
-                const SizedBox(
-                  height: 30,
-                ),
-                // Gender Field
-                ReusableDropdownField(enabled: true,
-                  hintText: 'Gender',
-                  value: '',
-                  items: const ['Male', 'Female'],
-                  onChanged: (String? newValue) {
-                   
-                  },
-                  focusNode: genderFocusNode,
-                ),
-                const SizedBox(
-                  height: 30,
-                ),
-                 const SizedBox(
-                    height: 30,
-                  ),
-                  PrimaryButton(
-                      onTap: () {}, title: 'Update', isLoading: false),
-                 
-              ],
+
+                
+                        GestureDetector(
+                          onTap: () async {
+                            DateTime? pickedDate = await showDatePicker(
+                              context: context,
+                              initialDate: DateTime.now(),
+                              firstDate: DateTime(1900),
+                              lastDate: DateTime.now(),
+                            );
+                            if (pickedDate != null) {
+                              dobController.text =
+                                  "${pickedDate.day.toString().padLeft(2, '0')}-${pickedDate.month.toString().padLeft(2, '0')}-${pickedDate.year}";
+                              provider.dateOfBirth = dobController.text;
+                            }
+                          },
+                          child: AbsorbPointer(
+                            child: VisibleTextField(
+                              suffix: const Icon(Icons.arrow_drop_down),
+                              hintText: 'Date of Birth',
+                              controller: dobController,
+                              keyboardType: TextInputType.datetime,
+                              onFieldSubmitted: (p0) {},
+                              enabled: !provider.loading,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 30,
+                        ),
+                
+                        ReusableDropdownField(
+                          hintText: 'Location',
+                          value: provider.location,
+                          items: Constants.areas,
+                          onChanged: (String? newValue) {
+                            provider.location = newValue!;
+                          },
+                          enabled: !provider.loading,
+                        ),
+                        const SizedBox(
+                          height: 30,
+                        ),
+                        // Gender Field
+                        ReusableDropdownField(
+                          hintText: 'Gender',
+                          value: provider.gender,
+                          items: Constants.genders,
+                          onChanged: (String? newValue) {
+                            provider.gender = newValue!;
+                          },
+                          enabled: !provider.loading,
+                        ),
+                        const SizedBox(
+                          height: 30,
+                        ),
+                
+                        PrimaryButton(
+                          onTap: () {
+                            // if (_formKey.currentState!.validate()) {
+                            //   log(whatsappNumberController.text.toString());
+                            // }
+                            
+                          },
+                          title: 'Submit',
+                          isLoading: provider.loading,
+                        ),
+                         ],
+                );
+              }
             ),
           ),
         ),

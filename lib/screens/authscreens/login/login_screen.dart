@@ -13,6 +13,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController passwordController = TextEditingController();
   final FocusNode whatsappNumberFocusNode = FocusNode();
   final FocusNode passwordFocusNode = FocusNode();
+  final _formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
@@ -32,9 +33,10 @@ class _LoginScreenState extends State<LoginScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SingleChildScrollView(
             scrollDirection: Axis.vertical,
-            child: Consumer<LoginProvider>(
-              builder: (context,provider,child) {
-                return Column(
+            child: Consumer<LoginProvider>(builder: (context, provider, child) {
+              return Form(
+                key: _formKey,
+                child: Column(
                   children: [
                     Padding(padding: EdgeInsets.only(top: context.height / 8)),
                     Center(
@@ -46,28 +48,29 @@ class _LoginScreenState extends State<LoginScreen> {
                     SizedBox(
                       height: context.height / 12,
                     ),
-                 
-                          PhoneNumberField(
-                            
-                          enabled: !provider.loading,
-                          hintText: 'Whatsapp Number',
-                          controller: whatsappNumberController,
-                          focusNode: whatsappNumberFocusNode,
-                          onFieldSubmitted: (value) {
-                          Utils.fieldFocusChange(context, whatsappNumberFocusNode, passwordFocusNode);
-                          },
-                        ),
-                           
-                    const SizedBox(
-                      height: 30,
+                    PhoneNumberField(
+                     onChanged: (phone){
+                      provider.phoneCode = phone.countryCode;
+                     },
+                      enabled: !provider.loading,
+                      hintText: 'Whatsapp Number',
+                      controller: whatsappNumberController,
+                      focusNode: whatsappNumberFocusNode,
+                      onFieldSubmitted: (value) {  
+                        Utils.fieldFocusChange(
+                            context, whatsappNumberFocusNode, passwordFocusNode);
+                      },
+                    ),
+                    SizedBox(
+                      height: provider.loading ? 30 : 0,
                     ),
                     PasswordTextField(
-                      
                       controller: passwordController,
                       validator: (p0) {
-                      return Utils.validatePassword(p0!);
+                        return Utils.validatePassword(p0!);
                       },
-                      focusNode: passwordFocusNode, enabled: !provider.loading,
+                      focusNode: passwordFocusNode,
+                      enabled: !provider.loading,
                     ),
                     const SizedBox(
                       height: 15,
@@ -84,24 +87,27 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                         child: Text(
                           'Forgot Password?',
-                          style: AppTheme.redText(context:context,fontSize: 16),
+                          style: AppTheme.redText(context: context, fontSize: 16),
                         ),
                       ),
                     ),
                     const SizedBox(
                       height: 50,
                     ),
-                    const SizedBox(
-                      height: 20,
-                    ),
                     PrimaryButton(
                         onTap: () {
-                         provider.login(whatsAppNo: whatsappNumberController.text, password: passwordController.text);
+                          if (_formKey.currentState!.validate()) {
+                         provider.login(context: context,
+                              whatsAppNo: whatsappNumberController.text,
+                              password: passwordController.text); 
+                          }
+                          
                         },
                         title: 'Login',
-                        isLoading: false),
-                     SizedBox(
-                      height: provider.loading?30:0,
+                
+                        isLoading: provider.loading),
+                    const SizedBox(
+                      height: 20,
                     ),
                     GestureDetector(
                       onTap: () {
@@ -116,9 +122,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                   ],
-                );
-              }
-            ),
+                ),
+              );
+            }),
           ),
         ),
       ),

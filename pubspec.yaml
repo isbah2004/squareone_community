@@ -51,6 +51,7 @@ dependencies:
   auto_scroll_row: ^0.0.2
   uuid: ^4.5.1
   intl_phone_field: ^3.2.0
+  firebase_core: ^3.9.0
 
 dev_dependencies:
   flutter_test:

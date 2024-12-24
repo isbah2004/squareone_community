@@ -5,6 +5,15 @@ class ProfileTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    UserData user = DataStore.userProfile!;
+    List<String> values = [
+      user.fullName,
+      user.whatsAppNo,
+      user.dateOfBirth,
+      user.location,
+      user.gender
+    ];
+  List<String> keys=['Username','WhatsApp Number','Date of Birth','Location','Gender'];
     ImageProvider image = const NetworkImage(
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7Qph8rkk_csy9IMEaAcX09DYGp-ayZ_OFEg&s');
     return Stack(
@@ -63,14 +72,13 @@ class ProfileTab extends StatelessWidget {
                                         context,
                                         MaterialPageRoute(
                                             builder: (context) =>
-                                                const ProfileUpdateScreen(
-                                                  initialFullname: 'John Doe',
-                                                  initialWhatsappNumber:
-                                                      '+1234567890',
-                                                  initialDob: '01 January 1990',
+                                                 ProfileUpdateScreen(
+                                                  initialFullname: user.fullName,
+                                                 
+                                                  initialDob: user.dateOfBirth,
                                                   initialLocation:
-                                                      'New York, USA',
-                                                  initialGender: 'Male',
+                                                      user.location,
+                                                  initialGender: user.gender,
                                                 )));
                                   },
                                   child: CircleAvatar(
@@ -85,132 +93,39 @@ class ProfileTab extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
+                                  ...List.generate(keys.length, (index) {
+                                    return   Padding(
+                                      padding: const EdgeInsets.only(bottom: 20),
+                                      child: Container(
+                                      decoration: BoxDecoration(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSecondary,
+                                        borderRadius: BorderRadius.circular(
+                                          20,
+                                        ),
+                                      ),
+                                      
+                                      child: ListTile(
+                                        leading: const Icon(Icons.person,
+                                            color: AppTheme.red),
+                                        title: Text(
+                                          keys[index],
+                                          style: AppTheme.darkText(
+                                              context: context, isBold: true),
+                                        ),
+                                        subtitle: Text(
+                                          values[index],
+                                          style: AppTheme.greyText(
+                                              context: context, fontSize: 14),
+                                        ),
+                                      ),
+                                                                        ),
+                                    );
+                                  
+                                  }),
                                   const SizedBox(height: 20),
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onSecondary,
-                                      borderRadius: BorderRadius.circular(
-                                        20,
-                                      ),
-                                    ),
-                                    child: ListTile(
-                                      leading: const Icon(Icons.person,
-                                          color: AppTheme.red),
-                                      title: Text(
-                                        'Username',
-                                        style: AppTheme.darkText(
-                                            context: context, isBold: true),
-                                      ),
-                                      subtitle: Text(
-                                        'John Doe',
-                                        style: AppTheme.greyText(
-                                            context: context, fontSize: 14),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 20),
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onSecondary,
-                                      borderRadius: BorderRadius.circular(
-                                        20,
-                                      ),
-                                    ),
-                                    child: ListTile(
-                                      leading: const Icon(Icons.phone,
-                                          color: AppTheme.red),
-                                      title: Text(
-                                        'WhatsApp Number',
-                                        style: AppTheme.darkText(
-                                            context: context, isBold: true),
-                                      ),
-                                      subtitle: Text(
-                                        '+1234567890',
-                                        style: AppTheme.greyText(
-                                            context: context, fontSize: 14),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 20),
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onSecondary,
-                                      borderRadius: BorderRadius.circular(
-                                        20,
-                                      ),
-                                    ),
-                                    child: ListTile(
-                                      leading: const Icon(Icons.cake,
-                                          color: AppTheme.red),
-                                      title: Text(
-                                        'Date of Birth',
-                                        style: AppTheme.darkText(
-                                            context: context, isBold: true),
-                                      ),
-                                      subtitle: Text(
-                                        '01 January 1990',
-                                        style: AppTheme.greyText(
-                                            context: context, fontSize: 14),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 20),
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onSecondary,
-                                      borderRadius: BorderRadius.circular(
-                                        20,
-                                      ),
-                                    ),
-                                    child: ListTile(
-                                      leading: const Icon(Icons.location_on,
-                                          color: AppTheme.red),
-                                      title: Text(
-                                        'Location',
-                                        style: AppTheme.darkText(
-                                            context: context, isBold: true),
-                                      ),
-                                      subtitle: Text(
-                                        'New York, USA',
-                                        style: AppTheme.greyText(
-                                            context: context, fontSize: 14),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 20),
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onSecondary,
-                                      borderRadius: BorderRadius.circular(
-                                        20,
-                                      ),
-                                    ),
-                                    child: ListTile(
-                                      leading: const Icon(Icons.wc,
-                                          color: AppTheme.red),
-                                      title: Text(
-                                        'Gender',
-                                        style: AppTheme.darkText(
-                                            context: context, isBold: true),
-                                      ),
-                                      subtitle: Text(
-                                        'Male',
-                                        style: AppTheme.greyText(
-                                            context: context, fontSize: 14),
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                              ],
                               ),
                             ),
                           ],

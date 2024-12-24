@@ -3,30 +3,47 @@ import 'dart:developer';
 import 'package:squareone_community/constants/app_exports.dart';
 
 class LoginProvider with ChangeNotifier {
+  final storage = GetStorage();
+  String _phoneCode = '+92';
+  String get phoneCode => _phoneCode;
+  set phoneCode(String value) {
+    _phoneCode = value;
+    notifyListeners();
+  }
+
   bool _loading = false;
   bool get loading => _loading;
   set loading(bool value) {
     _loading = value;
     notifyListeners();
   }
-final storage = GetStorage();
+
+
   void login({
+    required context,
     required String whatsAppNo,
     required String password,
   }) async {
     loading = true;
     try {
+      
       final Response response = await Api.post(url: Url.login, body: {
-        'whatsAppNo': whatsAppNo,
+        'whatsAppNo': _phoneCode+whatsAppNo,
         'password': password,
       });
+      final String message = jsonDecode(response.body)['message'];
+
       if (response.statusCode == 200) {
-        log(response.body);
+        Utils.showSuccessFlushbar(context: context, message: message);
+        final Map<String,dynamic> data = jsonDecode(response.body)['data'];
+         UserData userData = UserData.fromJson(data);
+        storage.write('userData', userData.toJson());
       } else {
-        log(response.body.toString());
-        log('Failed to load profile');
+        Utils.showFailureFlushbar(context: context, message: message);
       }
     } catch (e) {
+      Utils.showFailureFlushbar(
+          context: context, message: 'An unknown error occurred');
       log(e.toString());
     } finally {
       loading = false;

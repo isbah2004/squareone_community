@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:squareone_community/constants/app_exports.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -81,7 +79,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                     VisibleTextField(
                       enabled: !provider.loading,
-                      validator: (p0){
+                      validator: (p0) {
                         return Utils.validateEmail(p0!);
                       },
                       onFieldSubmitted: (value) {
@@ -100,9 +98,9 @@ class _SignupScreenState extends State<SignupScreen> {
                       enabled: !provider.loading,
                       controller: passwordController,
                       focusNode: passwordFocusNode,
-                      onFieldSubmitted: (p0){
-                        Utils.fieldFocusChange(
-                            context, passwordFocusNode, whatsappNumberFocusNode);
+                      onFieldSubmitted: (p0) {
+                        Utils.fieldFocusChange(context, passwordFocusNode,
+                            whatsappNumberFocusNode);
                       },
                       validator: (value) {
                         return Utils.validatePassword(value!);
@@ -112,16 +110,17 @@ class _SignupScreenState extends State<SignupScreen> {
                       height: 30,
                     ),
                     PhoneNumberField(
-                      enabled: !provider.loading,
-                      hintText: 'Whatsapp Number',
-                      controller: whatsappNumberController,
-                      focusNode: whatsappNumberFocusNode,
-                      onFieldSubmitted: (value) {
-                        log(whatsappNumberController.text.toString());
+                      onChanged: (phone) {
+                        provider.phoneCode = phone.countryCode;
                       },
+                      focusNode: whatsappNumberFocusNode,
+                      hintText: 'WhatsApp Number',
+                      controller: whatsappNumberController,
+                      enabled: !provider.loading,
+                      onFieldSubmitted: (value) {},
                     ),
-              SizedBox(
-                      height: provider.loading ? 30:0,
+                    SizedBox(
+                      height: provider.loading ? 30 : 13,
                     ),
 
                     GestureDetector(
@@ -134,7 +133,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         );
                         if (pickedDate != null) {
                           dobController.text =
-                              "${pickedDate.day}-${pickedDate.month}-${pickedDate.year}";
+                              "${pickedDate.day.toString().padLeft(2, '0')}-${pickedDate.month.toString().padLeft(2, '0')}-${pickedDate.year}";
                           provider.dateOfBirth = dobController.text;
                         }
                       },
@@ -156,7 +155,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     ReusableDropdownField(
                       hintText: 'Location',
                       value: provider.location,
-                      items: provider.areas,
+                      items: Constants.areas,
                       onChanged: (String? newValue) {
                         provider.location = newValue!;
                       },
@@ -169,7 +168,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     ReusableDropdownField(
                       hintText: 'Gender',
                       value: provider.gender,
-                      items: provider.genders,
+                      items: Constants.genders,
                       onChanged: (String? newValue) {
                         provider.gender = newValue!;
                       },
@@ -184,16 +183,14 @@ class _SignupScreenState extends State<SignupScreen> {
                         // if (_formKey.currentState!.validate()) {
                         //   log(whatsappNumberController.text.toString());
                         // }
-                       if (_formKey.currentState!.validate()) {
+                        if (_formKey.currentState!.validate()) {
                           provider.register(
+                            context: context,
                             fullName: fullnameController.text,
                             email: emailController.text,
                             password: passwordController.text,
                             whatsAppNo: whatsappNumberController.text,
-
-
-                            );
-                          
+                          );
                         }
                       },
                       title: 'Register',
@@ -204,7 +201,6 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                     GestureDetector(
                       onTap: () {
-                       
                         Navigator.push(
                             context,
                             MaterialPageRoute(

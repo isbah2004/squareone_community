@@ -20,7 +20,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                 bottom: context.height * 0.005, top: context.height * 0.005),
             margin: EdgeInsets.zero,
             marginR: EdgeInsets.only(
-                left: context.width * 0.2, right: context.width * 0.2),
+                left: context.width * 0.05, right: context.width * 0.05),
             dotIndicatorColor: AppTheme.red,
             selectedItemColor: AppTheme.red,
             unselectedItemColor: Colors.grey,
