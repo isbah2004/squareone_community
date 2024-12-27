@@ -7,8 +7,10 @@ class UserData {
   String gender;
   String profileImage;
   String email;
+  String? id;
 
   UserData({
+     this.id,
     required this.fullName,
     required this.whatsAppNo,
     required this.password,
@@ -21,6 +23,7 @@ class UserData {
 
   factory UserData.fromJson(Map<String, dynamic> json) {
     return UserData(
+      id:json['id'],
       fullName: json['fullName'],
       whatsAppNo: json['whatsAppNo'],
       password: json['password'],

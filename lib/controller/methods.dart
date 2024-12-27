@@ -26,6 +26,14 @@ class Api {
       );
       return response;
     }
+    static put({required String url, required Map<String, dynamic> body}) async {
+      final response = await http.put(
+        Uri.parse(url),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode(body),
+      );
+      return response;
+    }
   static  Future<void> sendWhatsAppMessage() async {
   final url = Uri.parse(
       'https://graph.facebook.com/v21.0/485942147942394/messages');

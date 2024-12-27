@@ -1,6 +1,8 @@
+import 'package:cloudinary_flutter/cloudinary_object.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+CloudinaryObject.fromCloudName(cloudName: 'dxhhsvyh9');
   await GetStorage.init();
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(create: (context) => DashboardProviders()),

@@ -1,3 +1,4 @@
+import 'package:image_picker/image_picker.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 
 class ProfileTab extends StatelessWidget {
@@ -135,16 +136,25 @@ class ProfileTab extends StatelessWidget {
                   ),
                   Padding(
                     padding: EdgeInsets.only(top: context.height / 6.5),
-                    child: Align(
-                      alignment: Alignment.topCenter,
-                      child: CircleAvatar(
-                        radius: 72,
-                        backgroundColor: AppTheme.red,
-                        child: CircleAvatar(
-                          backgroundImage: image,
-                          radius: 70,
-                        ),
-                      ),
+                    child: Consumer<ProfileProvider>(
+                      builder: (context,provider,child) {
+                        return GestureDetector(
+                          onTap: (){provider.pickImage(ImageSource.gallery);},
+                          child: Align(
+                            alignment: Alignment.topCenter,
+                            child: GestureDetector(
+                              child: CircleAvatar(
+                                radius: 72,
+                                backgroundColor: AppTheme.red,
+                                child: CircleAvatar(
+                                  backgroundImage: image,
+                                  radius: 70,
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      }
                     ),
                   ),
                 ],
