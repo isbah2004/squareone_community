@@ -1,5 +1,6 @@
 import 'package:squareone_community/constants/app_exports.dart';
-class BrandProvider extends ChangeNotifier {
+
+class BrandDataProvider extends ChangeNotifier {
   bool _discountTap = true;
 
   bool get discountTab => _discountTap;
@@ -8,5 +9,4 @@ class BrandProvider extends ChangeNotifier {
     _discountTap = value;
     notifyListeners();
   }
-  
 }

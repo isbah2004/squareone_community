@@ -42,7 +42,7 @@ class Utils {
     return null;
   }
 
-  static void showSuccessFlushbar({required   BuildContext context,required String message}) {
+  static void showSuccessFlushbar( {required   BuildContext context,required String message}) {
     Flushbar(
       message: message,
       backgroundColor: Theme.of(context).colorScheme.primary,

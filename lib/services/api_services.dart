@@ -17,6 +17,14 @@ class Api {
   //     print(e);
   //   }
   // }
+  static get({required String url}) async {
+
+      final response = await http.get(Uri.parse(url),);
+    
+        return response;
+     
+    
+  }
  static post(
     {required String url, required Map<String, dynamic> body}) async {
       final response = await http.post(

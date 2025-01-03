@@ -1,5 +1,4 @@
 import 'package:squareone_community/constants/app_exports.dart';
-import 'package:squareone_community/store/user_data.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -16,7 +15,7 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     Timer(const Duration(seconds: 2), () {
       if (storage.read('userData') != null) {
-        DataStore.loadUserProfile();
+        DataStore.userProfile();
         Navigator.pushReplacement(context,
             MaterialPageRoute(builder: (context) => const DashboardScreen()));
       } else {

@@ -10,6 +10,8 @@ class Url {
   static const String getProfile = '${baseUrl}auth/profile';
   static const String editProfile = '${baseUrl}auth/profile/edit';
   static const String deleteProfile = '${baseUrl}auth/profile/delete';
+  static const String allBrands = '${baseUrl}brand/all/get';
+  static const String support = '${baseUrl}support/create';
 }
 
 class Constants {

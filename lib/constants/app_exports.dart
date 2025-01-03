@@ -47,9 +47,9 @@ export 'package:squareone_community/components/fields/reusabletextfield/phone_nu
 export 'package:get_storage/get_storage.dart';
 export 'package:squareone_community/components/drawers/profile_drawer.dart';
 export 'dart:convert';
-export 'package:squareone_community/controller/methods.dart';
+export 'package:squareone_community/services/api_services.dart';
 export 'package:squareone_community/constants/constants.dart';
-export 'package:squareone_community/models/auth/signup.dart';
+export 'package:squareone_community/models/user_data.dart';
 export 'package:http/http.dart';
 export 'package:squareone_community/provider/authprovider/signup.dart';
 export 'package:squareone_community/provider/authprovider/login.dart';
@@ -58,7 +58,9 @@ export 'package:squareone_community/screens/authscreens/newpassword/new_password
 export 'package:intl_phone_field/phone_number.dart';
 export 'package:squareone_community/provider/profileprovider/profile.dart';
 export 'package:squareone_community/store/user_data.dart';
-export 'package:cloudinary_flutter/cloudinary_context.dart';
-export 'package:cloudinary_flutter/image/cld_image.dart';
-export 'package:cloudinary_url_gen/cloudinary.dart';
-export 'package:squareone_community/models/userdata/edit_profile.dart';
+export 'package:squareone_community/models/edit_profile.dart';
+export 'package:squareone_community/models/brand.dart';
+export 'package:squareone_community/provider/dealprovider/deals.dart';
+export 'package:squareone_community/provider/supportprovider/support.dart';
+
+export 'package:squareone_community/models/profile.dart';

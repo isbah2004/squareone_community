@@ -30,54 +30,58 @@ class _SupportTabState extends State<SupportTab> {
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: SingleChildScrollView(
             scrollDirection: Axis.vertical,
-            child: Column(
-              children: [
-                const SizedBox(
-                  height: 25,
-                ),
-                Image.asset(
-                  'assets/images/one group lpogo2.png',
-                  height: 100,
-                ),
-                SizedBox(
-                  height: context.height / 12,
-                ),
-                ReusableTextField(
-                  enabled: true,
-                    hintText: 'Title',
-                    controller: usernameController,
-                    keyboardType: TextInputType.text),
-                const SizedBox(
-                  height: 30,
-                ),
-                TextFormField(
-                  
-                  maxLines: 5,
-                  cursorColor: AppTheme.red,
-                  decoration: InputDecoration(
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
+            child: Consumer<SupportProvider>(
+              builder: (context,provider,child) {
+                return Column(
+                  children: [
+                    const SizedBox(
+                      height: 25,
                     ),
-                    hintStyle: GoogleFonts.poppins(),
-                    hintText: 'Message',
-                  ),
-                ),
-                const SizedBox(
-                  height: 50,
-                ),
-                Container(
-                  alignment: Alignment.center,
-                  height: 60,
-                  width: context.width,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: Theme.of(context).colorScheme.primary),
-                  child: Text(
-                    'Send',
-                    style: AppTheme.whiteText(fontSize: 20, isBold: true),
-                  ),
-                ),
-              ],
+                    Image.asset(
+                      'assets/images/one group lpogo2.png',
+                      height: 100,
+                    ),
+                    SizedBox(
+                      height: context.height / 12,
+                    ),
+                    ReusableTextField(
+                      enabled: true,
+                        hintText: 'Title',
+                        controller: usernameController,
+                        keyboardType: TextInputType.text),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    TextFormField(
+                      
+                      maxLines: 5,
+                      cursorColor: AppTheme.red,
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        hintStyle: GoogleFonts.poppins(),
+                        hintText: 'Message',
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 50,
+                    ),
+                    Container(
+                      alignment: Alignment.center,
+                      height: 60,
+                      width: context.width,
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color: Theme.of(context).colorScheme.primary),
+                      child: Text(
+                        'Send',
+                        style: AppTheme.whiteText(fontSize: 20, isBold: true),
+                      ),
+                    ),
+                  ],
+                );
+              }
             ),
           ),
         ),

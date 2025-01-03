@@ -1,19 +1,18 @@
-import 'package:get_storage/get_storage.dart';
-import 'package:squareone_community/models/auth/signup.dart';
+import 'dart:developer';
 
+import 'package:get_storage/get_storage.dart';
+import 'package:squareone_community/models/user_data.dart';
 
 class DataStore {
   static GetStorage storage = GetStorage();
 
- static UserData? userProfile;
+  static UserData? profile;
 
-
- static void loadUserProfile() {
+  static UserData userProfile() {
+    log(storage.read('userData').toString());
     final userData = storage.read('userData');
-    if (userData != null) {
-      userProfile = UserData.fromJson(userData);
-    }
+
+    profile = UserData.fromJson(userData);
+    return profile!;
   }
-
-
 }

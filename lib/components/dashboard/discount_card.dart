@@ -4,6 +4,7 @@ class DiscountCard extends StatelessWidget {
   final String? location, title, category;
   final int discount;
   final String imagePath;
+  final Deal deal;
 
   const DiscountCard(
       {super.key,
@@ -11,7 +12,8 @@ class DiscountCard extends StatelessWidget {
       required this.discount,
       this.title,
       this.location,
-      this.category});
+      this.category,
+      required this.deal});
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -47,7 +49,6 @@ class DiscountCard extends StatelessWidget {
                         topLeft: Radius.circular(10),
                         bottomLeft: Radius.circular(10)),
                     child: Image.network(
-
                       imagePath,
                       fit: BoxFit.fill,
                     ),
@@ -71,7 +72,8 @@ class DiscountCard extends StatelessWidget {
                       Text(
                         textAlign: TextAlign.start,
                         '$discount%',
-                        style: AppTheme.redText(isBold: true, fontSize: 27,context: context),
+                        style: AppTheme.redText(
+                            isBold: true, fontSize: 27, context: context),
                       ),
                       Text(
                         'OFF',
@@ -113,7 +115,8 @@ class DiscountCard extends StatelessWidget {
                       ),
                       Text(
                         location ?? 'At SquareOne',
-                        style: AppTheme.redText(isBold: true, fontSize: 14,context: context),
+                        style: AppTheme.redText(
+                            isBold: true, fontSize: 14, context: context),
                       ),
                     ],
                   ),

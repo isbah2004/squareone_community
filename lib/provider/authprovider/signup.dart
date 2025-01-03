@@ -1,14 +1,16 @@
 import 'dart:developer';
 
 import 'package:squareone_community/constants/app_exports.dart';
+import 'package:squareone_community/models/signup.dart';
 
 class SignUpProvider with ChangeNotifier {
-    String _phoneCode = '+92';
+  String _phoneCode = '+92';
   String get phoneCode => _phoneCode;
   set phoneCode(String value) {
     _phoneCode = value;
     notifyListeners();
   }
+
   bool _loading = false;
   bool get loading => _loading;
   set loading(bool value) {
@@ -37,7 +39,6 @@ class SignUpProvider with ChangeNotifier {
     notifyListeners();
   }
 
-
   void register({
     required context,
     required String fullName,
@@ -46,11 +47,10 @@ class SignUpProvider with ChangeNotifier {
     required String password,
   }) async {
     loading = true;
-    UserData userData = UserData(
+    SignupModel userData = SignupModel(
         profileImage: '',
         fullName: fullName,
-        email: email,
-        whatsAppNo: _phoneCode+whatsAppNo,
+        whatsAppNo: _phoneCode + whatsAppNo,
         password: password,
         dateOfBirth: dateOfBirth,
         location: location,

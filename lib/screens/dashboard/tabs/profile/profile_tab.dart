@@ -6,7 +6,7 @@ class ProfileTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    UserData user = DataStore.userProfile!;
+    UserData user = DataStore.userProfile();
     List<String> values = [
       user.fullName,
       user.whatsAppNo,
@@ -14,7 +14,13 @@ class ProfileTab extends StatelessWidget {
       user.location,
       user.gender
     ];
-  List<String> keys=['Username','WhatsApp Number','Date of Birth','Location','Gender'];
+    List<String> keys = [
+      'Username',
+      'WhatsApp Number',
+      'Date of Birth',
+      'Location',
+      'Gender'
+    ];
     ImageProvider image = const NetworkImage(
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7Qph8rkk_csy9IMEaAcX09DYGp-ayZ_OFEg&s');
     return Stack(
@@ -40,8 +46,8 @@ class ProfileTab extends StatelessWidget {
                             alignment: Alignment.topRight,
                             child: InkWell(
                               onTap: () {
-                           Scaffold.of(context).openEndDrawer();
-                               },
+                                Scaffold.of(context).openEndDrawer();
+                              },
                               child: const Icon(
                                 Icons.menu,
                                 color: AppTheme.white,
@@ -73,9 +79,9 @@ class ProfileTab extends StatelessWidget {
                                         context,
                                         MaterialPageRoute(
                                             builder: (context) =>
-                                                 ProfileUpdateScreen(
-                                                  initialFullname: user.fullName,
-                                                 
+                                                ProfileUpdateScreen(
+                                                  initialFullname:
+                                                      user.fullName,
                                                   initialDob: user.dateOfBirth,
                                                   initialLocation:
                                                       user.location,
@@ -95,38 +101,37 @@ class ProfileTab extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   ...List.generate(keys.length, (index) {
-                                    return   Padding(
-                                      padding: const EdgeInsets.only(bottom: 20),
+                                    return Padding(
+                                      padding:
+                                          const EdgeInsets.only(bottom: 20),
                                       child: Container(
-                                      decoration: BoxDecoration(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .onSecondary,
-                                        borderRadius: BorderRadius.circular(
-                                          20,
+                                        decoration: BoxDecoration(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onSecondary,
+                                          borderRadius: BorderRadius.circular(
+                                            20,
+                                          ),
+                                        ),
+                                        child: ListTile(
+                                          leading: const Icon(Icons.person,
+                                              color: AppTheme.red),
+                                          title: Text(
+                                            keys[index],
+                                            style: AppTheme.darkText(
+                                                context: context, isBold: true),
+                                          ),
+                                          subtitle: Text(
+                                            values[index],
+                                            style: AppTheme.greyText(
+                                                context: context, fontSize: 14),
+                                          ),
                                         ),
                                       ),
-                                      
-                                      child: ListTile(
-                                        leading: const Icon(Icons.person,
-                                            color: AppTheme.red),
-                                        title: Text(
-                                          keys[index],
-                                          style: AppTheme.darkText(
-                                              context: context, isBold: true),
-                                        ),
-                                        subtitle: Text(
-                                          values[index],
-                                          style: AppTheme.greyText(
-                                              context: context, fontSize: 14),
-                                        ),
-                                      ),
-                                                                        ),
                                     );
-                                  
                                   }),
                                   const SizedBox(height: 20),
-                              ],
+                                ],
                               ),
                             ),
                           ],
@@ -137,25 +142,26 @@ class ProfileTab extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.only(top: context.height / 6.5),
                     child: Consumer<ProfileProvider>(
-                      builder: (context,provider,child) {
-                        return GestureDetector(
-                          onTap: (){provider.pickImage(ImageSource.gallery);},
-                          child: Align(
-                            alignment: Alignment.topCenter,
-                            child: GestureDetector(
+                        builder: (context, provider, child) {
+                      return GestureDetector(
+                        onTap: () {
+                          provider.pickImage(ImageSource.gallery);
+                        },
+                        child: Align(
+                          alignment: Alignment.topCenter,
+                          child: GestureDetector(
+                            child: CircleAvatar(
+                              radius: 72,
+                              backgroundColor: AppTheme.red,
                               child: CircleAvatar(
-                                radius: 72,
-                                backgroundColor: AppTheme.red,
-                                child: CircleAvatar(
-                                  backgroundImage: image,
-                                  radius: 70,
-                                ),
+                                backgroundImage: image,
+                                radius: 70,
                               ),
                             ),
                           ),
-                        );
-                      }
-                    ),
+                        ),
+                      );
+                    }),
                   ),
                 ],
               ),

@@ -1,16 +1,16 @@
-import 'package:cloudinary_flutter/cloudinary_object.dart';
 import 'package:squareone_community/constants/app_exports.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-CloudinaryObject.fromCloudName(cloudName: 'dxhhsvyh9');
   await GetStorage.init();
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(create: (context) => DashboardProviders()),
     ChangeNotifierProvider(create: (context) => ResetPasswordProvider()),
-    ChangeNotifierProvider(create: (context) => BrandProvider()),
+    ChangeNotifierProvider(create: (context) => BrandDataProvider()),
     ChangeNotifierProvider(create: (context) => SignUpProvider()),
     ChangeNotifierProvider(create: (context) => LoginProvider()),
     ChangeNotifierProvider(create: (context) => ProfileProvider()),
+    ChangeNotifierProvider(create: (context) => DealProvider()),
   ], child: const MyApp()));
 }
 

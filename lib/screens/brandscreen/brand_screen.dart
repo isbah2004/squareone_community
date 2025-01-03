@@ -1,4 +1,3 @@
-
 import 'package:squareone_community/constants/app_exports.dart';
 
 class BrandScreen extends StatelessWidget {
@@ -10,15 +9,15 @@ class BrandScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
-      body: Consumer<BrandProvider>(builder: (context, provider, child) {
+      body: Consumer<BrandDataProvider>(builder: (context, provider, child) {
         return Stack(
           children: [
             SizedBox(
               height: context.height / 2.5,
               width: context.width,
-             child:Image. network(fit: BoxFit.fill,
-                      'https://images.unsplash.com/photo-1660602880433-dd978d9ec9f9?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YnJhbmQlMjBsb2dvfGVufDB8fDB8fHww'),
-                
+              child: Image.network(
+                  fit: BoxFit.fill,
+                  'https://images.unsplash.com/photo-1660602880433-dd978d9ec9f9?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YnJhbmQlMjBsb2dvfGVufDB8fDB8fHww'),
             ),
             SizedBox(
               width: context.width,
@@ -30,71 +29,70 @@ class BrandScreen extends StatelessWidget {
                 children: [
                   SizedBox(
                     height: context.height / 2.7,
-                    child:  Padding(
-                    padding: const EdgeInsets.only(bottom: 15),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            provider.switchTab(true);
-                          },
-                          child: Container(
-                            alignment: Alignment.center,
-                            height: 40,
-                            width: context.width / 3,
-                            decoration: BoxDecoration(
-                                color: AppTheme.red,
-                                borderRadius: BorderRadius.circular(30)),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(
-                                  Icons.discount,
-                                  color: Colors.white,
-                                ),
-                                const SizedBox(
-                                  width: 10,
-                                ),
-                                Text(
-                                  'Discount',
-                                  style: AppTheme.whiteText(fontSize: 14),
-                                ),
-                              ],
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 15),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              provider.switchTab(true);
+                            },
+                            child: Container(
+                              alignment: Alignment.center,
+                              height: 40,
+                              width: context.width / 3,
+                              decoration: BoxDecoration(
+                                  color: AppTheme.red,
+                                  borderRadius: BorderRadius.circular(30)),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(
+                                    Icons.discount,
+                                    color: Colors.white,
+                                  ),
+                                  const SizedBox(
+                                    width: 10,
+                                  ),
+                                  Text(
+                                    'Discount',
+                                    style: AppTheme.whiteText(fontSize: 14),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            provider.switchTab(false);
-                          },
-                          child: Container(
-                            height: 40,
-                            width: context.width / 3,
-                            decoration: BoxDecoration(
-                                color: AppTheme.white,
-                                borderRadius: BorderRadius.circular(30)),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(Icons.info),
-                                const SizedBox(
-                                  width: 10,
-                                ),
-                                Text(
-                                  'Info',
-                                  style: AppTheme.darkText(
-                                      context: context, fontSize: 14),
-                                ),
-                              ],
+                          GestureDetector(
+                            onTap: () {
+                              provider.switchTab(false);
+                            },
+                            child: Container(
+                              height: 40,
+                              width: context.width / 3,
+                              decoration: BoxDecoration(
+                                  color: AppTheme.white,
+                                  borderRadius: BorderRadius.circular(30)),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.info),
+                                  const SizedBox(
+                                    width: 10,
+                                  ),
+                                  Text(
+                                    'Info',
+                                    style: AppTheme.darkText(
+                                        context: context, fontSize: 14),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-               
                   ),
                   provider.discountTab
                       ? BrandDiscountTab(imageUrl: imageUrl)
