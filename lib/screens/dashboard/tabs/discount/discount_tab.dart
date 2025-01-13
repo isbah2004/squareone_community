@@ -14,7 +14,7 @@ class _DiscountTabState extends State<DiscountTab> {
   @override
   void initState() {
     super.initState();
-    log(DataStore.userProfile().fullName);
+    // log(DataStore.userProfile().fullName);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<DealProvider>(context, listen: false).fetchAllBrands();
     });
@@ -83,7 +83,7 @@ class _DiscountTabState extends State<DiscountTab> {
                       ],
                     ),
                   ),
-                  // BrandList(brand: provider.brands,),
+                  //  BrandList(brand: provider.brands,),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Padding(

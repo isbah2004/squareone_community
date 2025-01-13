@@ -11,6 +11,7 @@ void main() async {
     ChangeNotifierProvider(create: (context) => LoginProvider()),
     ChangeNotifierProvider(create: (context) => ProfileProvider()),
     ChangeNotifierProvider(create: (context) => DealProvider()),
+    ChangeNotifierProvider(create: (context) => SupportProvider()),
   ], child: const MyApp()));
 }
 

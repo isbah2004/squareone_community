@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:squareone_community/constants/app_exports.dart';
 
 class SupportProvider extends ChangeNotifier {
@@ -15,15 +17,25 @@ class SupportProvider extends ChangeNotifier {
     loading = true;
 
     try {
+      log(DataStore.userProfile().id);
       final response = await Api.post(url: Url.support, body: {
         'title': title,
         'message': message,
         'userId': DataStore.userProfile().id,
+        'status': 'true',
       });
+      log(response.statusCode.toString());
+      log(response.body.toString());
       if (response.statusCode == 201) {
         Utils.showSuccessFlushbar(
             context: context,
             message: 'Your message has been sent successfully');
+      } else if (response.statusCode == 500) {
+        Utils.showFailureFlushbar(
+            context: context, message: 'An error occurred, please try again');
+      } else {
+        Utils.showFailureFlushbar(
+            context: context, message: response.body);
       }
     } finally {
       loading = false;

@@ -8,17 +8,17 @@ class SupportTab extends StatefulWidget {
 }
 
 class _SupportTabState extends State<SupportTab> {
-  final TextEditingController usernameController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController phoneController = TextEditingController();
-  final TextEditingController messageController = TextEditingController();
-
+  TextEditingController titleController = TextEditingController();
+  FocusNode titleFocusNode = FocusNode();
+  FocusNode messageFocusNode = FocusNode();
+  TextEditingController messageController = TextEditingController();
+  final formKey = GlobalKey<FormState>(); 
   @override
   void dispose() {
-    usernameController.dispose();
-    emailController.dispose();
-    phoneController.dispose();
+    titleController.dispose();
     messageController.dispose();
+    titleFocusNode.dispose();
+    messageFocusNode.dispose();
     super.dispose();
   }
 
@@ -30,9 +30,10 @@ class _SupportTabState extends State<SupportTab> {
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: SingleChildScrollView(
             scrollDirection: Axis.vertical,
-            child: Consumer<SupportProvider>(
-              builder: (context,provider,child) {
-                return Column(
+            child:
+                Consumer<SupportProvider>(builder: (context, provider, child) {
+              return Form(key: formKey,
+                child: Column(
                   children: [
                     const SizedBox(
                       height: 25,
@@ -45,16 +46,34 @@ class _SupportTabState extends State<SupportTab> {
                       height: context.height / 12,
                     ),
                     ReusableTextField(
-                      enabled: true,
+                        focusNode: titleFocusNode,
+                        enabled: true,
                         hintText: 'Title',
-                        controller: usernameController,
+                        controller: titleController,
+                        validator: (p0) {
+                          if (p0!.isEmpty) {
+                            return 'Title is required';
+                          }
+                          return null;
+                        },
+                        onFieldSubmitted: (p0) {
+                          Utils.fieldFocusChange(
+                              context, titleFocusNode, messageFocusNode);
+                        },
                         keyboardType: TextInputType.text),
                     const SizedBox(
                       height: 30,
                     ),
                     TextFormField(
-                      
-                      maxLines: 5,
+                      validator: (p0) {
+                        if (p0!.isEmpty) {
+                          return 'Message is required';
+                        }
+                        return null;
+                      },
+                      maxLines: null,
+                      minLines: 5,
+                      controller: messageController,
                       cursorColor: AppTheme.red,
                       decoration: InputDecoration(
                         border: OutlineInputBorder(
@@ -67,22 +86,25 @@ class _SupportTabState extends State<SupportTab> {
                     const SizedBox(
                       height: 50,
                     ),
-                    Container(
-                      alignment: Alignment.center,
-                      height: 60,
-                      width: context.width,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: Theme.of(context).colorScheme.primary),
-                      child: Text(
-                        'Send',
-                        style: AppTheme.whiteText(fontSize: 20, isBold: true),
-                      ),
+                    PrimaryButton(
+                      onTap: () {
+                      if(formKey.currentState!.validate()){  provider.sendMessage(
+                          title: titleController.text,
+                          message: messageController.text,
+                          context: context,
+                        );}
+                      },
+                      title: 'Send',
+                      isLoading: provider.loading,
                     ),
+                    const SizedBox(
+                      height: 50,
+                    ),
+
                   ],
-                );
-              }
-            ),
+                ),
+              );
+            }),
           ),
         ),
       ),
