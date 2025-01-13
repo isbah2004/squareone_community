@@ -8,9 +8,11 @@ class Deal {
   final DateTime createdAt;
   final String picture;
   final String banner;
-
-  Deal({
+  final String category;
+   String type;
+  Deal({required this.category, 
     required this.dealId,
+    required this.type,
     required this.dealTitle,
     required this.dealDescription,
     required this.dealTagline,
@@ -23,6 +25,8 @@ class Deal {
 
   factory Deal.fromJson(Map<String, dynamic> json) {
     return Deal(
+      type: json ['type'] ?? '',
+   category:   json['category'] ?? '',
       dealId: json['dealid'] ?? '',
       dealTitle: json['dealtitle'] ?? '',
       dealDescription: json['dealdescription'] ?? '',
@@ -41,7 +45,30 @@ class Deal {
     );
   }
 }
+class WorkingHour {
+  final String day;
+  final String end;
+  final String start;
+  final bool closes;
 
+  WorkingHour({
+    required this.day,
+    required this.end,
+    required this.start,
+    required this.closes,
+  });
+
+  factory WorkingHour.fromJson(Map<String, dynamic> json) {
+    return WorkingHour(
+      day: json['day'],
+      end: json['end'],
+      start: json['start'],
+      closes: json['closes'],
+    );
+  }
+
+
+}
 class Brand {
   final String brandId;
   final String brandName;
@@ -51,7 +78,7 @@ class Brand {
   final DateTime createdAt;
   final String brandWhatsappNo;
   final String description;
-  final String workingHours;
+  final List<WorkingHour> workingHours;
   final List<Deal> deals;
 
   Brand({
@@ -68,13 +95,9 @@ class Brand {
   });
 
   factory Brand.fromJson(Map<String, dynamic> json) {
-    // List<Deal> dealList = [];
-    // if (json['deals'] != null && json['deals'] is List) {
-    //   for (var deal in json['deals']) {
-    //     dealList.add(Deal.fromJson(deal));
-    //   }
-    //   log(dealList.toString());
-    // }
+    var workingHoursFromJson = json['workinghours'] as List;
+    List<WorkingHour> workingHourList =
+        workingHoursFromJson.map((i) => WorkingHour.fromJson(i)).toList();
     var dealsFromJson = json['deals'] as List;
     List<Deal> dealList = dealsFromJson.map((i) => Deal.fromJson(i)).toList();
 
@@ -87,7 +110,7 @@ class Brand {
       createdAt: DateTime.parse(json['createdat']),
       brandWhatsappNo: json['brandwhatsappno'],
       description: json['description'],
-      workingHours: json['workinghours'],
+      workingHours: workingHourList,
       deals: dealList,
     );
   }

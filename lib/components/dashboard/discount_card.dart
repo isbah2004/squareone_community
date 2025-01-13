@@ -1,25 +1,23 @@
+import 'dart:developer';
+
 import 'package:squareone_community/constants/app_exports.dart';
 
 class DiscountCard extends StatelessWidget {
-  final String? location, title, category;
-  final int discount;
-  final String imagePath;
+  final String category;
+
   final Deal deal;
 
-  const DiscountCard(
-      {super.key,
-      required this.imagePath,
-      required this.discount,
-      this.title,
-      this.location,
-      this.category,
-      required this.deal});
+  const DiscountCard({super.key, required this.category, required this.deal});
   @override
   Widget build(BuildContext context) {
+    if (deal.dealId == '') {
+      return const SizedBox();
+    }
+    log(deal.dealId);
     return GestureDetector(
       onTap: () {
         Navigator.push(context,
-            MaterialPageRoute(builder: (context) => const RedeemScreen()));
+            MaterialPageRoute(builder: (context) =>  RedeemScreen(deal: deal,)));
       },
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -41,6 +39,7 @@ class DiscountCard extends StatelessWidget {
             ),
             width: context.width,
             child: Row(
+              mainAxisSize: MainAxisSize.max,
               children: [
                 SizedBox(
                   width: context.width / 1.8,
@@ -49,7 +48,7 @@ class DiscountCard extends StatelessWidget {
                         topLeft: Radius.circular(10),
                         bottomLeft: Radius.circular(10)),
                     child: Image.network(
-                      imagePath,
+                      deal.picture,
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -57,70 +56,117 @@ class DiscountCard extends StatelessWidget {
                 const SizedBox(
                   width: 5,
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        textAlign: TextAlign.end,
-                        'FLAT',
-                        style: AppTheme.darkText(
-                            fontSize: 12, context: context, isBold: true),
-                      ),
-                      Text(
-                        textAlign: TextAlign.start,
-                        '$discount%',
-                        style: AppTheme.redText(
-                            isBold: true, fontSize: 27, context: context),
-                      ),
-                      Text(
-                        'OFF',
-                        style: AppTheme.darkText(
-                          fontSize: 12,
-                          context: context,
-                          isBold: true,
-                        ),
-                      ),
-                    ],
-                  ),
-                )
+                deal.type == 'discount'
+                    ? DiscountTagline(tagline: deal.dealTagline)
+                    : DealTagline(tagline: deal.dealTagline),
               ],
             ),
           ),
-          title == null && category == null && location == null
-              ? const SizedBox()
-              : Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            title ?? '',
-                            style: AppTheme.darkText(
-                                context: context, isBold: true, fontSize: 14),
-                          ),
-                          Text(
-                            category ?? '',
-                            style: AppTheme.darkText(
-                                context: context, isBold: false, fontSize: 12),
-                          ),
-                        ],
-                      ),
-                      Text(
-                        location ?? 'At SquareOne',
-                        style: AppTheme.redText(
-                            isBold: true, fontSize: 14, context: context),
-                      ),
-                    ],
-                  ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      deal.dealTitle,
+                      style: AppTheme.darkText(
+                          context: context, isBold: true, fontSize: 14),
+                    ),
+                    Text(
+                      category,
+                      style: AppTheme.darkText(
+                          context: context, isBold: false, fontSize: 12),
+                    ),
+                  ],
                 ),
+                Text(
+                  'At SquareOne',
+                  style: AppTheme.redText(
+                      isBold: true, fontSize: 14, context: context),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class DealTagline extends StatelessWidget {
+  final String tagline;
+  const DealTagline({super.key, required this.tagline});
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+        child: Text(
+          textAlign: TextAlign.center,
+          style: AppTheme.redText(fontSize: 16, context: context, isBold: true),
+          tagline,
+          overflow: TextOverflow.visible,
+          softWrap: true,
+        ),
+      ),
+    );
+    //              Padding(
+    //   padding: const EdgeInsets.all(10),
+    //   child: Row(
+    //     children: [
+    //       Flexible(
+    //         child: Text(
+    //           overflow: TextOverflow.ellipsis,
+    //           textAlign: TextAlign.end,
+    //           tagline,
+
+    //         ),
+    //       ),
+    //     ],
+    //   ),
+    // );
+  }
+}
+
+class DiscountTagline extends StatelessWidget {
+  final String tagline;
+  const DiscountTagline({super.key, required this.tagline});
+
+  @override
+  Widget build(BuildContext context) {
+    final List<String> discount = tagline.split(' ');
+    return Padding(
+      padding: const EdgeInsets.all(10),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            textAlign: TextAlign.end,
+            discount[0],
+            style:
+                AppTheme.darkText(fontSize: 12, context: context, isBold: true),
+          ),
+          Text(
+            textAlign: TextAlign.start,
+            discount[1],
+            style:
+                AppTheme.redText(isBold: true, fontSize: 27, context: context),
+          ),
+          Text(
+            discount[2].toUpperCase(),
+            style: AppTheme.darkText(
+              fontSize: 12,
+              context: context,
+              isBold: true,
+            ),
+          ),
         ],
       ),
     );

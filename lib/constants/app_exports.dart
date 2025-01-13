@@ -24,7 +24,6 @@ export 'package:squareone_community/components/dashboard/carousel.dart';
 export 'dart:async';
 export 'package:squareone_community/screens/profileupdate/profile_update_screen.dart';
 export 'package:squareone_community/components/dashboard/discount_card.dart';
-export 'package:squareone_community/components/dashboard/brand_list.dart';
 export 'package:lottie/lottie.dart';
 export 'package:squareone_community/screens/splashscreen/splash_screen.dart';
 export 'package:squareone_community/components/fields/reusabletextfield/password_text_field.dart';
@@ -62,5 +61,5 @@ export 'package:squareone_community/models/edit_profile.dart';
 export 'package:squareone_community/models/brand.dart';
 export 'package:squareone_community/provider/dealprovider/deals.dart';
 export 'package:squareone_community/provider/supportprovider/support.dart';
-
+export 'package:squareone_community/components/dashboard/brand_list.dart';
 export 'package:squareone_community/models/profile.dart';

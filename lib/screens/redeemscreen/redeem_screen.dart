@@ -1,7 +1,8 @@
 import 'package:squareone_community/constants/app_exports.dart';
 
 class RedeemScreen extends StatelessWidget {
-  const RedeemScreen({super.key});
+  final Deal deal;
+  const RedeemScreen({super.key, required this.deal});
 
   @override
   Widget build(BuildContext context) {
@@ -12,8 +13,7 @@ class RedeemScreen extends StatelessWidget {
         decoration: BoxDecoration(
           image: DecorationImage(
             fit: BoxFit.fill,
-            image: const NetworkImage(
-                'https://plus.unsplash.com/premium_photo-1675003662084-f2adbb7ccea7?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8d2hpdGUlMjBjYWtlfGVufDB8MXwwfHx8MA%3D%3D'),
+            image: NetworkImage(deal.banner),
             colorFilter: ColorFilter.mode(
                 Colors.black.withOpacity(0.3), BlendMode.darken),
           ),
@@ -35,13 +35,12 @@ class RedeemScreen extends StatelessWidget {
                     CircleAvatar(
                       radius: 30,
                       backgroundColor: Theme.of(context).colorScheme.surface,
-                      backgroundImage: const NetworkImage(
-                          'https://images.unsplash.com/photo-1620288627223-53302f4e8c74?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bG9nb3xlbnwwfHwwfHx8MA%3D%3D'),
+                      backgroundImage: NetworkImage(deal.picture),
                     ),
                     const SizedBox(
                       width: 15,
                     ),
-                    const Text('Lamborghini',
+                    Text(deal.dealTitle,
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 24,
@@ -51,13 +50,13 @@ class RedeemScreen extends StatelessWidget {
                 const SizedBox(
                   height: 20,
                 ),
-                Text(
-                  'Lamborghini stands as a beacon of innovation and uncompromising performance, redefining the art of automotive engineering.Its unmistakable design.',
-                  style: AppTheme.whiteText(fontSize: 14),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
+                // Text(
+                //   'Lamborghini stands as a beacon of innovation and uncompromising performance, redefining the art of automotive engineering.Its unmistakable design.',
+                //   style: AppTheme.whiteText(fontSize: 14),
+                // ),
+                // const SizedBox(
+                //   height: 20,
+                // ),
                 Container(
                   height: context.height / 8,
                   width: context.width,
@@ -87,47 +86,42 @@ class RedeemScreen extends StatelessWidget {
                 ),
                 const Spacer(),
                 Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                           
-                          },
-                          child: Container(
-                            alignment: Alignment.center,
-                            height: 50,
-                            width: context.width / 2.7,
-                            decoration: BoxDecoration(
-                                color: AppTheme.red,
-                                borderRadius: BorderRadius.circular(30)),
-                            child: Text(
-                              'Redeem',
-                              style: AppTheme.whiteText(fontSize: 16),
-                            ),
-                          ),
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    GestureDetector(
+                      onTap: () {},
+                      child: Container(
+                        alignment: Alignment.center,
+                        height: 50,
+                        width: context.width / 2.7,
+                        decoration: BoxDecoration(
+                            color: AppTheme.red,
+                            borderRadius: BorderRadius.circular(30)),
+                        child: Text(
+                          'Redeem',
+                          style: AppTheme.whiteText(fontSize: 16),
                         ),
-                        GestureDetector(
-                          onTap: () {
-                            
-                          },
-                          child: Container(
-                            alignment: Alignment.center,
-                            height: 50,
-                            width: context.width / 2.7,
-                            decoration: BoxDecoration(
-                                color: AppTheme.white,
-                                borderRadius: BorderRadius.circular(30)),
-                            child: Text(
-                              'All offers',
-                              style: AppTheme.darkText(
-                                  context: context, fontSize: 16),
-                            ),
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
-                
+                    GestureDetector(
+                      onTap: () {},
+                      child: Container(
+                        alignment: Alignment.center,
+                        height: 50,
+                        width: context.width / 2.7,
+                        decoration: BoxDecoration(
+                            color: AppTheme.white,
+                            borderRadius: BorderRadius.circular(30)),
+                        child: Text(
+                          'All offers',
+                          style:
+                              AppTheme.darkText(context: context, fontSize: 16),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
