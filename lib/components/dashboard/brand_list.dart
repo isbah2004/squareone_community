@@ -1,4 +1,5 @@
 import 'package:squareone_community/constants/app_exports.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class BrandList extends StatelessWidget {
   final List<Brand> brand;
@@ -9,10 +10,8 @@ class BrandList extends StatelessWidget {
     return brand.isNotEmpty
         ? AutoScrollRow(
             scrollDuration: Duration(seconds: brand.length * 3),
-          
             enableUserScroll: true,
             children: List.generate(brand.length, (index) {
-              ImageProvider imageUrl = NetworkImage(brand[index].logoImage);
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                 child: GestureDetector(
@@ -21,7 +20,7 @@ class BrandList extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (context) => BrandScreen(
-                          imageUrl: brand[index].logoImage,
+                          brand: brand[index],
                         ),
                       ),
                     );
@@ -29,7 +28,7 @@ class BrandList extends StatelessWidget {
                   child: CircleAvatar(
                     backgroundColor: Theme.of(context).colorScheme.onPrimary,
                     radius: 35,
-                    backgroundImage: imageUrl,
+                    backgroundImage: CachedNetworkImageProvider(brand[index].logoImage),
                   ),
                 ),
               );

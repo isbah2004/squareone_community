@@ -65,9 +65,9 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
                     ),
                     Align(
                       alignment: Alignment.center,
-                      child: Image.asset(
-                        'assets/images/one group lpogo2.png',
-                        height: 120,
+                      child:  SvgPicture.asset(
+                        'assets/svg/logo.svg',
+                        height: 120, colorFilter: const ColorFilter.mode(AppTheme.red, BlendMode.srcIn),
                       ),
                     ),
                     const SizedBox(height: 50),

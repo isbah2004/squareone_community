@@ -38,10 +38,10 @@ class _SupportTabState extends State<SupportTab> {
                     const SizedBox(
                       height: 25,
                     ),
-                    Image.asset(
-                      'assets/images/one group lpogo2.png',
-                      height: 100,
-                    ),
+                    SvgPicture.asset(
+                        'assets/svg/logo.svg',
+                        height: 100, colorFilter: const ColorFilter.mode(AppTheme.red, BlendMode.srcIn),
+                      ),
                     SizedBox(
                       height: context.height / 12,
                     ),

@@ -40,9 +40,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     Padding(padding: EdgeInsets.only(top: context.height / 8)),
                     Center(
-                      child: Image.asset(
-                        'assets/images/one group lpogo2.png',
-                        height: 120,
+                      child: SvgPicture.asset(
+                        'assets/svg/logo.svg',
+                        height: 120, colorFilter: const ColorFilter.mode(AppTheme.red, BlendMode.srcIn),
                       ),
                     ),
                     SizedBox(

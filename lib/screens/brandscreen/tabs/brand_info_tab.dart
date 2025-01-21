@@ -1,7 +1,8 @@
 import 'package:squareone_community/constants/app_exports.dart';
 
 class BrandInfoTab extends StatelessWidget {
-  const BrandInfoTab({super.key});
+  final Brand brand;
+  const BrandInfoTab({super.key, required this.brand});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +29,7 @@ class BrandInfoTab extends StatelessWidget {
                 children: [
                   Text(
                     textAlign: TextAlign.left,
-                    'Aplha Romeo',
+                    brand.brandName,
                     style: AppTheme.darkText(
                         context: context, isBold: true, fontSize: 24),
                   ),
@@ -37,14 +38,14 @@ class BrandInfoTab extends StatelessWidget {
                   ),
                   Text(
                     textAlign: TextAlign.left,
-                    'Cars and Automobiles',
+                    brand.description,
                     style: AppTheme.darkText(
                         context: context, isBold: false, fontSize: 17),
                   ),
                   const SizedBox(height: 20),
                   Container(
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade50,
+                      color: Theme.of(context).colorScheme.onPrimaryContainer,
                       borderRadius: BorderRadius.circular(
                         20,
                       ),
@@ -57,30 +58,7 @@ class BrandInfoTab extends StatelessWidget {
                             AppTheme.darkText(context: context, isBold: true),
                       ),
                       subtitle: Text(
-                        '+1234567890',
-                        style:
-                            AppTheme.greyText(context: context, fontSize: 14),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade50,
-                      borderRadius: BorderRadius.circular(
-                        20,
-                      ),
-                    ),
-                    child: ListTile(
-                      leading:
-                          const Icon(Icons.location_on, color: AppTheme.red),
-                      title: Text(
-                        'Address',
-                        style:
-                            AppTheme.darkText(context: context, isBold: true),
-                      ),
-                      subtitle: Text(
-                        '123 Main Street, New York, USA,123 Main Street, New York, USA123 Main Street, New York, USA123 Main Street, New York, USA123 Main Street, New York, USA',
+                        brand.brandWhatsappNo,
                         style:
                             AppTheme.greyText(context: context, fontSize: 14),
                       ),
@@ -91,76 +69,34 @@ class BrandInfoTab extends StatelessWidget {
                     title: 'Timing',
                     icon: Icons.access_time,
                     children: [
-                      const SizedBox(
-                        height: 10,
+                      ...List.generate(
+                        brand.workingHours.length,
+                        (index) {
+                          String day = brand.workingHours[index].day;
+                          String start = brand.workingHours[index].start;
+                          String end = brand.workingHours[index].end;
+                          bool closes = brand.workingHours[index].closes;
+                          return Column(
+                            children: [
+                              const SizedBox(
+                                height: 10,
+                              ),
+                              SizedBox(
+                                child: Text(
+                                  closes
+                                      ? '$day: Closed'
+                                      : '$day: $start - $end',
+                                  style: AppTheme.greyText(
+                                      context: context, fontSize: 14),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
                       ),
                       SizedBox(
-                        child: Text(
-                          'Monday: 9:00 AM - 5:00 PM',
-                          style:
-                              AppTheme.greyText(context: context, fontSize: 14),
-                        ),
-                      ),
-                      const SizedBox(
                         height: 10,
-                      ),
-                      SizedBox(
-                        child: Text(
-                          'Tuesday: 9:00 AM - 5:00 PM',
-                          style:
-                              AppTheme.greyText(context: context, fontSize: 14),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      SizedBox(
-                        child: Text(
-                          'Wednesday: 9:00 AM - 5:00 PM',
-                          style:
-                              AppTheme.greyText(context: context, fontSize: 14),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      SizedBox(
-                        child: Text(
-                          'Thursday: 9:00 AM - 5:00 PM',
-                          style:
-                              AppTheme.greyText(context: context, fontSize: 14),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      SizedBox(
-                        child: Text(
-                          'Friday: 9:00 AM - 5:00 PM',
-                          style:
-                              AppTheme.greyText(context: context, fontSize: 14),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      SizedBox(
-                        child: Text(
-                          'Saturday: 10:00 AM - 4:00 PM',
-                          style:
-                              AppTheme.greyText(context: context, fontSize: 14),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      SizedBox(
-                        child: Text(
-                          'Sunday: Closed',
-                          style:
-                              AppTheme.greyText(context: context, fontSize: 14),
-                        ),
-                      ),
+                      )
                     ],
                   ),
                 ],
@@ -196,7 +132,7 @@ class _ExpandableTileState extends State<ExpandableTile> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.grey.shade50,
+        color: Theme.of(context).colorScheme.onPrimaryContainer,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -221,7 +157,7 @@ class _ExpandableTileState extends State<ExpandableTile> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(left: 40),
+            padding: const EdgeInsets.only(left: 40, bottom: 10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: _isExpanded

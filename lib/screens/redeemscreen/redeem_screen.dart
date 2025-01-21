@@ -1,8 +1,10 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 
 class RedeemScreen extends StatelessWidget {
   final Deal deal;
-  const RedeemScreen({super.key, required this.deal});
+  final String brandId;
+  const RedeemScreen({super.key, required this.deal, required this.brandId});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +15,7 @@ class RedeemScreen extends StatelessWidget {
         decoration: BoxDecoration(
           image: DecorationImage(
             fit: BoxFit.fill,
-            image: NetworkImage(deal.banner),
+            image: CachedNetworkImageProvider(deal.banner),
             colorFilter: ColorFilter.mode(
                 Colors.black.withOpacity(0.3), BlendMode.darken),
           ),
@@ -58,7 +60,6 @@ class RedeemScreen extends StatelessWidget {
                 //   height: 20,
                 // ),
                 Container(
-                  height: context.height / 8,
                   width: context.width,
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.5),
@@ -71,14 +72,14 @@ class RedeemScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Flat 25% off',
-                          style: AppTheme.darkText(
-                              fontSize: 20, isBold: true, context: context),
+                          deal.dealTagline,
+                          style: AppTheme.blackText(
+                              fontSize: 20, fontWeight: FontWeight.w600),
                         ),
                         Text(
-                          'Lamborghini stands as a beacon of innovation and uncompromising performance.',
-                          style:
-                              AppTheme.darkText(context: context, fontSize: 14),
+                          deal.dealDescription,
+                          style: AppTheme.blackText(
+                              fontWeight: FontWeight.w400, fontSize: 16),
                         ),
                       ],
                     ),
@@ -89,37 +90,62 @@ class RedeemScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    GestureDetector(
-                      onTap: () {},
-                      child: Container(
-                        alignment: Alignment.center,
-                        height: 50,
-                        width: context.width / 2.7,
-                        decoration: BoxDecoration(
-                            color: AppTheme.red,
-                            borderRadius: BorderRadius.circular(30)),
-                        child: Text(
-                          'Redeem',
-                          style: AppTheme.whiteText(fontSize: 16),
+                    Consumer<RedeemProvider>(
+                        builder: (context, provider, child) {
+                      return GestureDetector(
+                        onTap: () {
+                          provider.sendCode(
+                              dealId: deal.dealId,
+                              brandId: brandId,
+                              context: context);
+                        },
+                        child: Container(
+                          alignment: Alignment.center,
+                          height: 50,
+                          width: context.width / 2.7,
+                          decoration: BoxDecoration(
+                              color: AppTheme.red,
+                              borderRadius: BorderRadius.circular(30)),
+                          child: provider.loading
+                              ? CircularProgressIndicator(
+                                  color: Colors.white,
+                                )
+                              : Text(
+                                  'Redeem',
+                                  style: AppTheme.whiteText(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.normal),
+                                ),
                         ),
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () {},
-                      child: Container(
-                        alignment: Alignment.center,
-                        height: 50,
-                        width: context.width / 2.7,
-                        decoration: BoxDecoration(
-                            color: AppTheme.white,
-                            borderRadius: BorderRadius.circular(30)),
-                        child: Text(
-                          'All offers',
-                          style:
-                              AppTheme.darkText(context: context, fontSize: 16),
+                      );
+                    }),
+                    Consumer<DealProvider>(builder: (context, provider, child) {
+                      return GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => BrandScreen(
+                                brand: provider.brands.firstWhere(
+                                    (brand) => brand.brandId == brandId),
+                              ),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          alignment: Alignment.center,
+                          height: 50,
+                          width: context.width / 2.7,
+                          decoration: BoxDecoration(
+                              color: AppTheme.white,
+                              borderRadius: BorderRadius.circular(30)),
+                          child: Text(
+                            'All offers',
+                            style: AppTheme.blackText(fontSize: 16),
+                          ),
                         ),
-                      ),
-                    ),
+                      );
+                    }),
                   ],
                 ),
               ],

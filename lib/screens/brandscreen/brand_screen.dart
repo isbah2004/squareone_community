@@ -1,108 +1,135 @@
 import 'package:squareone_community/constants/app_exports.dart';
 
 class BrandScreen extends StatelessWidget {
-  final String imageUrl;
+  final Brand brand;
 
-  const BrandScreen({super.key, required this.imageUrl});
+  const BrandScreen({super.key, required this.brand});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
-      body: Consumer<BrandDataProvider>(builder: (context, provider, child) {
-        return Stack(
-          children: [
-            SizedBox(
-              height: context.height / 2.5,
-              width: context.width,
-              child: Image.network(
-                  fit: BoxFit.fill,
-                  'https://images.unsplash.com/photo-1660602880433-dd978d9ec9f9?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YnJhbmQlMjBsb2dvfGVufDB8fDB8fHww'),
-            ),
-            SizedBox(
-              width: context.width,
-              height: context.height - (context.height / 2.5),
-            ),
-            SingleChildScrollView(
-              scrollDirection: Axis.vertical,
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: context.height / 2.7,
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 15),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              provider.switchTab(true);
-                            },
-                            child: Container(
-                              alignment: Alignment.center,
-                              height: 40,
-                              width: context.width / 3,
-                              decoration: BoxDecoration(
-                                  color: AppTheme.red,
-                                  borderRadius: BorderRadius.circular(30)),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  const Icon(
-                                    Icons.discount,
-                                    color: Colors.white,
-                                  ),
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                  Text(
-                                    'Discount',
-                                    style: AppTheme.whiteText(fontSize: 14),
-                                  ),
-                                ],
+      body: Consumer<ToggleTabProvider>(
+        builder: (context, provider, child) {
+          return Stack(
+            children: [
+              SizedBox(
+                height: context.height / 2.5,
+                width: context.width,
+                child: Image.network(fit: BoxFit.fill, brand.logoImage),
+              ),
+              SizedBox(
+                width: context.width,
+                height: context.height - (context.height / 2.5),
+              ),
+              SingleChildScrollView(
+                scrollDirection: Axis.vertical,
+                child: Column(
+                  children: [
+                    SafeArea(
+                        child: Padding(
+                      padding: const EdgeInsets.only(left: 15),
+                      child: ButtonBack(),
+                    )),
+                    SizedBox(
+                      height: context.height / 4.5,
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 15),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                provider.switchTab(true);
+                              },
+                              child: Container(
+                                alignment: Alignment.center,
+                                height: 40,
+                                width: context.width / 3,
+                                decoration: BoxDecoration(
+                                    color: provider.discountTab
+                                        ? AppTheme.red
+                                        : AppTheme.white,
+                                    borderRadius: BorderRadius.circular(30)),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      Icons.discount,
+                                      color: provider.discountTab
+                                          ? AppTheme.white
+                                          : AppTheme.darkGrey,
+                                    ),
+                                    const SizedBox(
+                                      width: 10,
+                                    ),
+                                    Text(
+                                      'Discount',
+                                      style: provider.discountTab
+                                          ? AppTheme.whiteText(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w600)
+                                          : AppTheme.blackText(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w600),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              provider.switchTab(false);
-                            },
-                            child: Container(
-                              height: 40,
-                              width: context.width / 3,
-                              decoration: BoxDecoration(
-                                  color: AppTheme.white,
-                                  borderRadius: BorderRadius.circular(30)),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  const Icon(Icons.info),
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                  Text(
-                                    'Info',
-                                    style: AppTheme.darkText(
-                                        context: context, fontSize: 14),
-                                  ),
-                                ],
+                            GestureDetector(
+                              onTap: () {
+                                provider.switchTab(false);
+                              },
+                              child: Container(
+                                height: 40,
+                                width: context.width / 3,
+                                decoration: BoxDecoration(
+                                    color: !provider.discountTab
+                                        ? AppTheme.red
+                                        : AppTheme.white,
+                                    borderRadius: BorderRadius.circular(30)),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(Icons.info,
+                                        color: !provider.discountTab
+                                            ? AppTheme.white
+                                            : AppTheme.darkGrey),
+                                    const SizedBox(
+                                      width: 10,
+                                    ),
+                                    Text(
+                                      'Info',
+                                      style: !provider.discountTab
+                                          ? AppTheme.whiteText(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w600)
+                                          : AppTheme.blackText(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w600),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  provider.discountTab
-                      ? BrandDiscountTab(imageUrl: imageUrl)
-                      : const BrandInfoTab(),
-                ],
+                    provider.discountTab
+                        ? BrandDiscountTab(
+                            brand: brand,
+                          )
+                        : BrandInfoTab(brand: brand),
+                  ],
+                ),
               ),
-            ),
-          ],
-        );
-      }),
+            ],
+          );
+        },
+      ),
     );
   }
 }

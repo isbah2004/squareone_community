@@ -14,6 +14,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     Timer(const Duration(seconds: 2), () {
+      PushNotification.requestNotificationPermission();
       if (storage.read('userData') != null) {
         DataStore.userProfile();
         Navigator.pushReplacement(context,
@@ -30,7 +31,11 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: Center(
-        child: Image.asset('assets/images/IMG_0260.PNG'),
+        child: SvgPicture.asset(
+          'assets/svg/logo.svg',
+          height: 160,
+          colorFilter: const ColorFilter.mode(AppTheme.red, BlendMode.srcIn),
+        ),
       ),
     );
   }

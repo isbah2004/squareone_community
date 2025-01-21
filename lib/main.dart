@@ -1,17 +1,24 @@
-import 'package:squareone_community/constants/app_exports.dart';
 
+import 'package:squareone_community/constants/app_exports.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+);
   await GetStorage.init();
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(create: (context) => DashboardProviders()),
     ChangeNotifierProvider(create: (context) => ResetPasswordProvider()),
-    ChangeNotifierProvider(create: (context) => BrandDataProvider()),
+    ChangeNotifierProvider(create: (context) => ToggleTabProvider()),
     ChangeNotifierProvider(create: (context) => SignUpProvider()),
     ChangeNotifierProvider(create: (context) => LoginProvider()),
     ChangeNotifierProvider(create: (context) => ProfileProvider()),
     ChangeNotifierProvider(create: (context) => DealProvider()),
     ChangeNotifierProvider(create: (context) => SupportProvider()),
+    ChangeNotifierProvider(create: (context) => ThemeProvider()),
+    ChangeNotifierProvider(create: (context) => RedeemProvider()),
+    ChangeNotifierProvider(create: (context) => ToggleTabProvider()),
+    ChangeNotifierProvider(create: (context) => EventProvider()),
   ], child: const MyApp()));
 }
 
@@ -24,24 +31,21 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   @override
-  void initState() {
-    SystemChrome.setSystemUIOverlayStyle(
-      const SystemUiOverlayStyle(
-        statusBarColor: AppTheme.transparent,
-        statusBarIconBrightness: Brightness.light,
-        statusBarBrightness: Brightness.light,
-      ),
-    );
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'SquareOne Community',
-      theme: AppTheme.lightTheme,
-      home: const SplashScreen(),
-    );
+    return Consumer<ThemeProvider>(builder: (context, provider, child) {
+      SystemChrome.setSystemUIOverlayStyle(
+        SystemUiOverlayStyle(
+          statusBarColor: AppTheme.transparent,
+          statusBarIconBrightness: provider.currentBrightness,
+          statusBarBrightness: provider.currentBrightness,
+        ),
+      );
+      return MaterialApp(
+        title: 'SquareOne Community',
+        theme: provider.themeData,
+        home: const SplashScreen(),
+      );
+    });
   }
 }
 

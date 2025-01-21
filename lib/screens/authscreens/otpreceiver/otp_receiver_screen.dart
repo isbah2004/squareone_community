@@ -19,10 +19,10 @@ class OTPReceiverScreen extends StatelessWidget {
                 const ButtonBack(),
                 SizedBox(height: MediaQuery.of(context).size.height / 8),
                 Center(
-                  child: Image.asset(
-                    'assets/images/one group lpogo2.png',
-                    height: 120,
-                  ),
+                  child:  SvgPicture.asset(
+                        'assets/svg/logo.svg',
+                        height: 120, colorFilter: const ColorFilter.mode(AppTheme.red, BlendMode.srcIn),
+                      ),
                 ),
                 SizedBox(height: MediaQuery.of(context).size.height / 10),
                 Row(

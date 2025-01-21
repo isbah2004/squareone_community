@@ -27,7 +27,7 @@ class PrimaryButton extends StatelessWidget {
               )
             : Text(
                 title,
-                style: AppTheme.whiteText(fontSize: 20, isBold: false),
+                style: AppTheme.whiteText(fontSize: 20, fontWeight: FontWeight.normal),
               ),
       ),
     );

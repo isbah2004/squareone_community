@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:squareone_community/constants/app_exports.dart';
 
 class DiscountTab extends StatefulWidget {
@@ -12,8 +14,13 @@ class _DiscountTabState extends State<DiscountTab> {
   @override
   void initState() {
     super.initState();
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Provider.of<DealProvider>(context, listen: false).fetchAllBrands();
+      PushNotification.getToken();
+      Provider.of<DealProvider>(context, listen: false)
+        ..fetchAllBrands()
+        ..fetchAds();
+      Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
     });
   }
 
@@ -39,8 +46,7 @@ class _DiscountTabState extends State<DiscountTab> {
                 const SizedBox(
                   height: 20,
                 ),
-                CarouselExample(),
-                const SizedBox(height: 20),
+                AdsCarousel(),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 15),
                   child: Row(
@@ -113,6 +119,7 @@ class _DiscountTabState extends State<DiscountTab> {
                                       return DiscountCard(
                                         deal: deal,
                                         category: brand.category,
+                                        brandId: brand.brandId,
                                       );
                                     },
                                   ),

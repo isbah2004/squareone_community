@@ -1,3 +1,40 @@
+class WorkingHour {
+  final String day;
+  final String end;
+  final String start;
+  final bool closes;
+
+  WorkingHour({
+    required this.day,
+    required this.end,
+    required this.start,
+    required this.closes,
+  });
+
+  factory WorkingHour.fromJson(Map<String, dynamic> json) {
+    return WorkingHour(
+      day: json['day'],
+      end: _convertToAmPm(json['end']),
+      start: _convertToAmPm(json['start']),
+      closes: json['closes'],
+    );
+  }
+
+
+
+  static String _convertToAmPm(String time) {
+    if (time.isNotEmpty) {
+      final parts = time.split(':');
+      final hour = int.parse(parts[0]);
+      final minute = parts[1];
+      final period = hour >= 12 ? 'PM' : 'AM';
+      final formattedHour = hour % 12 == 0 ? 12 : hour % 12;
+      return '$formattedHour:$minute $period';
+    }
+    return '';
+  }
+}
+
 class Deal {
   final String dealId;
   final String dealTitle;
@@ -9,8 +46,9 @@ class Deal {
   final String picture;
   final String banner;
   final String category;
-   String type;
-  Deal({required this.category, 
+  final String type;
+  Deal({
+    required this.category,
     required this.dealId,
     required this.type,
     required this.dealTitle,
@@ -25,8 +63,8 @@ class Deal {
 
   factory Deal.fromJson(Map<String, dynamic> json) {
     return Deal(
-      type: json ['type'] ?? '',
-   category:   json['category'] ?? '',
+      type: json['type'] ?? '',
+      category: json['category'] ?? '',
       dealId: json['dealid'] ?? '',
       dealTitle: json['dealtitle'] ?? '',
       dealDescription: json['dealdescription'] ?? '',
@@ -45,30 +83,7 @@ class Deal {
     );
   }
 }
-class WorkingHour {
-  final String day;
-  final String end;
-  final String start;
-  final bool closes;
 
-  WorkingHour({
-    required this.day,
-    required this.end,
-    required this.start,
-    required this.closes,
-  });
-
-  factory WorkingHour.fromJson(Map<String, dynamic> json) {
-    return WorkingHour(
-      day: json['day'],
-      end: json['end'],
-      start: json['start'],
-      closes: json['closes'],
-    );
-  }
-
-
-}
 class Brand {
   final String brandId;
   final String brandName;

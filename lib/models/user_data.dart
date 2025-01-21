@@ -12,7 +12,7 @@ class UserData {
   String createdAt;
 
   UserData({
-   required this.id,
+    required this.id,
     required this.fullName,
     required this.whatsAppNo,
     required this.password,
@@ -20,7 +20,6 @@ class UserData {
     required this.location,
     required this.gender,
     required this.profileImage,
-
     required this.lastLogin,
     required this.createdAt,
   });
@@ -35,7 +34,6 @@ class UserData {
       location: json['location'],
       gender: json['gender'],
       profileImage: json['profileimage'],
-
       lastLogin: json['lastlogin'],
       createdAt: json['createdat'],
     );
@@ -51,7 +49,6 @@ class UserData {
       'location': location,
       'gender': gender,
       'profileimage': profileImage,
-
       'lastlogin': lastLogin,
       'createdat': createdAt,
     };

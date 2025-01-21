@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 
@@ -21,11 +22,10 @@ class ProfileTab extends StatelessWidget {
       'Location',
       'Gender'
     ];
-    ImageProvider image = const NetworkImage(
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7Qph8rkk_csy9IMEaAcX09DYGp-ayZ_OFEg&s');
+
     return Stack(
       children: [
-        Image.asset(
+        Image.asset( 
           'assets/images/profile_background.jpg',
           fit: BoxFit.fill,
         ),
@@ -108,7 +108,7 @@ class ProfileTab extends StatelessWidget {
                                         decoration: BoxDecoration(
                                           color: Theme.of(context)
                                               .colorScheme
-                                              .onSecondary,
+                                              .onPrimaryContainer,
                                           borderRadius: BorderRadius.circular(
                                             20,
                                           ),
@@ -154,7 +154,8 @@ class ProfileTab extends StatelessWidget {
                               radius: 72,
                               backgroundColor: AppTheme.red,
                               child: CircleAvatar(
-                                backgroundImage: image,
+                                backgroundImage: CachedNetworkImageProvider(
+                                    user.profileImage),
                                 radius: 70,
                               ),
                             ),

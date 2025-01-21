@@ -22,7 +22,7 @@ class HomeScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Hello Username',
+                            'Hello ${DataStore.userProfile().fullName.split(' ').first}',
                             style: GoogleFonts.overpass(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,

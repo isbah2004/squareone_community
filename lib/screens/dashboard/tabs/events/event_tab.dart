@@ -1,4 +1,7 @@
+import 'package:squareone_community/components/dashboard/event_card.dart';
 import 'package:squareone_community/constants/app_exports.dart';
+import 'package:squareone_community/models/event.dart';
+import 'package:squareone_community/provider/eventprovider/event.dart';
 
 class EventsTab extends StatefulWidget {
   const EventsTab({super.key});
@@ -18,44 +21,31 @@ class _EventsTabState extends State<EventsTab> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-          child: SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: Column(
-          children: [
-            GreyBgField(
-              controller: searchController,
+      body: Consumer<EventProvider>(
+        builder: (context,provider,child) {
+          return SafeArea(
+              child: SingleChildScrollView(
+            scrollDirection: Axis.vertical,
+            child: Column(
+              children: [
+                GreyBgField(
+                  controller: searchController,
+                ),
+                AdsCarousel(),
+                Column(
+                  children: List.generate(
+                    provider.events.length,
+                    (index) {
+                      Event event = provider.events[index];
+                      return EventCard(event: event);
+                    },
+                  ),
+                )
+              ],
             ),
-            const SizedBox(
-              height: 20,
-            ),
-            CarouselExample(),
-            Column(
-              children: List.generate(
-                5,
-                (index) {
-                  return DiscountCard(
-                    category: 'Clothing',
-                    deal: Deal(
-                      banner: '',
-                      dealDescription: '',
-                      dealId: '',
-                      dealTagline: '',
-                      dealTitle: '',
-                      createdAt: DateTime.now(),
-                      startDate: DateTime.now(),
-                      endDate: DateTime.now(),
-                      picture: '',
-                      category: '',
-                      type: '',
-                    ),
-                  );
-                },
-              ),
-            )
-          ],
-        ),
-      )),
+          ));
+        }
+      ),
     );
   }
 }

@@ -1,3 +1,5 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 
 class ProfileDrawer extends StatelessWidget {
@@ -5,8 +7,7 @@ class ProfileDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ImageProvider image = const NetworkImage(
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7Qph8rkk_csy9IMEaAcX09DYGp-ayZ_OFEg&s');
+    UserData user = DataStore.userProfile();
 
     return Drawer(
       backgroundColor: Theme.of(context).colorScheme.surface,
@@ -17,18 +18,18 @@ class ProfileDrawer extends StatelessWidget {
               radius: 62,
               backgroundColor: AppTheme.red,
               child: CircleAvatar(
-                backgroundImage: image,
+                backgroundImage: CachedNetworkImageProvider(user.profileImage),
                 radius: 60,
               ),
             ),
             const SizedBox(height: 10),
             Text(
-              'John Doe',
+              user.fullName,
               style: AppTheme.darkText(
                   context: context, fontSize: 18, isBold: true),
             ),
             Text(
-              '92345623344',
+              user.whatsAppNo,
               style: AppTheme.darkText(
                   context: context, fontSize: 14, isBold: true),
             ),
@@ -45,7 +46,16 @@ class ProfileDrawer extends StatelessWidget {
                 style: AppTheme.darkText(context: context, fontSize: 16),
               ),
               onTap: () {
-                // Handle edit profile tap
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ProfileUpdateScreen(
+                        initialFullname: user.fullName,
+                        initialDob: user.dateOfBirth,
+                        initialLocation: user.location,
+                        initialGender: user.gender),
+                  ),
+                );
               },
             ),
             ListTile(
@@ -76,6 +86,19 @@ class ProfileDrawer extends StatelessWidget {
             ),
             ListTile(
               leading: Icon(
+                Icons.notifications,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              title: Text(
+                'Notifications',
+                style: AppTheme.darkText(context: context, fontSize: 16),
+              ),
+              onTap: () {
+                // Handle rate us tap
+              },
+            ),
+            ListTile(
+              leading: Icon(
                 Icons.logout,
                 color: Theme.of(context).colorScheme.primary,
               ),
@@ -87,16 +110,26 @@ class ProfileDrawer extends StatelessWidget {
                 // Handle sign out tap
               },
             ),
-            SwitchListTile(
-              title: Text(
-                'Dark Theme',
-                style: AppTheme.darkText(context: context, fontSize: 16),
-              ),
-              value: Theme.of(context).brightness == Brightness.dark,
-              onChanged: (bool value) {
-                // Handle theme toggle
-              },
-            ),
+            Consumer<ThemeProvider>(builder: (context, provider, child) {
+              return ListTile(
+                leading: Icon(
+                  Icons.dark_mode,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                title: Text(
+                  'Dark Mode',
+                  style: AppTheme.darkText(context: context, fontSize: 16),
+                ),
+                onTap: () {
+                  provider.toggleTheme();
+                },
+                trailing: CupertinoSwitch(
+                    value: provider.isDarkMode,
+                    onChanged: (bool value) {
+                      provider.toggleTheme();
+                    }),
+              );
+            }),
           ],
         ),
       ),

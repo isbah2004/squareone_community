@@ -1,8 +1,8 @@
 import 'package:squareone_community/constants/app_exports.dart';
 
 class BrandDiscountTab extends StatelessWidget {
-  final String imageUrl;
-  const BrandDiscountTab({super.key, required this.imageUrl});
+  final Brand brand;
+  const BrandDiscountTab({super.key, required this.brand});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class BrandDiscountTab extends StatelessWidget {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+            padding: const EdgeInsets.fromLTRB(20, 15, 20, 0),
             child: Align(
               alignment: Alignment.topLeft,
               child: Column(
@@ -26,38 +26,32 @@ class BrandDiscountTab extends StatelessWidget {
                 children: [
                   Text(
                     textAlign: TextAlign.left,
-                    'Aplha Romeo',
+                    brand.brandName,
                     style: AppTheme.darkText(
-                        context: context, isBold: true, fontSize: 26),
+                        context: context, isBold: true, fontSize: 24),
                   ),
                   const SizedBox(
                     height: 5,
                   ),
                   Text(
                     textAlign: TextAlign.left,
-                    'Cars and Automobiles',
+                    brand.description,
                     style: AppTheme.darkText(
-                        context: context, isBold: false, fontSize: 19),
+                        context: context, isBold: false, fontSize: 17),
                   ),
                 ],
               ),
             ),
           ),
-          DiscountCard(
-            deal: Deal(
-              banner: '',
-              dealDescription: '',
-              dealId: '',
-              dealTagline: '',
-              dealTitle: '',
-              createdAt: DateTime.now(),
-              startDate: DateTime.now(),
-              endDate: DateTime.now(),
-              picture: '', category: '', type: '',
-            ), category: '',
-            
+          ...List.generate(
+            brand.deals.length,
+            (index) => DiscountCard(
+              
+              deal: brand.deals[index],
+              category: brand.category, brandId: brand.brandId,
+            ),
           ),
-           ],
+        ],
       ),
     );
   }

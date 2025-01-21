@@ -25,25 +25,29 @@ class LoginProvider with ChangeNotifier {
   }) async {
     loading = true;
     // try {
-      log('whatsAppNo: ${_phoneCode + whatsAppNo}, password: $password');
-      final Response response = await Api.post(url: Url.login, body: {
-        'whatsAppNo': _phoneCode + whatsAppNo,
-        'password': password,
-      });
-      log(response.statusCode.toString());
-      final String message = jsonDecode(response.body)['message'];
+    log('whatsAppNo: ${_phoneCode + whatsAppNo}, password: $password');
+    final Response response = await Api.post(url: Url.login, body: {
+      'whatsAppNo': _phoneCode + whatsAppNo,
+      'password': password,
+      'fcmToken': ['ldkjdlkjdkj']
+    });
+    log(response.statusCode.toString());
+    final String message = jsonDecode(response.body)['message'];
 
-      if (response.statusCode == 200) {
-        Utils.showSuccessFlushbar(context: context, message: message);
-        final Map<String, dynamic> data = jsonDecode(response.body)['data'];
+    if (response.statusCode == 200) {
+      Utils.showSuccessFlushbar(context: context, message: message);
+      final Map<String, dynamic> data = jsonDecode(response.body)['data'];
 
-        UserData userData = UserData.fromJson(data);
-        Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context)=> DashboardScreen()), (route) => false);
-        storage.write('userData', userData.toJson());
-      } else {
-        Utils.showFailureFlushbar(context: context, message: message);
-      }
-      loading = false;
+      UserData userData = UserData.fromJson(data);
+      Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => DashboardScreen()),
+          (route) => false);
+      storage.write('userData', userData.toJson());
+    } else {
+      Utils.showFailureFlushbar(context: context, message: message);
+    }
+    loading = false;
     // } catch (e) {
     //   log(e.toString());
     //   Utils.showFailureFlushbar(

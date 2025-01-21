@@ -9,14 +9,14 @@ class AppTheme {
   static const Color darkGrey = Color.fromARGB(255, 0, 0, 0);
   static const Color red = Color(0xFFC42737);
   static const Color transparent = Color(0x00000000);
-  static TextStyle greenText({
+  static TextStyle blackText({
     double? fontSize,
-    bool? isBold,
+    FontWeight? fontWeight,
   }) {
     return GoogleFonts.poppins(
       fontSize: fontSize ?? 18,
-      fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
-      color: green,
+      fontWeight: fontWeight ?? FontWeight.normal,
+      color: darkGrey,
     );
   }
 
@@ -35,11 +35,23 @@ class AppTheme {
   static TextStyle whiteText({
     double? fontSize,
     bool? isBold,
+    required FontWeight? fontWeight,
   }) {
     return GoogleFonts.poppins(
       fontSize: fontSize ?? 18,
-      fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
+      fontWeight: fontWeight,
       color: white,
+    );
+  }
+  static TextStyle lightText({
+    double? fontSize,
+    bool? isBold,required context,
+     FontWeight? fontWeight,
+  }) {
+    return GoogleFonts.poppins(
+      fontSize: fontSize ?? 18,
+      fontWeight: fontWeight,
+      color: Theme.of(context).colorScheme.inversePrimary,
     );
   }
 
@@ -51,7 +63,7 @@ class AppTheme {
     return GoogleFonts.poppins(
       fontSize: fontSize ?? 18,
       fontWeight: isBold ?? false ? FontWeight.w500 : FontWeight.normal,
-      color: Theme.of(context).colorScheme.onTertiary,
+      color: red,
     );
   }
 
@@ -69,8 +81,8 @@ class AppTheme {
 
   static ThemeData lightTheme = ThemeData(
     iconTheme: const IconThemeData(color: darkGrey),
-    colorScheme: const ColorScheme.light(
-      onSurface: darkGrey, // Light grey for skeleton
+    colorScheme: ColorScheme.light(
+      onSurface: darkGrey, 
       surface: white,
       primary: red,
       secondary: grey,
@@ -79,6 +91,7 @@ class AppTheme {
       onTertiary: red,
       onSecondary: Color(0xFFD3D3D3),
       inversePrimary: darkGrey,
+      onPrimaryContainer: Colors.grey.shade200,
       brightness: Brightness.dark,
     ),
     brightness: Brightness.dark,
@@ -93,8 +106,9 @@ class AppTheme {
       tertiary: Colors.grey.shade300,
       onTertiary: Colors.grey.shade300,
       onPrimary: Colors.grey.shade900,
-      onSecondary: const Color(0xFFFAFAFA),
+      onSecondary: Colors.grey.shade900,
       inversePrimary: lightGrey,
+      onPrimaryContainer: Colors.grey.shade900,
       brightness: Brightness.light,
     ),
     brightness: Brightness.light,

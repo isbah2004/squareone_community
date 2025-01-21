@@ -3,11 +3,15 @@ import 'dart:developer';
 import 'package:squareone_community/constants/app_exports.dart';
 
 class DiscountCard extends StatelessWidget {
-  final String category;
+  final String category, brandId;
 
   final Deal deal;
 
-  const DiscountCard({super.key, required this.category, required this.deal});
+  const DiscountCard(
+      {super.key,
+      required this.category,
+      required this.deal,
+      required this.brandId});
   @override
   Widget build(BuildContext context) {
     if (deal.dealId == '') {
@@ -16,8 +20,13 @@ class DiscountCard extends StatelessWidget {
     log(deal.dealId);
     return GestureDetector(
       onTap: () {
-        Navigator.push(context,
-            MaterialPageRoute(builder: (context) =>  RedeemScreen(deal: deal,)));
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => RedeemScreen(
+                      deal: deal,
+                      brandId: brandId,
+                    )));
       },
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -106,31 +115,39 @@ class DealTagline extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
-        child: Text(
-          textAlign: TextAlign.center,
-          style: AppTheme.redText(fontSize: 16, context: context, isBold: true),
-          tagline,
-          overflow: TextOverflow.visible,
-          softWrap: true,
+        padding: const EdgeInsets.fromLTRB(10, 10, 20, 10),
+        child: Align(
+          alignment: Alignment.center,
+          child: RichText(
+            textAlign: TextAlign.center,
+            text: TextSpan(
+              children: tagline.split(' ').map((word) {
+                final isKeyword =
+                    word.toLowerCase() == 'free' || int.tryParse(word) != null;
+                return TextSpan(
+                    text: '$word ',
+                    style: isKeyword
+                        ? GoogleFonts.macondo(
+                            fontSize: 23,
+                            color: AppTheme.red,
+                            fontWeight: FontWeight.bold)
+                        : GoogleFonts.macondo(
+                            fontSize: 23,
+                            color: Theme.of(context).colorScheme.inversePrimary,
+                            fontWeight: FontWeight.bold)
+                    // ?    AppTheme.redText(
+                    //     fontSize: 20, isBold: true, context: context)
+                    // : AppTheme.darkText(
+                    //     fontSize: 20, isBold: true, context: context),
+                    );
+              }).toList(),
+            ),
+            overflow: TextOverflow.visible,
+            softWrap: true,
+          ),
         ),
       ),
     );
-    //              Padding(
-    //   padding: const EdgeInsets.all(10),
-    //   child: Row(
-    //     children: [
-    //       Flexible(
-    //         child: Text(
-    //           overflow: TextOverflow.ellipsis,
-    //           textAlign: TextAlign.end,
-    //           tagline,
-
-    //         ),
-    //       ),
-    //     ],
-    //   ),
-    // );
   }
 }
 

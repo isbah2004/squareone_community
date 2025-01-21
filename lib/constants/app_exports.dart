@@ -36,7 +36,7 @@ export 'package:squareone_community/screens/authscreens/resetpassword/reset_pass
 export 'package:squareone_community/components/fields/reusabletextfield/searchfield/reusable_text_field.dart';
 export 'package:squareone_community/screens/brandscreen/brand_screen.dart';
 export 'package:auto_scroll_row/auto_scroll_row.dart';
-export 'package:squareone_community/provider/brand_provider.dart';
+export 'package:squareone_community/provider/toggletab/toggle_tab.dart';
 export 'package:squareone_community/screens/redeemscreen/redeem_screen.dart';
 export 'package:squareone_community/screens/brandscreen/tabs/brand_discount_tab.dart';
 export 'package:squareone_community/screens/brandscreen/tabs/brand_info_tab.dart';
@@ -63,3 +63,9 @@ export 'package:squareone_community/provider/dealprovider/deals.dart';
 export 'package:squareone_community/provider/supportprovider/support.dart';
 export 'package:squareone_community/components/dashboard/brand_list.dart';
 export 'package:squareone_community/models/profile.dart';
+export 'package:squareone_community/theme/theme_provider.dart';
+export 'package:squareone_community/services/notification_services.dart';
+export 'package:squareone_community/provider/redeemprovider/redeem.dart';
+export 'package:firebase_core/firebase_core.dart';
+export 'package:squareone_community/firebase_options.dart';
+export 'package:squareone_community/provider/eventprovider/event.dart';
