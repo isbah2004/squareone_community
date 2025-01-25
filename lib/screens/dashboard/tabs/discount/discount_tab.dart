@@ -1,6 +1,9 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:squareone_community/constants/app_exports.dart';
+import 'package:squareone_community/screens/alldeals/all_deals.dart';
+import 'package:squareone_community/screens/allevents/all_events.dart';
 
 class DiscountTab extends StatefulWidget {
   const DiscountTab({super.key});
@@ -16,14 +19,24 @@ class _DiscountTabState extends State<DiscountTab> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (Platform.isIOS) {
+        PushNotification.enableIOSNotifications();
+      }
+
+      PushNotification.requestNotificationPermission();
+      PushNotification.startListeningForNewNotification(context);
+      PushNotification.enableIOSNotifications();
+      PushNotification.foregroundMessage();
       PushNotification.getToken();
       Provider.of<DealProvider>(context, listen: false)
         ..fetchAllBrands()
         ..fetchAds();
       Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
+   
     });
   }
 
+  List<Deal> deals = [];
   @override
   void dispose() {
     searchController.dispose();
@@ -42,43 +55,67 @@ class _DiscountTabState extends State<DiscountTab> {
               children: [
                 GreyBgField(
                   controller: searchController,
+                  onChanged: provider.searchDiscounts,
                 ),
                 const SizedBox(
                   height: 20,
                 ),
                 AdsCarousel(),
+                const SizedBox(
+                  height: 20,
+                ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 15),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Container(
-                        height: context.height / 8,
-                        width: context.width / 2.25,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.onPrimary,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Image.network(
-                            'https://images.unsplash.com/photo-1732494644033-fedc311f0442?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwxNnx8fGVufDB8fHx8fA%3D%3D',
-                            fit: BoxFit.fill,
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => AllDealsScreen(),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          height: context.height / 9,
+                          width: context.width / 2.25,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Image.asset(
+                              'assets/images/all_deals.jpg',
+                              fit: BoxFit.fill,
+                            ),
                           ),
                         ),
                       ),
-                      Container(
-                        height: context.height / 8,
-                        width: context.width / 2.25,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.onPrimary,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Image.network(
-                            'https://images.unsplash.com/photo-1732468170768-4ae7fe38376b?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw3MHx8fGVufDB8fHx8fA%3D%3D',
-                            fit: BoxFit.fill,
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => AllEventsScreen(),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          height: context.height / 9,
+                          width: context.width / 2.25,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Image.asset(
+                              'assets/images/all_events.jpg',
+                              fit: BoxFit.fill,
+                            ),
                           ),
                         ),
                       ),
@@ -106,23 +143,14 @@ class _DiscountTabState extends State<DiscountTab> {
                         ? Center()
                         : Column(
                             children: List.generate(
-                              provider.brands.length,
-                              (i) {
-                                final brand = provider.brands[i];
+                              provider.searchedDiscounts.length,
+                              (j) {
+                                final deal = provider.searchedDiscounts[j];
 
-                                return Column(
-                                  children: List.generate(
-                                    brand.deals.length,
-                                    (j) {
-                                      final deal = brand.deals[j];
-
-                                      return DiscountCard(
-                                        deal: deal,
-                                        category: brand.category,
-                                        brandId: brand.brandId,
-                                      );
-                                    },
-                                  ),
+                                return DiscountCard(
+                                  deal: deal,
+                                  category: deal.category,
+                                  brandId: deal.brandId,
                                 );
                               },
                             ),

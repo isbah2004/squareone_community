@@ -18,23 +18,27 @@ class HomeScreen extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Hello ${DataStore.userProfile().fullName.split(' ').first}',
-                            style: GoogleFonts.overpass(
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Text(
-                            'Welcome to the app!',
-                            style: GoogleFonts.overpass(
-                              fontSize: 16,
-                            ),
-                          ),
-                        ],
+                      Consumer<DataStore>(
+                        builder: (context,provider,child) {
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Hello ${DataStore.userProfile().fullName.split(' ').first}',
+                                style: GoogleFonts.overpass(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text(
+                                'Welcome to the app!',
+                                style: GoogleFonts.overpass(
+                                  fontSize: 16,
+                                ),
+                              ),
+                            ],
+                          );
+                        }
                       ),
                       IconButton(
                         icon: const Icon(Icons.edit),
@@ -134,3 +138,4 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+

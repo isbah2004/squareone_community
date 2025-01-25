@@ -13,12 +13,9 @@ class _SignupScreenState extends State<SignupScreen> {
   final TextEditingController whatsappNumberController =
       TextEditingController();
   final TextEditingController dobController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
   final FocusNode fullnameFocusNode = FocusNode();
   final FocusNode passwordFocusNode = FocusNode();
   final FocusNode whatsappNumberFocusNode = FocusNode();
-
-  final FocusNode emailFocusNode = FocusNode();
 
   final _formKey = GlobalKey<FormState>();
 
@@ -28,8 +25,6 @@ class _SignupScreenState extends State<SignupScreen> {
     passwordController.dispose();
     whatsappNumberController.dispose();
     dobController.dispose();
-    emailController.dispose();
-    emailFocusNode.dispose();
 
     fullnameFocusNode.dispose();
     passwordFocusNode.dispose();
@@ -57,17 +52,19 @@ class _SignupScreenState extends State<SignupScreen> {
                       height: 30,
                     ),
                     Center(
-                      child:  SvgPicture.asset(
+                      child: SvgPicture.asset(
                         'assets/svg/logo.svg',
-                        height: 120, colorFilter: const ColorFilter.mode(AppTheme.red, BlendMode.srcIn),
+                        height: 120,
+                        colorFilter: const ColorFilter.mode(
+                            AppTheme.red, BlendMode.srcIn),
                       ),
                     ),
                     const SizedBox(height: 50),
                     VisibleTextField(
                       enabled: !provider.loading,
                       onFieldSubmitted: (value) {
-                        Utils.fieldFocusChange(
-                            context, fullnameFocusNode, emailFocusNode);
+                        Utils.fieldFocusChange(context, fullnameFocusNode,
+                            whatsappNumberFocusNode);
                       },
                       hintText: 'Username',
                       controller: fullnameController,
@@ -77,38 +74,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     const SizedBox(
                       height: 30,
                     ),
-                    VisibleTextField(
-                      enabled: !provider.loading,
-                      validator: (p0) {
-                        return Utils.validateEmail(p0!);
-                      },
-                      onFieldSubmitted: (value) {
-                        Utils.fieldFocusChange(
-                            context, emailFocusNode, passwordFocusNode);
-                      },
-                      hintText: 'Email',
-                      controller: emailController,
-                      focusNode: emailFocusNode,
-                      keyboardType: TextInputType.emailAddress,
-                    ),
-                    const SizedBox(
-                      height: 30,
-                    ),
-                    PasswordTextField(
-                      enabled: !provider.loading,
-                      controller: passwordController,
-                      focusNode: passwordFocusNode,
-                      onFieldSubmitted: (p0) {
-                        Utils.fieldFocusChange(context, passwordFocusNode,
-                            whatsappNumberFocusNode);
-                      },
-                      validator: (value) {
-                        return Utils.validatePassword(value!);
-                      },
-                    ),
-                    const SizedBox(
-                      height: 30,
-                    ),
+
                     PhoneNumberField(
                       onChanged: (phone) {
                         provider.phoneCode = phone.countryCode;
@@ -117,10 +83,25 @@ class _SignupScreenState extends State<SignupScreen> {
                       hintText: 'WhatsApp Number',
                       controller: whatsappNumberController,
                       enabled: !provider.loading,
-                      onFieldSubmitted: (value) {},
+                      onFieldSubmitted: (value) {
+                        Utils.fieldFocusChange(context, whatsappNumberFocusNode,
+                            passwordFocusNode);
+                      },
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    PasswordTextField(
+                      enabled: !provider.loading,
+                      controller: passwordController,
+                      focusNode: passwordFocusNode,
+                      onFieldSubmitted: (p0) {},
+                      validator: (value) {
+                        return Utils.validatePassword(value!);
+                      },
                     ),
                     SizedBox(
-                      height: provider.loading ? 30 : 13,
+                      height: 30,
                     ),
 
                     GestureDetector(
@@ -187,7 +168,6 @@ class _SignupScreenState extends State<SignupScreen> {
                           provider.register(
                             context: context,
                             fullName: fullnameController.text,
-                            email: emailController.text,
                             password: passwordController.text,
                             whatsAppNo: whatsappNumberController.text,
                           );

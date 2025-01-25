@@ -1,7 +1,3 @@
-
-
-import 'dart:developer';
-
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:http/http.dart'as http;
 class Api {
@@ -42,43 +38,43 @@ class Api {
       );
       return response;
     }
-  static  Future<void> sendWhatsAppMessage() async {
-  final url = Uri.parse(
-      'https://graph.facebook.com/v21.0/485942147942394/messages');
+//   static  Future<void> sendWhatsAppMessage() async {
+//   final url = Uri.parse(
+//       'https://graph.facebook.com/v21.0/485942147942394/messages');
 
-  final headers = {
-    'Authorization': 'Bearer EAAG3xTezRZA4BO0m6HbVZAqb0vHIZCev5QPwYQHpB8ZABr2AqobIWmMfLQN9XnxJzeL0FOi4CX1D3y6SiSZCBd8ljR6ABeKZCztcYTPoZCS4vGVDfr1VZAcKZCFcXlRZCoZB3PjwLS27WLt9wljHJ6M8jxYxtrGisjXVEwlhsC63mKZA2bMzzpY4DTX0nKyzcf1vw4w2VZBrxjaZA0sJB6kSUZA3cvvnERYzECJ',
-    'Content-Type': 'application/json',
-  };
+//   final headers = {
+//     'Authorization': 'Bearer EAAG3xTezRZA4BO0m6HbVZAqb0vHIZCev5QPwYQHpB8ZABr2AqobIWmMfLQN9XnxJzeL0FOi4CX1D3y6SiSZCBd8ljR6ABeKZCztcYTPoZCS4vGVDfr1VZAcKZCFcXlRZCoZB3PjwLS27WLt9wljHJ6M8jxYxtrGisjXVEwlhsC63mKZA2bMzzpY4DTX0nKyzcf1vw4w2VZBrxjaZA0sJB6kSUZA3cvvnERYzECJ',
+//     'Content-Type': 'application/json',
+//   };
 
-  final body = {
-    "messaging_product": "whatsapp",
-    "recipient_type": "individual",
-    "to": '+92 3123352687',
-    "type": "template",
-    "template": {
-      "name": "squareone_authentication",
-      "language": {"code": "en_GB"},  "components": [
-      {
-        "type": "body",
-        "parameters": [
-          {"type": "text", "text": "Dynamic Value 1"},
-          {"type": "text", "text": "Dynamic Value 2"},
-        ],
-      },
+//   final body = {
+//     "messaging_product": "whatsapp",
+//     "recipient_type": "individual",
+//     "to": '+92 3123352687',
+//     "type": "template",
+//     "template": {
+//       "name": "squareone_authentication",
+//       "language": {"code": "en_GB"},  "components": [
+//       {
+//         "type": "body",
+//         "parameters": [
+//           {"type": "text", "text": "Dynamic Value 1"},
+//           {"type": "text", "text": "Dynamic Value 2"},
+//         ],
+//       },
      
-    ],
-    },
-  };
+//     ],
+//     },
+//   };
 
-  final response = await http.post(url, headers: headers, body: jsonEncode(body));
+//   final response = await http.post(url, headers: headers, body: jsonEncode(body));
 
-  if (response.statusCode == 200) {
-    log("Message sent successfully: ${response.body}");
-  } else {
-    log("Failed to send message: ${response.body}");
-  }
-}
+//   if (response.statusCode == 200) {
+//     log("Message sent successfully: ${response.body}");
+//   } else {
+//     log("Failed to send message: ${response.body}");
+//   }
+// }
 
 }
 

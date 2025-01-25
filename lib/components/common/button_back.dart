@@ -8,22 +8,30 @@ class ButtonBack extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        InkWell( onTap: () {
-        if (Navigator.canPop(context)) {
-          Navigator.pop(context);
-        }
-      },
+        InkWell(
+          onTap: () {
+            if (Navigator.canPop(context)) {
+              Navigator.pop(context);
+            } else {
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (context) => DashboardScreen()),
+                (route) => false,
+              );
+            }
+          },
           child: const Icon(
             size: 30,
             Icons.arrow_back_ios,
             color: AppTheme.red,
           ),
         ),
-        InkWell( onTap: () {
-        if (Navigator.canPop(context)) {
-          Navigator.pop(context);
-        }
-      },
+        InkWell(
+          onTap: () {
+            if (Navigator.canPop(context)) {
+              Navigator.pop(context);
+            }
+          },
           child: Text(
             'Back',
             style:

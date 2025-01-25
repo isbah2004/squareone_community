@@ -5,21 +5,27 @@ class DealProvider with ChangeNotifier {
   final List<Brand> _brands = [];
   final List<Ads> _ads = [];
   final List<Deal> _deals = [];
+  final List<Deal> _foodDeals = [];
+  List<Deal> _searchedDiscounts = [];
+  List<Deal> get searchedDiscounts => _searchedDiscounts;
+  List<Deal> _searchedFoodDiscounts = [];
+  List<Deal> get searchedFoodDiscounts => _searchedFoodDiscounts;
   bool _loading = false;
   bool get loading => _loading;
   List<Brand> get brands => _brands;
   List<Ads> get ads => _ads;
   List<Deal> get deals => _deals;
+  List<Deal> get foodDeals => _foodDeals;
 
   set loading(bool value) {
     _loading = value;
     notifyListeners();
   }
 
-  Future<void> fetchAllBrands() async {
-    loading = true;
+  Future<List<Deal>> fetchAllBrands() async {
+   
 
-    try {
+if(_brands.isEmpty){    try { loading = true;
       final response = await Api.get(url: Url.allBrands);
 
       if (response.statusCode == 200) {
@@ -28,15 +34,16 @@ class DealProvider with ChangeNotifier {
           final Map<String, dynamic> data = jsonDecode(body);
           _brands.clear();
           for (var brand in data['data']) {
-            _brands.add(Brand.fromJson(brand));
+            _brands.add(Brand.fromJson(brand, brand['brandid']));
           }
           filterAllDeals();
         }
       }
+      return _deals;
     } finally {
       loading = false;
-      notifyListeners();
-    }
+    }}
+     return _deals;
   }
 
   void filterAllDeals() {
@@ -45,6 +52,35 @@ class DealProvider with ChangeNotifier {
       for (var deal in brand.deals) {
         _deals.add(deal);
       }
+    }
+    _searchedDiscounts = _deals;
+    notifyListeners();
+  }
+
+  void searchDiscounts(String query) {
+    if (query.isEmpty) {
+      _searchedDiscounts = _deals;
+    } else {
+      final suggestion = _deals.where((deal) {
+        final dealTitle = deal.dealTitle.toLowerCase();
+        final input = query.toLowerCase();
+        return dealTitle.contains(input);
+      }).toList();
+      _searchedDiscounts = suggestion;
+    }
+    notifyListeners();
+  }
+
+  void searchFoodDiscounts(String query) {
+    if (query.isEmpty) {
+      _searchedFoodDiscounts = _foodDeals;
+    } else {
+      final suggestion = _foodDeals.where((deal) {
+        final dealTitle = deal.dealTitle.toLowerCase();
+        final input = query.toLowerCase();
+        return dealTitle.contains(input);
+      }).toList();
+      _searchedFoodDiscounts = suggestion;
     }
     notifyListeners();
   }
@@ -57,8 +93,12 @@ class DealProvider with ChangeNotifier {
     for (var brand in _brands) {
       if (brand.category == 'Food') {
         _foodBrands.add(brand);
+        for (var deal in brand.deals) {
+          _foodDeals.add(deal);
+        }
       }
     }
+    _searchedFoodDiscounts = _foodDeals;
     notifyListeners();
   }
 

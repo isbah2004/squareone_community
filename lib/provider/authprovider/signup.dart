@@ -42,10 +42,10 @@ class SignUpProvider with ChangeNotifier {
   void register({
     required context,
     required String fullName,
-    required String email,
     required String whatsAppNo,
     required String password,
   }) async {
+   final loginProvider = Provider.of<LoginProvider>(context,listen: false);
     loading = true;
     SignupModel userData = SignupModel(
         profileImage: '',
@@ -59,15 +59,13 @@ class SignUpProvider with ChangeNotifier {
     try {
       final Response response =
           await Api.post(url: Url.signUp, body: userData.toJson());
-      log(response.statusCode.toString());
+     
       final String message = jsonDecode(response.body)['message'];
-
+loginProvider.login(context: context, whatsAppNo: whatsAppNo, password: password);
       if (response.statusCode == 201) {
+
         Utils.showSuccessFlushbar(context: context, message: message);
-        Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(builder: (context) => const LoginScreen()),
-            (route) => false);
+      
       } else {
         Utils.showFailureFlushbar(context: context, message: message);
       }

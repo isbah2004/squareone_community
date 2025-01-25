@@ -1,3 +1,4 @@
+import 'package:image_picker/image_picker.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/provider/profileprovider/profile.dart';
 
@@ -11,7 +12,6 @@ class ProfileUpdateScreen extends StatefulWidget {
   const ProfileUpdateScreen({
     super.key,
     required this.initialFullname,
-
     required this.initialDob,
     required this.initialLocation,
     required this.initialGender,
@@ -22,8 +22,6 @@ class ProfileUpdateScreen extends StatefulWidget {
 }
 
 class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
-
-
   late TextEditingController fullnameController;
   late TextEditingController dobController;
   late TextEditingController locationController;
@@ -55,108 +53,178 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SingleChildScrollView(
-            child: Consumer<ProfileProvider>(
-              builder: (context,provider,child) {
-                return Column(
-                  children: [
-                    const ButtonBack(),
-                    const SizedBox(
-                      height: 30,
-                    ),
-                    Align(
-                      alignment: Alignment.center,
-                      child:  SvgPicture.asset(
-                        'assets/svg/logo.svg',
-                        height: 120, colorFilter: const ColorFilter.mode(AppTheme.red, BlendMode.srcIn),
-                      ),
-                    ),
-                    const SizedBox(height: 50),
-                   VisibleTextField(
-                          enabled: !provider.loading,
-                          onFieldSubmitted: (value) {
-                           
-                          },
-                          hintText: 'Username',
-                          controller: fullnameController,
-
-                          keyboardType: TextInputType.name,
-                        ),
-
-                        const SizedBox(
-                          height: 30,
-                        ),
-                       
-
-                
-                        GestureDetector(
-                          onTap: () async {
-                            DateTime? pickedDate = await showDatePicker(
-                              context: context,
-                              initialDate: DateTime.now(),
-                              firstDate: DateTime(1900),
-                              lastDate: DateTime.now(),
-                            );
-                            if (pickedDate != null) {
-                              dobController.text =
-                                  "${pickedDate.day.toString().padLeft(2, '0')}-${pickedDate.month.toString().padLeft(2, '0')}-${pickedDate.year}";
-                              provider.dateOfBirth = dobController.text;
-                            }
-                          },
-                          child: AbsorbPointer(
-                            child: VisibleTextField(
-                              suffix: const Icon(Icons.arrow_drop_down),
-                              hintText: 'Date of Birth',
-                              controller: dobController,
-                              keyboardType: TextInputType.datetime,
-                              onFieldSubmitted: (p0) {},
-                              enabled: !provider.loading,
-                            ),
+            child:
+                Consumer<ProfileProvider>(builder: (context, provider, child) {
+              return Column(
+                children: [
+                  const ButtonBack(),
+                  const SizedBox(
+                    height: 30,
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      showModalBottomSheet(
+                        context: context,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(25.0),
                           ),
                         ),
-                        const SizedBox(
-                          height: 30,
-                        ),
-                
-                        ReusableDropdownField(
-                          hintText: 'Location',
-                          value: provider.location,
-                          items: Constants.areas,
-                          onChanged: (String? newValue) {
-                            provider.location = newValue!;
-                          },
-                          enabled: !provider.loading,
-                        ),
-                        const SizedBox(
-                          height: 30,
-                        ),
-                        // Gender Field
-                        ReusableDropdownField(
-                          hintText: 'Gender',
-                          value: provider.gender,
-                          items: Constants.genders,
-                          onChanged: (String? newValue) {
-                            provider.gender = newValue!;
-                          },
-                          enabled: !provider.loading,
-                        ),
-                        const SizedBox(
-                          height: 30,
-                        ),
-                
-                        PrimaryButton(
-                          onTap: () {
-                            // if (_formKey.currentState!.validate()) {
-                            //   log(whatsappNumberController.text.toString());
-                            // }
-                            
-                          },
-                          title: 'Submit',
-                          isLoading: provider.loading,
-                        ),
-                         ],
-                );
-              }
-            ),
+                        builder: (context) {
+                          return Container(
+                            padding: EdgeInsets.all(20),
+                            height: 170,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.surface,
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(25.0),
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                ListTile(
+                                  leading: Icon(Icons.camera_alt,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .primary),
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    provider.pickImage(
+                                      source: ImageSource.camera,
+                                      context: context,
+                                    );
+                                  },
+                                  title: Text('Camera',
+                                      style:
+                                          AppTheme.darkText(context: context)),
+                                ),
+                                Divider(
+                                  color:
+                                      Theme.of(context).colorScheme.onSurface,
+                                  thickness: 1,
+                                ),
+                                ListTile(
+                                  leading: Icon(Icons.photo_library,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .primary),
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    provider.pickImage(
+                                      source: ImageSource.gallery,
+                                      context: context,
+                                    );
+                                  },
+                                  title: Text(
+                                    'Gallery',
+                                    style: AppTheme.lightText(context: context),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      );
+                    },
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: CircleAvatar(
+                        radius: 72,
+                        backgroundColor: AppTheme.red,
+                        child: !provider.pickerLoading
+                            ? (CircleAvatar(
+                                backgroundImage: provider.image != null
+                                    ? FileImage(provider.image!)
+                                    : CachedNetworkImageProvider(
+                                        provider.imageUrl,
+                                      ),
+                                radius: 70,
+                              ))
+                            : CircularProgressIndicator(
+                                color: AppTheme.white,
+                              ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 50),
+                  VisibleTextField(
+                    enabled: !provider.loading,
+                    onFieldSubmitted: (value) {},
+                    hintText: 'Username',
+                    controller: fullnameController,
+                    keyboardType: TextInputType.name,
+                  ),
+
+                  const SizedBox(
+                    height: 30,
+                  ),
+
+                  GestureDetector(
+                    onTap: () async {
+                      DateTime? pickedDate = await showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime(1900),
+                        lastDate: DateTime.now(),
+                      );
+                      if (pickedDate != null) {
+                        dobController.text =
+                            "${pickedDate.day.toString().padLeft(2, '0')}-${pickedDate.month.toString().padLeft(2, '0')}-${pickedDate.year}";
+                        provider.dateOfBirth = dobController.text;
+                      }
+                    },
+                    child: AbsorbPointer(
+                      child: VisibleTextField(
+                        suffix: const Icon(Icons.arrow_drop_down),
+                        hintText: 'Date of Birth',
+                        controller: dobController,
+                        keyboardType: TextInputType.datetime,
+                        onFieldSubmitted: (p0) {},
+                        enabled: !provider.loading,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 30,
+                  ),
+
+                  ReusableDropdownField(
+                    hintText: 'Location',
+                    value: provider.location,
+                    items: Constants.areas,
+                    onChanged: (String? newValue) {
+                      provider.location = newValue!;
+                    },
+                    enabled: !provider.loading,
+                  ),
+                  const SizedBox(
+                    height: 30,
+                  ),
+                  // Gender Field
+                  ReusableDropdownField(
+                    hintText: 'Gender',
+                    value: provider.gender,
+                    items: Constants.genders,
+                    onChanged: (String? newValue) {
+                      provider.gender = newValue!;
+                    },
+                    enabled: !provider.loading,
+                  ),
+                  const SizedBox(
+                    height: 30,
+                  ),
+
+                  PrimaryButton(
+                    onTap: () {
+                      provider.editProfile(
+                          context: context, fullName: fullnameController.text);
+                    },
+                    title: 'Submit',
+                    isLoading: provider.loading,
+                  ),
+                ],
+              );
+            }),
           ),
         ),
       ),

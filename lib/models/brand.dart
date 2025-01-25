@@ -47,7 +47,8 @@ class Deal {
   final String banner;
   final String category;
   final String type;
-  Deal({
+  final String brandId;
+  Deal( {required this.brandId,
     required this.category,
     required this.dealId,
     required this.type,
@@ -61,7 +62,7 @@ class Deal {
     required this.banner,
   });
 
-  factory Deal.fromJson(Map<String, dynamic> json) {
+  factory Deal.fromJson(Map<String, dynamic> json,String brandId ) {
     return Deal(
       type: json['type'] ?? '',
       category: json['category'] ?? '',
@@ -79,7 +80,7 @@ class Deal {
           ? DateTime.parse(json['createdat'])
           : DateTime.now(),
       picture: json['picture'] ?? '',
-      banner: json['banner'] ?? '',
+      banner: json['banner'] ?? '', brandId: brandId,
     );
   }
 }
@@ -109,12 +110,12 @@ class Brand {
     required this.deals,
   });
 
-  factory Brand.fromJson(Map<String, dynamic> json) {
+  factory Brand.fromJson(Map<String, dynamic> json, String brandId) {
     var workingHoursFromJson = json['workinghours'] as List;
     List<WorkingHour> workingHourList =
         workingHoursFromJson.map((i) => WorkingHour.fromJson(i)).toList();
     var dealsFromJson = json['deals'] as List;
-    List<Deal> dealList = dealsFromJson.map((i) => Deal.fromJson(i)).toList();
+    List<Deal> dealList = dealsFromJson.map((i) => Deal.fromJson(i, brandId)).toList();
 
     return Brand(
       brandId: json['brandid'],
@@ -127,6 +128,32 @@ class Brand {
       description: json['description'],
       workingHours: workingHourList,
       deals: dealList,
+    );
+  }
+
+  Brand copyWith({
+    String? brandId,
+    String? brandName,
+    String? category,
+    String? logoImage,
+    String? createdBy,
+    DateTime? createdAt,
+    String? brandWhatsappNo,
+    String? description,
+    List<WorkingHour>? workingHours,
+    List<Deal>? deals,
+  }) {
+    return Brand(
+      brandId: brandId ?? this.brandId,
+      brandName: brandName ?? this.brandName,
+      category: category ?? this.category,
+      logoImage: logoImage ?? this.logoImage,
+      createdBy: createdBy ?? this.createdBy,
+      createdAt: createdAt ?? this.createdAt,
+      brandWhatsappNo: brandWhatsappNo ?? this.brandWhatsappNo,
+      description: description ?? this.description,
+      workingHours: workingHours ?? this.workingHours,
+      deals: deals ?? this.deals,
     );
   }
 }

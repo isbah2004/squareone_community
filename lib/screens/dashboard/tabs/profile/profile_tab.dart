@@ -1,10 +1,13 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 
-class ProfileTab extends StatelessWidget {
+class ProfileTab extends StatefulWidget {
   const ProfileTab({super.key});
 
+  @override
+  State<ProfileTab> createState() => _ProfileTabState();
+}
+
+class _ProfileTabState extends State<ProfileTab> {
   @override
   Widget build(BuildContext context) {
     UserData user = DataStore.userProfile();
@@ -25,7 +28,7 @@ class ProfileTab extends StatelessWidget {
 
     return Stack(
       children: [
-        Image.asset( 
+        Image.asset(
           'assets/images/profile_background.jpg',
           fit: BoxFit.fill,
         ),
@@ -141,28 +144,18 @@ class ProfileTab extends StatelessWidget {
                   ),
                   Padding(
                     padding: EdgeInsets.only(top: context.height / 6.5),
-                    child: Consumer<ProfileProvider>(
-                        builder: (context, provider, child) {
-                      return GestureDetector(
-                        onTap: () {
-                          provider.pickImage(ImageSource.gallery);
-                        },
-                        child: Align(
-                          alignment: Alignment.topCenter,
-                          child: GestureDetector(
-                            child: CircleAvatar(
-                              radius: 72,
-                              backgroundColor: AppTheme.red,
-                              child: CircleAvatar(
-                                backgroundImage: CachedNetworkImageProvider(
-                                    user.profileImage),
-                                radius: 70,
-                              ),
-                            ),
-                          ),
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: CircleAvatar(
+                        radius: 72,
+                        backgroundColor: AppTheme.red,
+                        child: CircleAvatar(
+                          backgroundImage:
+                              CachedNetworkImageProvider(user.profileImage),
+                          radius: 70,
                         ),
-                      );
-                    }),
+                      ),
+                    ),
                   ),
                 ],
               ),

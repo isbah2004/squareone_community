@@ -1,10 +1,22 @@
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:squareone_community/constants/app_exports.dart';
+import 'package:squareone_community/provider/eventprovider/event_detail.dart';
+import 'package:squareone_community/provider/notificationprovider/notification.dart';
+import 'package:squareone_community/provider/themeprovider/theme_provider.dart';
+import 'package:squareone_community/screens/homescreen/home_screen.dart';
+@pragma('vm:entry-point')
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
+  Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+}
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
 );
+  FirebaseMessaging.onBackgroundMessage(firebaseBackgroundHandler);
   await GetStorage.init();
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(create: (context) => DashboardProviders()),
@@ -15,10 +27,12 @@ await Firebase.initializeApp(
     ChangeNotifierProvider(create: (context) => ProfileProvider()),
     ChangeNotifierProvider(create: (context) => DealProvider()),
     ChangeNotifierProvider(create: (context) => SupportProvider()),
-    ChangeNotifierProvider(create: (context) => ThemeProvider()),
     ChangeNotifierProvider(create: (context) => RedeemProvider()),
     ChangeNotifierProvider(create: (context) => ToggleTabProvider()),
     ChangeNotifierProvider(create: (context) => EventProvider()),
+    ChangeNotifierProvider(create: (context)=> ThemeProvider()),
+    ChangeNotifierProvider(create: (context)=> NotificationProvider()),
+    ChangeNotifierProvider(create: (context)=> EventDetailProvider()),
   ], child: const MyApp()));
 }
 
@@ -32,7 +46,9 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
+
     return Consumer<ThemeProvider>(builder: (context, provider, child) {
+   
       SystemChrome.setSystemUIOverlayStyle(
         SystemUiOverlayStyle(
           statusBarColor: AppTheme.transparent,

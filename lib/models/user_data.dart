@@ -33,7 +33,8 @@ class UserData {
       dateOfBirth: json['dateofbirth'],
       location: json['location'],
       gender: json['gender'],
-      profileImage: json['profileimage'],
+      profileImage:
+          json['profileimage'] == '' ? 'https://res.cloudinary.com/dxhhsvyh9/image/upload/v1737358169/profile_placeholder_bh4hyn.jpg' : json['profileimage'],
       lastLogin: json['lastlogin'],
       createdAt: json['createdat'],
     );

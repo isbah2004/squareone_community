@@ -16,7 +16,7 @@ class RedeemProvider extends ChangeNotifier {
     String chars =
         'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
     Random rand = Random();
-    return String.fromCharCodes(
+    String code = String.fromCharCodes(
       Iterable.generate(
         length,
         (_) => chars.codeUnitAt(
@@ -24,6 +24,7 @@ class RedeemProvider extends ChangeNotifier {
         ),
       ),
     );
+    return code.replaceAllMapped(RegExp(r".{3}"), (match) => "${match.group(0)}-").substring(0, length + 2);
   }
 
   String code = '';

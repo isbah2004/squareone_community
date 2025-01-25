@@ -17,7 +17,7 @@ class DiscountCard extends StatelessWidget {
     if (deal.dealId == '') {
       return const SizedBox();
     }
-    log(deal.dealId);
+
     return GestureDetector(
       onTap: () {
         Navigator.push(
@@ -33,7 +33,7 @@ class DiscountCard extends StatelessWidget {
         children: [
           Container(
             margin: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
-            height: context.height / 6,
+            height: context.height / 5,
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
@@ -51,7 +51,7 @@ class DiscountCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.max,
               children: [
                 SizedBox(
-                  width: context.width / 1.8,
+                  width: context.width / 1.6,
                   child: ClipRRect(
                     borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(10),
@@ -117,29 +117,28 @@ class DealTagline extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(10, 10, 20, 10),
         child: Align(
-          alignment: Alignment.center,
+          alignment: Alignment.topLeft,
           child: RichText(
-            textAlign: TextAlign.center,
+            textAlign: TextAlign.start,
             text: TextSpan(
               children: tagline.split(' ').map((word) {
                 final isKeyword =
                     word.toLowerCase() == 'free' || int.tryParse(word) != null;
                 return TextSpan(
-                    text: '$word ',
-                    style: isKeyword
-                        ? GoogleFonts.macondo(
-                            fontSize: 23,
-                            color: AppTheme.red,
-                            fontWeight: FontWeight.bold)
-                        : GoogleFonts.macondo(
-                            fontSize: 23,
-                            color: Theme.of(context).colorScheme.inversePrimary,
-                            fontWeight: FontWeight.bold)
-                    // ?    AppTheme.redText(
-                    //     fontSize: 20, isBold: true, context: context)
-                    // : AppTheme.darkText(
-                    //     fontSize: 20, isBold: true, context: context),
-                    );
+                  text: '$word ',
+                  style: isKeyword
+                      ? AppTheme.redText(
+                          context: context,
+                          fontSize: 23,
+                          isBold: true,
+                        )
+                      : AppTheme.darkText(
+                          fontSize: 23, isBold: true, context: context),
+                  // ?    AppTheme.redText(
+                  //     fontSize: 20, isBold: true, context: context)
+                  // : AppTheme.darkText(
+                  //     fontSize: 20, isBold: true, context: context),
+                );
               }).toList(),
             ),
             overflow: TextOverflow.visible,
@@ -189,3 +188,6 @@ class DiscountTagline extends StatelessWidget {
     );
   }
 }
+
+
+

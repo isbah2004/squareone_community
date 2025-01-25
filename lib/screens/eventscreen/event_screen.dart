@@ -1,136 +1,232 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'dart:developer';
+
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/models/event.dart';
+import 'package:squareone_community/provider/eventprovider/event_detail.dart';
 
-class EventScreen extends StatelessWidget {
+class EventScreen extends StatefulWidget {
   final Event event;
   const EventScreen({super.key, required this.event});
 
   @override
+  State<EventScreen> createState() => _EventScreenState();
+}
+
+class _EventScreenState extends State<EventScreen> {
+  @override
+  void initState() {
+    log(DataStore.userProfile().id);
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        height: context.height,
-        width: context.width,
-        color: Theme.of(context).colorScheme.surface,
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.vertical,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const ButtonBack(),
+              const SizedBox(height: 20),
+              Text(
+                widget.event.title,
+                style: AppTheme.darkText(
+                    context: context, fontSize: 28, isBold: true),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                widget.event.description,
+                style: AppTheme.darkText(context: context, fontSize: 18),
+              ),
+              const SizedBox(height: 20),
+              Row(
                 children: [
-                  const ButtonBack(),
-                  const SizedBox(
-                    height: 40,
-                  ),
+                  const Icon(Icons.calendar_month_outlined, size: 20),
+                  const SizedBox(width: 8),
                   Text(
-                    event.title,
-                    style: AppTheme.darkText(
-                        context: context, fontSize: 24, isBold: true),
+                    formatDate(widget.event.startDate),
+                    style: AppTheme.darkText(context: context, fontSize: 18),
                   ),
-                  const SizedBox(
-                    height: 10,
+                  const SizedBox(width: 8),
+                  const Text(
+                    ' - ',
+                    style: TextStyle(fontSize: 18),
                   ),
+                  const SizedBox(width: 8),
                   Text(
-                    event.description,
-                    style: AppTheme.darkText(context: context, fontSize: 16),
-                  ),
-                  SizedBox(
-                    height: (event.activities.length / 2).ceil() *
-                        (context.height / 4),
-                    child: GridView(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisSpacing: 5,
-                          mainAxisSpacing: 5,
-                          crossAxisCount: 2),
-                      children: List.generate(event.activities.length, (index) {
-                        String url = event.activities[index];
-                        return ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: SizedBox(
-                            height: context.height / 4,
-                            child: CachedNetworkImage(
-                              imageUrl: url,
-                              fit: BoxFit.fill,
-                            ),
-                          ),
-                        );
-                      }),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Consumer<RedeemProvider>(
-                          builder: (context, provider, child) {
-                        return GestureDetector(
-                          onTap: () {},
-                          child: Container(
-                            alignment: Alignment.center,
-                            height: 50,
-                            width: context.width / 2.7,
-                            decoration: BoxDecoration(
-                                color: AppTheme.red,
-                                borderRadius: BorderRadius.circular(30)),
-                            child: provider.loading
-                                ? CircularProgressIndicator(
-                                    color: Colors.white,
-                                  )
-                                : Text(
-                                    'Going',
-                                    style: AppTheme.whiteText(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.normal),
-                                  ),
-                          ),
-                        );
-                      }),
-                      Consumer<DealProvider>(
-                          builder: (context, provider, child) {
-                        return GestureDetector(
-                          onTap: () {
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //     builder: (context) => BrandScreen(
-                            //       brand: provider.brands.firstWhere(
-                            //           (brand) => brand.brandId == brandId),
-                            //     ),
-                            //   ),
-                            // );
-                          },
-                          child: Container(
-                            alignment: Alignment.center,
-                            height: 50,
-                            width: context.width / 2.7,
-                            decoration: BoxDecoration(
-                                color: Theme.of(context).colorScheme.onPrimary,
-                                borderRadius: BorderRadius.circular(30)),
-                            child: Text(
-                              'Liked',
-                              style: AppTheme.lightText(
-                                context: context,
-                                fontSize: 16,
-                              ),
-                            ),
-                          ),
-                        );
-                      }),
-                    ],
+                    formatDate(widget.event.endDate),
+                    style: AppTheme.darkText(context: context, fontSize: 18),
                   ),
                 ],
               ),
-            ),
+              const SizedBox(height: 20),
+              Expanded(
+                child: GridView.builder(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10,
+                      crossAxisCount: 2),
+                  itemCount: widget.event.activities.length,
+                  itemBuilder: (context, index) {
+                    String url = widget.event.activities[index];
+                    return ClipRRect(
+                      borderRadius: BorderRadius.circular(15),
+                      child: SizedBox(
+                        height: context.height / 4,
+                        child: CachedNetworkImage(
+                          imageUrl: url,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) => Container(
+                            color: Colors.grey[300],
+                            child: const Center(
+                                child: CircularProgressIndicator()),
+                          ),
+                          errorWidget: (context, url, error) => Container(
+                            color: Colors.redAccent,
+                            child: const Center(child: Icon(Icons.error)),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Consumer<EventDetailProvider>(
+                      builder: (context, provider, child) {
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      provider.going = widget.event.going;
+                    });
+
+                    return GestureDetector(
+                      onTap: () {
+                        provider.setGoing(
+                            going: widget.event.going,
+                            liked: widget.event.liked,
+                            eventId: widget.event.id,
+                            context: context);
+                      },
+                      child: Container(
+                        alignment: Alignment.center,
+                        height: 50,
+                        width: context.width / 2.7,
+                        decoration: BoxDecoration(
+                            color: AppTheme.red,
+                            borderRadius: BorderRadius.circular(30)),
+                        child: provider.goingLoading
+                            ? CircularProgressIndicator(
+                                color: Colors.white,
+                              )
+                            : Padding(
+                                padding: const EdgeInsets.only(left: 25),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      provider.going
+                                          ? Icons.check
+                                          : Icons.cancel,
+                                      size: 25,
+                                      color: AppTheme.white,
+                                    ),
+                                    SizedBox(
+                                      width: 10,
+                                    ),
+                                    Text(
+                                      'Going',
+                                      style: AppTheme.whiteText(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.normal),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                      ),
+                    );
+                  }),
+                  Consumer<EventDetailProvider>(
+                      builder: (context, provider, child) {
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      provider.liked = widget.event.liked;
+                    });
+
+                    return GestureDetector(
+                      onTap: () {
+                        provider.setLiked(
+                            going: widget.event.going,
+                            liked: widget.event.liked,
+                            eventId: widget.event.id,
+                            context: context);
+                      },
+                      child: Container(
+                        alignment: Alignment.center,
+                        height: 50,
+                        width: context.width / 2.7,
+                        decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            borderRadius: BorderRadius.circular(30)),
+                        child: provider.likedLoading
+                            ? CircularProgressIndicator(
+                                color: AppTheme.red,
+                              )
+                            : Padding(
+                                padding: const EdgeInsets.only(left: 25),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Icon(
+                                      provider.liked
+                                          ? Icons.check
+                                          : Icons.cancel,
+                                      size: 25,
+                                    ),
+                                    SizedBox(
+                                      width: 10,
+                                    ),
+                                    Text(
+                                      'Liked',
+                                      style: AppTheme.lightText(
+                                        context: context,
+                                        fontSize: 18,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                      ),
+                    );
+                  }),
+                ],
+              ),
+              const SizedBox(height: 20),
+            ],
           ),
         ),
       ),
     );
   }
+}
+
+String formatDate(DateTime date) {
+  const months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec'
+  ];
+  return "${months[date.month - 1]} ${date.day.toString().padLeft(2, '0')}, ${date.year}";
 }

@@ -16,7 +16,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Timer(const Duration(seconds: 2), () {
       PushNotification.requestNotificationPermission();
       if (storage.read('userData') != null) {
-        DataStore.userProfile();
+       
         Navigator.pushReplacement(context,
             MaterialPageRoute(builder: (context) => const DashboardScreen()));
       } else {

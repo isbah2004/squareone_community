@@ -34,6 +34,7 @@ class _FoodDiscountTabState extends State<FoodDiscountTab> {
             children: [
               GreyBgField(
                 controller: searchController,
+                onChanged: provider.searchFoodDiscounts,
               ),
               const SizedBox(
                 height: 20,
@@ -47,22 +48,14 @@ class _FoodDiscountTabState extends State<FoodDiscountTab> {
                       ? Center()
                       : Column(
                           children: List.generate(
-                            provider.foodBrands.length,
-                            (i) {
-                              final brand = provider.foodBrands[i];
+                            provider.searchedFoodDiscounts.length,
+                            (j) {
+                              final deal = provider.searchedFoodDiscounts[j];
 
-                              return Column(
-                                children: List.generate(
-                                  brand.deals.length,
-                                  (j) {
-                                    final deal = brand.deals[j];
-
-                                    return DiscountCard(
-                                      deal: deal,
-                                      category: brand.category, brandId: brand.brandId,
-                                    );
-                                  },
-                                ),
+                              return DiscountCard(
+                                deal: deal,
+                                category: deal.category,
+                                brandId: deal.brandId,
                               );
                             },
                           ),
@@ -70,7 +63,7 @@ class _FoodDiscountTabState extends State<FoodDiscountTab> {
             ],
           );
         }),
-      )),
+      ),),
     );
   }
 }

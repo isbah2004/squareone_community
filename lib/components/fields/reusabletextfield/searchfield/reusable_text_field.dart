@@ -17,7 +17,7 @@ class GreyBgField extends StatelessWidget {
   final int? maxLength;
   final List<TextInputFormatter>? inputFormatters;
   final EdgeInsetsGeometry? margin, padding;
-
+  final void Function(String)? onChanged;
   const GreyBgField({
     super.key,
     this.hintText = 'Search Discounts',
@@ -35,7 +35,7 @@ class GreyBgField extends StatelessWidget {
     this.maxLength,
     this.inputFormatters,
     this.margin,
-    this.padding,
+    this.padding, this.onChanged,
   });
 
   @override
@@ -62,11 +62,13 @@ class GreyBgField extends StatelessWidget {
           hintStyle: AppTheme.darkText(context: context),
           hintText: hintText,
           contentPadding: padding,
+          
           border: OutlineInputBorder(
             borderSide: BorderSide.none,
             borderRadius: BorderRadius.circular(20),
           ),
         ),
+        onChanged: onChanged,
       ),
     );
   }

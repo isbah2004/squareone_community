@@ -78,8 +78,7 @@ class ResetPasswordProvider with ChangeNotifier {
       } else {
         Utils.showFailureFlushbar(context: context, message: message);
       }
-      log(message);
-      log(response.statusCode.toString());
+    
     } catch (e) {
       Utils.showFailureFlushbar(
           context: context, message: 'An unknown error occurred');

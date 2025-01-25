@@ -1,10 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 
 class RedeemScreen extends StatelessWidget {
   final Deal deal;
-  final String brandId;
-  const RedeemScreen({super.key, required this.deal, required this.brandId});
+  final String? brandId;
+  const RedeemScreen({super.key, required this.deal, this.brandId});
 
   @override
   Widget build(BuildContext context) {
@@ -52,13 +51,6 @@ class RedeemScreen extends StatelessWidget {
                 const SizedBox(
                   height: 20,
                 ),
-                // Text(
-                //   'Lamborghini stands as a beacon of innovation and uncompromising performance, redefining the art of automotive engineering.Its unmistakable design.',
-                //   style: AppTheme.whiteText(fontSize: 14),
-                // ),
-                // const SizedBox(
-                //   height: 20,
-                // ),
                 Container(
                   width: context.width,
                   decoration: BoxDecoration(
@@ -96,7 +88,7 @@ class RedeemScreen extends StatelessWidget {
                         onTap: () {
                           provider.sendCode(
                               dealId: deal.dealId,
-                              brandId: brandId,
+                              brandId: brandId ?? '',
                               context: context);
                         },
                         child: Container(
@@ -148,6 +140,7 @@ class RedeemScreen extends StatelessWidget {
                     }),
                   ],
                 ),
+                const SizedBox(height: 20),
               ],
             ),
           ),

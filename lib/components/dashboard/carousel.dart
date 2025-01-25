@@ -1,5 +1,6 @@
+import 'dart:developer';
+
 import 'package:squareone_community/constants/app_exports.dart';
-import 'package:squareone_community/models/ads.dart';
 
 class AdsCarousel extends StatelessWidget {
   const AdsCarousel({
@@ -10,8 +11,9 @@ class AdsCarousel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<DealProvider>(builder: (context, provider, child) {
       if (provider.ads.isNotEmpty) {
+        log(provider.ads.length.toString());
         return CarouselSlider(
-          options: CarouselOptions(
+          options: CarouselOptions(enableInfiniteScroll: true,
             autoPlayCurve: Curves.fastEaseInToSlowEaseOut,
             autoPlayAnimationDuration: const Duration(milliseconds: 1500),
             height: 200,
@@ -20,9 +22,9 @@ class AdsCarousel extends StatelessWidget {
             autoPlayInterval: const Duration(seconds: 3),
             aspectRatio: 16 / 8,
             viewportFraction: 1,
+           
           ),
-          items: [
-            ...List.generate(
+          items: List.generate(
               provider.ads.length,
               (index) {
                 Ads ad = provider.ads[index];
@@ -34,7 +36,7 @@ class AdsCarousel extends StatelessWidget {
                             builder: (context) => RedeemScreen(
                                   deal: provider.deals.firstWhere(
                                       (deal) => deal.dealId == ad.dealId), brandId: ad.brandId,
-                                )));
+                                ),),);
                   },
                   child: Container(
                     width: context.width / 1.1,
@@ -50,8 +52,8 @@ class AdsCarousel extends StatelessWidget {
                 );
               },
             ),
-            const SizedBox(height: 20),
-          ],
+          
+          
         );
       }
       return SizedBox();

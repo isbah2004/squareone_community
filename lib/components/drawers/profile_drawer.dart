@@ -1,6 +1,7 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:squareone_community/constants/app_exports.dart';
+import 'package:squareone_community/provider/themeprovider/theme_provider.dart';
+import 'package:squareone_community/screens/notificationscreen/notification_screen.dart';
 
 class ProfileDrawer extends StatelessWidget {
   const ProfileDrawer({super.key});
@@ -8,7 +9,7 @@ class ProfileDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     UserData user = DataStore.userProfile();
-
+    GetStorage storage = GetStorage();
     return Drawer(
       backgroundColor: Theme.of(context).colorScheme.surface,
       child: SafeArea(
@@ -60,19 +61,6 @@ class ProfileDrawer extends StatelessWidget {
             ),
             ListTile(
               leading: Icon(
-                Icons.chat,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-              title: Text(
-                'Chat with Us',
-                style: AppTheme.darkText(context: context, fontSize: 16),
-              ),
-              onTap: () {
-                // Handle chat with us tap
-              },
-            ),
-            ListTile(
-              leading: Icon(
                 Icons.star_rate,
                 color: Theme.of(context).colorScheme.primary,
               ),
@@ -94,7 +82,10 @@ class ProfileDrawer extends StatelessWidget {
                 style: AppTheme.darkText(context: context, fontSize: 16),
               ),
               onTap: () {
-                // Handle rate us tap
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => NotificationScreen()));
               },
             ),
             ListTile(
@@ -107,7 +98,14 @@ class ProfileDrawer extends StatelessWidget {
                 style: AppTheme.darkText(context: context, fontSize: 16),
               ),
               onTap: () {
-                // Handle sign out tap
+                storage.remove('userData');
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const LoginScreen(),
+                  ),
+                  (route) => false,
+                );
               },
             ),
             Consumer<ThemeProvider>(builder: (context, provider, child) {
