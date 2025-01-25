@@ -5,34 +5,65 @@ on:
   push:
     branches:
       - master
+
 name: "Build & Release"
+
 jobs:
   build:
     name: Build & Release
     runs-on: macos-latest
     steps:
+      # Checkout code
       - uses: actions/checkout@v3
+
+      # Set up Java JDK 17 (required for Flutter)
       - uses: actions/setup-java@v3
         with:
           distribution: 'zulu'
           java-version: '17'
+
+      # Set up Flutter
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          flutter-version: '3.13.0' # Use the latest Flutter stable version
           architecture: x64
 
-      - run: flutter build apk --release --split-per-abi
-      - run: |
-          flutter build ios --no-codesign
+      # Cache Flutter dependencies to speed up builds
+      - name: Cache Flutter dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.pub-cache
+            build/
+          key: ${{ runner.os }}-flutter-${{ hashFiles('pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-flutter-
+
+      # Build APK (Android)
+      - name: Build APK
+        run: flutter build apk --release --split-per-abi
+
+      # Build IPA (iOS)
+      - name: Build iOS
+        run: |
+          flutter build ios --release --no-codesign
           cd build/ios/iphoneos
           mkdir Payload
-          cd Payload
-          ln -s ../Runner.app
-          cd ..
+          cp -R Runner.app Payload/
           zip -r app.ipa Payload
+
+      # Upload artifacts to GitHub Releases
       - name: Push to Releases
         uses: ncipollo/release-action@v1
         with:
-          artifacts: "build/app/outputs/apk/release/*,build/ios/iphoneos/app.ipa"
+          artifacts: |
+            build/app/outputs/apk/release/app-armeabi-v7a-release.apk
+            build/app/outputs/apk/release/app-arm64-v8a-release.apk
+            build/app/outputs/apk/release/app-x86_64-release.apk
+            build/ios/iphoneos/app.ipa
           tag: v1.0.${{ github.run_number }}
+          releaseName: Build v1.0.${{ github.run_number }}
           token: ${{ secrets.TOKEN }}
+          draft: false
+          prerelease: false
