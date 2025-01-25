@@ -4,7 +4,6 @@ import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/provider/eventprovider/event_detail.dart';
 import 'package:squareone_community/provider/notificationprovider/notification.dart';
 import 'package:squareone_community/provider/themeprovider/theme_provider.dart';
-import 'package:squareone_community/screens/homescreen/home_screen.dart';
 @pragma('vm:entry-point')
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 Future<void> firebaseBackgroundHandler(RemoteMessage message) async {

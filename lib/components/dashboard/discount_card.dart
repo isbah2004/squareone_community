@@ -1,7 +1,4 @@
-import 'dart:developer';
-
 import 'package:squareone_community/constants/app_exports.dart';
-
 class DiscountCard extends StatelessWidget {
   final String category, brandId;
 

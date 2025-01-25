@@ -1,5 +1,4 @@
 import 'package:squareone_community/constants/app_exports.dart';
-import 'package:squareone_community/models/ads.dart';
 
 class DealProvider with ChangeNotifier {
   final List<Brand> _brands = [];

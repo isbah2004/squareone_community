@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/models/signup.dart';

@@ -1,7 +1,6 @@
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/models/notification.dart';
 import 'package:squareone_community/provider/notificationprovider/notification.dart';
-import 'package:squareone_community/screens/eventscreen/event_screen.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
