@@ -5,55 +5,61 @@ class BrandList extends StatefulWidget {
   const BrandList({super.key, required this.brand});
 
   @override
-  _BrandListState createState() => _BrandListState();
+  State<BrandList> createState() => _BrandListState();
 }
 
 class _BrandListState extends State<BrandList> {
   @override
   Widget build(BuildContext context) {
     return widget.brand.isNotEmpty
-        ? Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: CarouselSlider(
-              options: CarouselOptions(
-                autoPlayCurve: Curves.linear,
-                autoPlayAnimationDuration: const Duration(milliseconds: 2000),
-                height: 70,
-                autoPlay: true,
-                enlargeCenterPage: false,
-                autoPlayInterval: const Duration(seconds: 2),
-                aspectRatio: 16 / 8,
-                viewportFraction: 0.23,
-                scrollDirection: Axis.horizontal,
-                enableInfiniteScroll: true,
-              ),
-              items: widget.brand.map(
-                (brand) {
-                 
-                  return GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => BrandScreen(brand: brand)));
-                    },
-                    child: Container(
-                      width: 70,
-                      height: 70,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Theme.of(context).colorScheme.onPrimary,
-                        image: DecorationImage(
-                          image: CachedNetworkImageProvider(brand.logoImage),
-                          fit: BoxFit.cover,
+        ? CarouselSlider(
+            options: CarouselOptions(
+              height: 100,
+              autoPlayCurve: Curves.linear,
+              autoPlayAnimationDuration: const Duration(milliseconds: 2000),
+              autoPlay: true,
+              enlargeCenterPage: false,
+              autoPlayInterval: const Duration(seconds: 2),
+              aspectRatio: 16 / 8,
+              viewportFraction: 0.23,
+              scrollDirection: Axis.horizontal,
+              enableInfiniteScroll: true,
+            ),
+            items: widget.brand.map(
+              (brand) {
+                return GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => BrandScreen(brand: brand),
+                      ),
+                    );
+                  },
+                  child: Container(
+                    height: 65,
+                    width: 65,
+                    decoration: BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                          color: Theme.of(context).colorScheme.onSecondary,
+                          spreadRadius: 1,
+                          offset: const Offset(5, 5),
+                          blurRadius: 5,
                         ),
+                      ],
+                      shape: BoxShape.circle,
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      image: DecorationImage(
+                        image: CachedNetworkImageProvider(brand.logoImage),
+                        fit: BoxFit.contain,
                       ),
                     ),
-                  );
-                },
-              ).toList(),
-            ),
+                  ),
+                );
+              },
+            ).toList(),
           )
-        : Container();
+        : SizedBox();
   }
 }

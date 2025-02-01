@@ -62,10 +62,10 @@ class Deal {
     required this.banner,
   });
 
-  factory Deal.fromJson(Map<String, dynamic> json,String brandId ) {
+  factory Deal.fromJson(Map<String, dynamic> json,String brandId ,String category) {
     return Deal(
       type: json['type'] ?? '',
-      category: json['category'] ?? '',
+      category: category,
       dealId: json['dealid'] ?? '',
       dealTitle: json['dealtitle'] ?? '',
       dealDescription: json['dealdescription'] ?? '',
@@ -110,12 +110,12 @@ class Brand {
     required this.deals,
   });
 
-  factory Brand.fromJson(Map<String, dynamic> json, String brandId) {
+  factory Brand.fromJson(Map<String, dynamic> json, String brandId,String category) {
     var workingHoursFromJson = json['workinghours'] as List;
     List<WorkingHour> workingHourList =
         workingHoursFromJson.map((i) => WorkingHour.fromJson(i)).toList();
     var dealsFromJson = json['deals'] as List;
-    List<Deal> dealList = dealsFromJson.map((i) => Deal.fromJson(i, brandId)).toList();
+    List<Deal> dealList = dealsFromJson.map((i) => Deal.fromJson(i, brandId,category)).toList();
 
     return Brand(
       brandId: json['brandid'],

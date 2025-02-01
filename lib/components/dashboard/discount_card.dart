@@ -1,4 +1,6 @@
 import 'package:squareone_community/constants/app_exports.dart';
+import 'package:squareone_community/screens/eventscreen/event_screen.dart';
+
 class DiscountCard extends StatelessWidget {
   final String category, brandId;
 
@@ -29,15 +31,15 @@ class DiscountCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Container(
-            margin: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
-            height: context.height / 5,
+            margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+            height: context.height / 6,
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
                   color: Theme.of(context).colorScheme.onSecondary,
-                  spreadRadius: 2,
+                  spreadRadius: 1,
                   offset: const Offset(5, 5),
-                  blurRadius: 6,
+                  blurRadius: 5,
                 ),
               ],
               color: Theme.of(context).colorScheme.surface,
@@ -48,14 +50,14 @@ class DiscountCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.max,
               children: [
                 SizedBox(
-                  width: context.width / 1.6,
+                  width: context.width / 1.8,
                   child: ClipRRect(
                     borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(10),
                         bottomLeft: Radius.circular(10)),
                     child: Image.network(
                       deal.picture,
-                      fit: BoxFit.fill,
+                      fit: BoxFit.cover,
                     ),
                   ),
                 ),
@@ -84,19 +86,48 @@ class DiscountCard extends StatelessWidget {
                           context: context, isBold: true, fontSize: 14),
                     ),
                     Text(
-                      category,
-                      style: AppTheme.darkText(
+                      deal.category,
+                      style: AppTheme.greyText(
                           context: context, isBold: false, fontSize: 12),
                     ),
                   ],
                 ),
-                Text(
-                  'At SquareOne',
-                  style: AppTheme.redText(
-                      isBold: true, fontSize: 14, context: context),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      'At SquareOne',
+                      style: AppTheme.redText(
+                          isBold: true, fontSize: 12, context: context),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text(
+                          formatDate(deal.startDate),
+                          style: AppTheme.greyText(
+                              context: context, isBold: false, fontSize: 11),
+                        ),
+                        Text(
+                          ' - ',
+                          style: AppTheme.greyText(
+                              context: context, isBold: false, fontSize: 11),
+                        ),
+                        Text(
+                          formatDate(deal.endDate),
+                          style: AppTheme.greyText(
+                              context: context, isBold: false, fontSize: 11),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ],
             ),
+          ),
+          SizedBox(
+            height: 10,
           ),
         ],
       ),
@@ -126,11 +157,11 @@ class DealTagline extends StatelessWidget {
                   style: isKeyword
                       ? AppTheme.redText(
                           context: context,
-                          fontSize: 23,
+                          fontSize: 20,
                           isBold: true,
                         )
                       : AppTheme.darkText(
-                          fontSize: 23, isBold: true, context: context),
+                          fontSize: 20, isBold: true, context: context),
                   // ?    AppTheme.redText(
                   //     fontSize: 20, isBold: true, context: context)
                   // : AppTheme.darkText(
@@ -185,6 +216,3 @@ class DiscountTagline extends StatelessWidget {
     );
   }
 }
-
-
-

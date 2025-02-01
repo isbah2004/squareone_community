@@ -57,7 +57,7 @@ class SignUpProvider with ChangeNotifier {
 
     try {
       final Response response =
-          await Api.post(url: Url.signUp, body: userData.toJson());
+          await Api.post(context: context,url: Url.signUp, body: userData.toJson());
      
       final String message = jsonDecode(response.body)['message'];
 loginProvider.login(context: context, whatsAppNo: whatsAppNo, password: password);

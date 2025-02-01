@@ -42,7 +42,7 @@ jobs:
 
       # Build APK (Android)
       - name: Build APK
-        run: flutter build apk --release --split-per-abi
+        run: flutter build apk --release
 
       # Build IPA (iOS)
       - name: Build iOS

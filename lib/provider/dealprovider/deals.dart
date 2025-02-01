@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:squareone_community/constants/app_exports.dart';
 
 class DealProvider with ChangeNotifier {
@@ -21,23 +23,22 @@ class DealProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<List<Deal>> fetchAllBrands() async {
+  Future<List<Deal>> fetchAllBrands({required context}) async {
    
 
 if(_brands.isEmpty){    try { loading = true;
-      final response = await Api.get(url: Url.allBrands);
+      final response = await Api.get(context: context,url: Url.allBrands);
 
       if (response.statusCode == 200) {
         final body = response.body;
-        if (body != null) {
-          final Map<String, dynamic> data = jsonDecode(body);
-          _brands.clear();
-          for (var brand in data['data']) {
-            _brands.add(Brand.fromJson(brand, brand['brandid']));
-          }
-          filterAllDeals();
+        final Map<String, dynamic> data = jsonDecode(body);
+        _brands.clear();
+        for (Map<String,dynamic> brand in data['data']) {
+          _brands.add(Brand.fromJson(brand, brand['brandid'],brand['category']));
+          log(brand.toString());
         }
-      }
+        filterAllDeals();
+            }
       return _deals;
     } finally {
       loading = false;
@@ -101,20 +102,18 @@ if(_brands.isEmpty){    try { loading = true;
     notifyListeners();
   }
 
-  Future<void> fetchAds() async {
+  Future<void> fetchAds({required context}) async {
     loading = true;
     try {
-      final response = await Api.get(url: Url.ads);
+      final response = await Api.get(context: context,url: Url.ads);
       if (response.statusCode == 200) {
         final body = response.body;
-        if (body != null) {
-          final Map<String, dynamic> data = jsonDecode(body);
-          _ads.clear();
-          for (var ad in data['data']) {
-            _ads.add(Ads.fromJson(ad));
-          }
+        final Map<String, dynamic> data = jsonDecode(body);
+        _ads.clear();
+        for (var ad in data['data']) {
+          _ads.add(Ads.fromJson(ad));
         }
-      }
+            }
     } finally {
       loading = false;
       notifyListeners();

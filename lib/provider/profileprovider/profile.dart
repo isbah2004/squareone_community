@@ -166,7 +166,7 @@ class ProfileProvider extends ChangeNotifier {
         _imageUrl = await uploadToCloudinary(image!) ?? user.profileImage;
       }
       final Response response =
-          await Api.put(url: Url.editProfile, body: profile.toJson());
+          await Api.put(context: context,url: Url.editProfile, body: profile.toJson());
       final String message = jsonDecode(response.body)['message'];
 
       if (response.statusCode == 200) {

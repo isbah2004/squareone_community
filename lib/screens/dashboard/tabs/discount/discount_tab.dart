@@ -1,4 +1,3 @@
-
 import 'dart:io';
 
 import 'package:squareone_community/constants/app_exports.dart';
@@ -22,17 +21,15 @@ class _DiscountTabState extends State<DiscountTab> {
       if (Platform.isIOS) {
         PushNotification.enableIOSNotifications();
       }
-
       PushNotification.requestNotificationPermission();
       PushNotification.startListeningForNewNotification(context);
       PushNotification.enableIOSNotifications();
       PushNotification.foregroundMessage();
       PushNotification.getToken();
       Provider.of<DealProvider>(context, listen: false)
-        ..fetchAllBrands()
-        ..fetchAds();
-      Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
-   
+        ..fetchAllBrands(context: context)
+        ..fetchAds(context: context);
+      Provider.of<EventProvider>(context, listen: false).fetchAllEvents(context: context);
     });
   }
 
@@ -48,10 +45,16 @@ class _DiscountTabState extends State<DiscountTab> {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: SafeArea(
-        child: SingleChildScrollView(
-          scrollDirection: Axis.vertical,
-          child: Consumer<DealProvider>(builder: (context, provider, child) {
-            return Column(
+        child: Consumer<DealProvider>(builder: (context, provider, child) {
+          return  provider.brands.isEmpty && provider.loading
+                    ? Center(
+                        child: CircularProgressIndicator(),
+                      )
+                    : provider.brands.isEmpty && !provider.loading
+                        ? NoData()
+                        : SingleChildScrollView(
+            scrollDirection: Axis.vertical,
+            child: Column(
               children: [
                 GreyBgField(
                   controller: searchController,
@@ -135,30 +138,24 @@ class _DiscountTabState extends State<DiscountTab> {
                     ),
                   ),
                 ),
-                provider.brands.isEmpty && provider.loading
-                    ? Center(
-                        child: CircularProgressIndicator(),
-                      )
-                    : provider.brands.isEmpty && !provider.loading
-                        ? Center()
-                        : Column(
-                            children: List.generate(
-                              provider.searchedDiscounts.length,
-                              (j) {
-                                final deal = provider.searchedDiscounts[j];
+                Column(
+                  children: List.generate(
+                    provider.searchedDiscounts.length,
+                    (j) {
+                      final deal = provider.searchedDiscounts[j];
 
-                                return DiscountCard(
-                                  deal: deal,
-                                  category: deal.category,
-                                  brandId: deal.brandId,
-                                );
-                              },
-                            ),
-                          ),
+                      return DiscountCard(
+                        deal: deal,
+                        category: deal.category,
+                        brandId: deal.brandId,
+                      );
+                    },
+                  ),
+                ),
               ],
-            );
-          }),
-        ),
+            ),
+          );
+        }),
       ),
     );
   }

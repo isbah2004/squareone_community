@@ -1,43 +1,136 @@
-import 'package:squareone_community/constants/app_exports.dart';
-import 'package:http/http.dart'as http;
-class Api {
-  // getProfile({required String url, required }) async {
-  //   try {
-  //     final response = await http.get(Uri.parse(url),);
-  //     if (response.statusCode == 200) {
-  //       print(response.body);
-  //     } else {
-  //       print('Failed to load profile');
-  //     }
-  //   } catch (e) {
-  //     print(e);
-  //   }
-  // }
-  static get({required String url}) async {
+import 'dart:io';
 
-      final response = await http.get(Uri.parse(url),);
-    
+import 'package:squareone_community/constants/app_exports.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
+class Api {
+  static Future<http.Response> get(
+      {required String url, required context}) async {
+    try {
+      final response = await http
+          .get(
+            Uri.parse(url),
+          )
+          .timeout(const Duration(seconds: 10));
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
         return response;
-     
-    
+      } else {
+        throw HttpException('Server error: ${response.statusCode}');
+      }
+    } on SocketException catch (_) {
+      Utils.showFailureFlushbar(
+        message: 'No internet connection',
+        context: context,
+      );
+      rethrow;
+    } on TimeoutException catch (_) {
+      Utils.showFailureFlushbar(
+        message: 'Request timed out',
+        context: context,
+      );
+      rethrow;
+    } on HttpException catch (e) {
+      Utils.showFailureFlushbar(
+        message: e.message,
+        context: context,
+      );
+      rethrow;
+    } catch (e) {
+      Utils.showFailureFlushbar(
+          message: 'Unexpected error: $e', context: context);
+      rethrow;
+    }
   }
- static post(
-    {required String url, required Map<String, dynamic> body}) async {
-      final response = await http.post(
-        Uri.parse(url),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(body),
+
+  static Future<http.Response> post(
+      {required String url,
+      required Map<String, dynamic> body,
+      required context}) async {
+    try {
+      final response = await http
+          .post(
+            Uri.parse(url),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode(body),
+          )
+          .timeout(const Duration(seconds: 10));
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return response;
+      } else {
+        throw HttpException('Server error: ${response.statusCode}');
+      }
+    } on SocketException catch (_) {
+      Utils.showFailureFlushbar(
+        message: 'No internet connection',
+        context: context,
       );
-      return response;
-    }
-    static put({required String url, required Map<String, dynamic> body}) async {
-      final response = await http.put(
-        Uri.parse(url),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode(body),
+      rethrow;
+    } on TimeoutException catch (_) {
+      Utils.showFailureFlushbar(
+        message: 'Request timed out',
+        context: context,
       );
-      return response;
+      rethrow;
+    } on HttpException catch (e) {
+      Utils.showFailureFlushbar(
+        message: e.message,
+        context: context,
+      );
+      rethrow;
+    } catch (e) {
+      Utils.showFailureFlushbar(
+          message: 'Something went wrong. Please try agian', context: context);
+      rethrow;
     }
+  }
+
+  static Future<http.Response> put({
+    required context,
+    required String url,
+    required Map<String, dynamic> body,
+  }) async {
+    try {
+      final response = await http
+          .put(
+            Uri.parse(url),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode(body),
+          )
+          .timeout(const Duration(seconds: 10));
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return response;
+      } else {
+        throw HttpException('Server error: ${response.statusCode}');
+      }
+    } on SocketException catch (_) {
+      Utils.showFailureFlushbar(
+        message: 'No internet connection',
+        context: context,
+      );
+      rethrow;
+    } on TimeoutException catch (_) {
+      Utils.showFailureFlushbar(
+        message: 'Request timed out',
+        context: context,
+      );
+      rethrow;
+    } on HttpException catch (e) {
+      Utils.showFailureFlushbar(
+        message: e.message,
+        context: context,
+      );
+      rethrow;
+    } catch (e) {
+      Utils.showFailureFlushbar(
+          message: 'Unexpected error: $e', context: context);
+      rethrow;
+    }
+  }
+}
 //   static  Future<void> sendWhatsAppMessage() async {
 //   final url = Uri.parse(
 //       'https://graph.facebook.com/v21.0/485942147942394/messages');
@@ -62,7 +155,7 @@ class Api {
 //           {"type": "text", "text": "Dynamic Value 2"},
 //         ],
 //       },
-     
+
 //     ],
 //     },
 //   };
@@ -75,8 +168,4 @@ class Api {
 //     log("Failed to send message: ${response.body}");
 //   }
 // }
-
-}
-
-
 

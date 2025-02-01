@@ -24,7 +24,7 @@ class LoginProvider with ChangeNotifier {
     loading = true;
 await PushNotification.getToken();
   
-    final Response response = await Api.post(url: Url.login, body: {
+    final Response response = await Api.post(context: context,url: Url.login, body: {
       'whatsAppNo': _phoneCode + whatsAppNo,
       'password': password,
       'fcmToken': [PushNotification.fcmToken]

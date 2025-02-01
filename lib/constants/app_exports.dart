@@ -70,3 +70,4 @@ export 'package:squareone_community/firebase_options.dart';
 export 'package:squareone_community/provider/eventprovider/event.dart';
 export 'package:cached_network_image/cached_network_image.dart';
 export 'package:squareone_community/models/ads.dart';
+export 'package:squareone_community/components/common/no_data.dart';

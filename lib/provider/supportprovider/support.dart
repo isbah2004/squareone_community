@@ -18,7 +18,7 @@ class SupportProvider extends ChangeNotifier {
 
     try {
       log(DataStore.userProfile().id);
-      final response = await Api.post(url: Url.support, body: {
+      final response = await Api.post(context: context,url: Url.support, body: {
         'title': title,
         'message': message,
         'userId': DataStore.userProfile().id,

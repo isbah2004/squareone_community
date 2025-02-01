@@ -35,7 +35,7 @@ class RedeemProvider extends ChangeNotifier {
         loading = true;
     code = generateRandomCode();
     try {
-      final response = await Api.post(
+      final response = await Api.post(context: context,
         url: Url.code,
         body: {
           'dealId': dealId,

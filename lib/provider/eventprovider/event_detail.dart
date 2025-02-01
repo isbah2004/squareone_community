@@ -52,7 +52,7 @@ setLikedStatus(){
         going: !going);
     try {
       final Response response = await
-          Api.post(url: Url.editEvent, body: eventDetail.toJson());setGoingStatus();
+          Api.post(context: context,url: Url.editEvent, body: eventDetail.toJson());setGoingStatus();
       if (response.statusCode != 200) {
        
         Utils.showFailureFlushbar(context: context, message: 'Failed to update status');
@@ -76,7 +76,7 @@ setLikedStatus(){
         going: going);
     try {
       final Response response = await
-          Api.post(url: Url.editEvent, body: eventDetail.toJson());setLikedStatus();
+          Api.post(context: context,url: Url.editEvent, body: eventDetail.toJson());setLikedStatus();
       if (response.statusCode != 200) {
         
         Utils.showFailureFlushbar(context: context, message: 'Failed to update status');

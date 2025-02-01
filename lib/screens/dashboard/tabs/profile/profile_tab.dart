@@ -126,7 +126,7 @@ class _ProfileTabState extends State<ProfileTab> {
                                           ),
                                           subtitle: Text(
                                             values[index],
-                                            style: AppTheme.greyText(
+                                            style: AppTheme.darkText(
                                                 context: context, fontSize: 14),
                                           ),
                                         ),

@@ -29,11 +29,11 @@ class EventProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<List<Event>> fetchAllEvents() async {
+  Future<List<Event>> fetchAllEvents({required context}) async {
    
     if (_events.isEmpty) { loading = false;
       try {
-        final response = await Api.post(
+        final response = await Api.post(context: context,
           url: Url.event,
           body: {
             'userId': DataStore.userProfile().id.toString(),
@@ -42,16 +42,14 @@ class EventProvider extends ChangeNotifier {
         log(response.body);
         if (response.statusCode == 200) {
           final body = response.body;
-          if (body != null) {
-            final Map<String, dynamic> data = jsonDecode(body);
-            _events.clear();
-            for (Map<String, dynamic> event in data['data']) {
-              if (!DateTime.parse(event['end_date']).isAfter(DateTime.now())) {
-                _events.add(Event.fromJson(event));
-              }
+          final Map<String, dynamic> data = jsonDecode(body);
+          _events.clear();
+          for (Map<String, dynamic> event in data['data']) {
+            if (!DateTime.parse(event['end_date']).isAfter(DateTime.now())) {
+              _events.add(Event.fromJson(event));
             }
           }
-          _searchedEvents = _events;
+                  _searchedEvents = _events;
         }
         return _events;
       } finally {

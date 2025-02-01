@@ -15,31 +15,29 @@ class NotificationProvider extends ChangeNotifier {
   List<NotificationModel> get notifications => _notifications;
   void fetchDeals(context) async {
     _deal = await Provider.of<DealProvider>(context, listen: false)
-        .fetchAllBrands();
+        .fetchAllBrands(context: context);
   }
 
   void fetchEvents(context) async {
     _event = await Provider.of<EventProvider>(context, listen: false)
-        .fetchAllEvents();
+        .fetchAllEvents(context: context);
   }
 
   Future<void> fetchNotifications(context) async {
     try {
-      final response = await Api.get(url: Url.notifications);
+      final response = await Api.get(context: context,url: Url.notifications);
       fetchDeals(context);
       fetchEvents(context);
       if (response.statusCode == 200) {
         final body = response.body;
-        if (body != null) {
-          final Map<String, dynamic> data = jsonDecode(body);
-          notifications.clear();
-          for (var data in data['data']) {
-            _notifications.add(NotificationModel.fromJson(
-              data,
-            ));
-          }
+        final Map<String, dynamic> data = jsonDecode(body);
+        notifications.clear();
+        for (var data in data['data']) {
+          _notifications.add(NotificationModel.fromJson(
+            data,
+          ));
         }
-      }
+            }
     } catch (e) {
       Utils.showFailureFlushbar(
           context: context, message: 'Something went wrong');

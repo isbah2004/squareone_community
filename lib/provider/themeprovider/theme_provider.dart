@@ -24,7 +24,7 @@ class ThemeProvider with ChangeNotifier {
     _storage.write(_themeKey, isDarkMode);
     notifyListeners();
   }
-
+ 
   Brightness get currentBrightness =>
       isDarkMode ? Brightness.light : Brightness.dark;
 }

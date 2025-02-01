@@ -60,7 +60,7 @@ class BrandInfoTab extends StatelessWidget {
                       subtitle: Text(
                         brand.brandWhatsappNo,
                         style:
-                            AppTheme.greyText(context: context, fontSize: 14),
+                            AppTheme.darkText(context: context, fontSize: 14),
                       ),
                     ),
                   ),
@@ -86,7 +86,7 @@ class BrandInfoTab extends StatelessWidget {
                                   closes
                                       ? '$day: Closed'
                                       : '$day: $start - $end',
-                                  style: AppTheme.greyText(
+                                  style: AppTheme.darkText(
                                       context: context, fontSize: 14),
                                 ),
                               ),

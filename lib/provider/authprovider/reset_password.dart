@@ -67,7 +67,7 @@ class ResetPasswordProvider with ChangeNotifier {
   Future resetPassword({required context, required String password}) async {
     loading = true;
     try {
-      final Response response = await Api.post(url: Url.newPassword, body: {
+      final Response response = await Api.post(context: context,url: Url.newPassword, body: {
         'whatsAppNo': _phoneCode + whatsappNo,
         'newPassword': password,
       });
