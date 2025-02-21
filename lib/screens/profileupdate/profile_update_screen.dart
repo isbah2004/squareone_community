@@ -1,10 +1,9 @@
 import 'package:image_picker/image_picker.dart';
 import 'package:squareone_community/constants/app_exports.dart';
-import 'package:squareone_community/provider/profileprovider/profile.dart';
 
 class ProfileUpdateScreen extends StatefulWidget {
   final String initialFullname;
-
+  final String initialImageUrl;
   final String initialDob;
   final String initialLocation;
   final String initialGender;
@@ -15,6 +14,7 @@ class ProfileUpdateScreen extends StatefulWidget {
     required this.initialDob,
     required this.initialLocation,
     required this.initialGender,
+    required this.initialImageUrl,
   });
 
   @override
@@ -52,9 +52,21 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: SingleChildScrollView(
+          child: SingleChildScrollView(   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             child:
                 Consumer<ProfileProvider>(builder: (context, provider, child) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (provider.dateOfBirth == null &&
+                    provider.gender == null &&
+                    provider.location == null &&
+                    provider.imageUrl == null) {
+                  provider.dateOfBirth = widget.initialDob;
+                  provider.gender = widget.initialGender;
+                  provider.location = widget.initialLocation;
+                  provider.imageUrl = widget.initialImageUrl;
+                }
+              });
+
               return Column(
                 children: [
                   const ButtonBack(),
@@ -136,7 +148,7 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
                                 backgroundImage: provider.image != null
                                     ? FileImage(provider.image!)
                                     : CachedNetworkImageProvider(
-                                        provider.imageUrl,
+                                        widget.initialImageUrl,
                                       ),
                                 radius: 70,
                               ))
@@ -221,6 +233,9 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
                     },
                     title: 'Submit',
                     isLoading: provider.loading,
+                  ),
+                  SizedBox(
+                    height: 20,
                   ),
                 ],
               );

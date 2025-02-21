@@ -28,7 +28,7 @@ class _SupportTabState extends State<SupportTab> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: SingleChildScrollView(
+          child: SingleChildScrollView(   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             scrollDirection: Axis.vertical,
             child:
                 Consumer<SupportProvider>(builder: (context, provider, child) {

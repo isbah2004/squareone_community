@@ -55,10 +55,18 @@ class DiscountCard extends StatelessWidget {
                     borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(10),
                         bottomLeft: Radius.circular(10)),
-                    child: Image.network(
-                      deal.picture,
-                      fit: BoxFit.cover,
-                    ),
+                    child:CachedNetworkImage(
+                          imageUrl: deal.picture,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) => Container(
+                            color: Colors.grey[300],
+                           
+                          ),
+                          errorWidget: (context, url, error) => Container(
+                            color: Colors.redAccent,
+                            child: const Center(child: Icon(Icons.error)),
+                          ),
+                        ),
                   ),
                 ),
                 const SizedBox(
@@ -80,7 +88,7 @@ class DiscountCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    Text(overflow: TextOverflow.ellipsis,
                       deal.dealTitle,
                       style: AppTheme.darkText(
                           context: context, isBold: true, fontSize: 14),

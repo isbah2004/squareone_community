@@ -23,7 +23,7 @@ class _EventsTabState extends State<EventsTab> {
       body: Consumer<EventProvider>(builder: (context, provider, child) {
         return SafeArea(
             child: SingleChildScrollView(
-          scrollDirection: Axis.vertical,
+          scrollDirection: Axis.vertical,   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           child: Column(
             children: [
               GreyBgField(

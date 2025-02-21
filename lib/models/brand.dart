@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class WorkingHour {
   final String day;
   final String end;
@@ -111,7 +113,8 @@ class Brand {
   });
 
   factory Brand.fromJson(Map<String, dynamic> json, String brandId,String category) {
-    var workingHoursFromJson = json['workinghours'] as List;
+
+    var workingHoursFromJson = jsonDecode(json['workinghours']) as List;
     List<WorkingHour> workingHourList =
         workingHoursFromJson.map((i) => WorkingHour.fromJson(i)).toList();
     var dealsFromJson = json['deals'] as List;

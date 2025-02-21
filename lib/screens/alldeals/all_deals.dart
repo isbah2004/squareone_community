@@ -37,6 +37,7 @@ class AllDealsScreen extends StatelessWidget {
                     : provider.brands.isEmpty && !provider.loading
                         ? Center()
                         : SingleChildScrollView(scrollDirection: Axis.vertical,
+                        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                           child: Column(
                               children: List.generate(
                                 provider.searchedDiscounts.length,

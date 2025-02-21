@@ -1,7 +1,7 @@
 class UserProfile {
   final String id;
   final String whatsappNo;
-  final String hashPassword;
+  final String password;
   final String fullName;
   final DateTime dateOfBirth;
   final String location;
@@ -13,7 +13,7 @@ class UserProfile {
   UserProfile({
     required this.id,
     required this.whatsappNo,
-    required this.hashPassword,
+    required this.password,
     required this.fullName,
     required this.dateOfBirth,
     required this.location,
@@ -27,7 +27,7 @@ class UserProfile {
     return UserProfile(
       id: json['id'],
       whatsappNo: json['whatsappno'],
-      hashPassword: json['hashpassward'],
+      password: json['password'],
       fullName: json['fullname'],
       dateOfBirth: DateTime.parse(json['dateofbirth']),
       location: json['location'],
@@ -42,7 +42,7 @@ class UserProfile {
     return {
       'id': id,
       'whatsappno': whatsappNo,
-      'hashpassward': hashPassword,
+      'password': password,
       'fullname': fullName,
       'dateofbirth': dateOfBirth.toIso8601String(),
       'location': location,

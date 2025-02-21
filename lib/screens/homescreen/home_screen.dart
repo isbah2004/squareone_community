@@ -8,7 +8,7 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: SafeArea(
-        child: SingleChildScrollView(
+        child: SingleChildScrollView(   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
             child: Column(
@@ -18,13 +18,13 @@ class HomeScreen extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Consumer<DataStore>(
+                      Consumer<UserProvider>(
                         builder: (context,provider,child) {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Hello ${DataStore.userProfile().fullName.split(' ').first}',
+                                'Hello ${provider.user!.fullName.split(' ').first}',
                                 style: GoogleFonts.overpass(
                                   fontSize: 24,
                                   fontWeight: FontWeight.bold,

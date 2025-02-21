@@ -1,9 +1,9 @@
 import 'package:squareone_community/constants/app_exports.dart';
 
-class DealBottomSheet extends StatelessWidget {
+class DealSuccessBottomSheet extends StatelessWidget {
   final String code;
 
-  const DealBottomSheet({
+  const DealSuccessBottomSheet({
     super.key,
     required this.code,
   });

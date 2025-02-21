@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:squareone_community/constants/app_exports.dart';
 
 class AdsCarousel extends StatelessWidget {
@@ -9,34 +7,38 @@ class AdsCarousel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<DealProvider>(builder: (context, provider, child) {
-      if (provider.ads.isNotEmpty) {
-        log(provider.ads.length.toString());
-        return CarouselSlider(
-          options: CarouselOptions(enableInfiniteScroll: true,
-            autoPlayCurve: Curves.fastEaseInToSlowEaseOut,
-            autoPlayAnimationDuration: const Duration(milliseconds: 1500),
-            height: 200,
-            autoPlay: true,
-            enlargeCenterPage: true,
-            autoPlayInterval: const Duration(seconds: 3),
-            aspectRatio: 16 / 8,
-            viewportFraction: 1,
-           
-          ),
-          items: List.generate(
+    return Consumer<DealProvider>(
+      builder: (context, provider, child) {
+        if (provider.ads.isNotEmpty) {
+
+          return CarouselSlider(
+            options: CarouselOptions(
+              enableInfiniteScroll: true,
+              autoPlayCurve: Curves.fastEaseInToSlowEaseOut,
+              autoPlayAnimationDuration: const Duration(milliseconds: 1500),
+              height: 200,
+              autoPlay: true,
+              enlargeCenterPage: true,
+              autoPlayInterval: const Duration(seconds: 3),
+              aspectRatio: 16 / 8,
+              viewportFraction: 1,
+            ),
+            items: List.generate(
               provider.ads.length,
               (index) {
                 Ads ad = provider.ads[index];
                 return GestureDetector(
                   onTap: () {
                     Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => RedeemScreen(
-                                  deal: provider.deals.firstWhere(
-                                      (deal) => deal.dealId == ad.dealId), brandId: ad.brandId,
-                                ),),);
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => RedeemScreen(
+                          deal: provider.deals
+                              .firstWhere((deal) => deal.dealId == ad.dealId),
+                          brandId: ad.brandId,
+                        ),
+                      ),
+                    );
                   },
                   child: Container(
                     width: context.width / 1.1,
@@ -47,16 +49,26 @@ class AdsCarousel extends StatelessWidget {
                     ),
                     child: ClipRRect(
                         borderRadius: BorderRadius.circular(10),
-                        child: Image.network(ad.banner, fit: BoxFit.fill)),
+                        child:CachedNetworkImage(
+                          imageUrl: ad.banner,
+                          fit: BoxFit.fill,
+                          placeholder: (context, url) => Container(
+                            color: Colors.grey[300],
+                           
+                          ),
+                          errorWidget: (context, url, error) => Container(
+                            color: Colors.redAccent,
+                            child: const Center(child: Icon(Icons.error)),
+                          ),
+                        ),),
                   ),
                 );
               },
             ),
-          
-          
-        );
-      }
-      return SizedBox();
-    });
+          );
+        }
+        return SizedBox();
+      },
+    );
   }
 }

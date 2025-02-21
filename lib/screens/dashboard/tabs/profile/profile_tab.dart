@@ -10,14 +10,6 @@ class ProfileTab extends StatefulWidget {
 class _ProfileTabState extends State<ProfileTab> {
   @override
   Widget build(BuildContext context) {
-    UserData user = DataStore.userProfile();
-    List<String> values = [
-      user.fullName,
-      user.whatsAppNo,
-      user.dateOfBirth,
-      user.location,
-      user.gender
-    ];
     List<String> keys = [
       'Username',
       'WhatsApp Number',
@@ -25,144 +17,176 @@ class _ProfileTabState extends State<ProfileTab> {
       'Location',
       'Gender'
     ];
+    List<IconData> icons = [
+      Icons.person,
+      Icons.phone,
+      Icons.calendar_today,
+      Icons.location_on,
+      Icons.wc,
+    ];
 
-    return Stack(
-      children: [
-        Image.asset(
-          'assets/images/profile_background.jpg',
-          fit: BoxFit.fill,
-        ),
-        SingleChildScrollView(
-          scrollDirection: Axis.vertical,
-          child: Column(
-            children: [
-              Stack(
+    return Consumer<UserProvider>(
+      builder: (context, provider, child) {
+        List<String> values = [
+          provider.user?.fullName??'',
+          provider.user?.whatsAppNo??'',
+          provider.user?.dateOfBirth??'',
+          provider.user?.location??'',
+          provider.user?.gender??''
+        ];
+        return Stack(
+          children: [
+            SizedBox(height: 300, child: FabricBackground()),
+            SingleChildScrollView(   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              scrollDirection: Axis.vertical,
+              child: Column(
                 children: [
-                  Column(
+                  Stack(
                     children: [
-                      SizedBox(
-                        width: context.width,
-                        height: context.height / 4.5,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(0, 50, 20, 0),
-                          child: Align(
-                            alignment: Alignment.topRight,
-                            child: InkWell(
-                              onTap: () {
-                                Scaffold.of(context).openEndDrawer();
-                              },
-                              child: const Icon(
-                                Icons.menu,
-                                color: AppTheme.white,
-                                size: 40,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        width: context.width,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(20),
-                            topRight: Radius.circular(20),
-                          ),
-                        ),
-                        child: Column(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 15, vertical: 20),
+                      Column(
+                        children: [
+                          SizedBox(
+                            width: context.width,
+                            height: context.height / 4.5,
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(0, 50, 20, 0),
                               child: Align(
                                 alignment: Alignment.topRight,
-                                child: GestureDetector(
+                                child: InkWell(
                                   onTap: () {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                ProfileUpdateScreen(
-                                                  initialFullname:
-                                                      user.fullName,
-                                                  initialDob: user.dateOfBirth,
-                                                  initialLocation:
-                                                      user.location,
-                                                  initialGender: user.gender,
-                                                )));
+                                    Scaffold.of(context).openEndDrawer();
                                   },
-                                  child: CircleAvatar(
-                                      backgroundColor:
-                                          Theme.of(context).colorScheme.primary,
-                                      child: const Icon(Icons.edit)),
+                                  child: const Icon(
+                                    Icons.menu,
+                                    color: AppTheme.white,
+                                    size: 40,
+                                  ),
                                 ),
                               ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(15, 30, 15, 0),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  ...List.generate(keys.length, (index) {
-                                    return Padding(
-                                      padding:
-                                          const EdgeInsets.only(bottom: 20),
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .onPrimaryContainer,
-                                          borderRadius: BorderRadius.circular(
-                                            20,
-                                          ),
-                                        ),
-                                        child: ListTile(
-                                          leading: const Icon(Icons.person,
-                                              color: AppTheme.red),
-                                          title: Text(
-                                            keys[index],
-                                            style: AppTheme.darkText(
-                                                context: context, isBold: true),
-                                          ),
-                                          subtitle: Text(
-                                            values[index],
-                                            style: AppTheme.darkText(
-                                                context: context, fontSize: 14),
-                                          ),
-                                        ),
-                                      ),
-                                    );
-                                  }),
-                                  const SizedBox(height: 20),
-                                ],
+                          ),
+                          Container(
+                            width: context.width,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.surface,
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(20),
+                                topRight: Radius.circular(20),
                               ),
                             ),
-                          ],
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 15, vertical: 20),
+                                  child: Align(
+                                    alignment: Alignment.topRight,
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    ProfileUpdateScreen(
+                                                      initialImageUrl: provider
+                                                          .user!.profileImage,
+                                                      initialFullname: provider
+                                                          .user!.fullName,
+                                                      initialDob: provider
+                                                          .user!.dateOfBirth,
+                                                      initialLocation: provider
+                                                          .user!.location,
+                                                      initialGender:
+                                                          provider.user!.gender,
+                                                    )));
+                                      },
+                                      child: CircleAvatar(
+                                          backgroundColor: Theme.of(context)
+                                              .colorScheme
+                                              .primary,
+                                          child: const Icon(Icons.edit)),
+                                    ),
+                                  ),
+                                ),
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.fromLTRB(15, 30, 15, 0),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      ...List.generate(keys.length, (index) {
+                                        return Padding(
+                                          padding:
+                                              const EdgeInsets.only(bottom: 20),
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onPrimaryContainer,
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                20,
+                                              ),
+                                            ),
+                                            child: ListTile(
+                                              leading: Icon(icons[index],
+                                                  color: AppTheme.red),
+                                              title: Text(
+                                                keys[index],
+                                                style: AppTheme.darkText(
+                                                    context: context,
+                                                    isBold: true),
+                                              ),
+                                              subtitle: Text(
+                                                values[index],
+                                                style: AppTheme.darkText(
+                                                    context: context,
+                                                    fontSize: 14),
+                                              ),
+                                            ),
+                                          ),
+                                        );
+                                      }),
+                                      const SizedBox(height: 20),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(top: context.height / 6.5),
+                        child: Align(
+                          alignment: Alignment.topCenter,
+                          child: CircleAvatar(
+                            radius: 72,
+                            backgroundColor: AppTheme.red,
+                            child: ClipOval(
+                              child: CachedNetworkImage(
+                                imageUrl: provider.user!.profileImage,
+                                placeholder: (context, url) =>
+                                    CircularProgressIndicator(), // Loader
+                                errorWidget: (context, url, error) =>
+                                    Icon(Icons.error), // Fallback
+                                fit: BoxFit.cover,
+                                width: 140, // Ensures proper cropping
+                                height: 140,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ],
                   ),
-                  Padding(
-                    padding: EdgeInsets.only(top: context.height / 6.5),
-                    child: Align(
-                      alignment: Alignment.topCenter,
-                      child: CircleAvatar(
-                        radius: 72,
-                        backgroundColor: AppTheme.red,
-                        child: CircleAvatar(
-                          backgroundImage:
-                              CachedNetworkImageProvider(user.profileImage),
-                          radius: 70,
-                        ),
-                      ),
-                    ),
-                  ),
                 ],
               ),
-            ],
-          ),
-        ),
-      ],
+            ),
+          ],
+        );
+      },
     );
   }
 }

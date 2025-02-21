@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:http/http.dart' as http;
-import 'dart:convert';
 
 class Api {
   static Future<http.Response> get(
@@ -14,11 +13,7 @@ class Api {
           )
           .timeout(const Duration(seconds: 10));
 
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return response;
-      } else {
-        throw HttpException('Server error: ${response.statusCode}');
-      }
+      return response;
     } on SocketException catch (_) {
       Utils.showFailureFlushbar(
         message: 'No internet connection',
@@ -39,7 +34,7 @@ class Api {
       rethrow;
     } catch (e) {
       Utils.showFailureFlushbar(
-          message: 'Unexpected error: $e', context: context);
+          message: 'Something went wrong. Please try agian', context: context);
       rethrow;
     }
   }
@@ -57,11 +52,7 @@ class Api {
           )
           .timeout(const Duration(seconds: 10));
 
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return response;
-      } else {
-        throw HttpException('Server error: ${response.statusCode}');
-      }
+      return response;
     } on SocketException catch (_) {
       Utils.showFailureFlushbar(
         message: 'No internet connection',
@@ -101,11 +92,7 @@ class Api {
           )
           .timeout(const Duration(seconds: 10));
 
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return response;
-      } else {
-        throw HttpException('Server error: ${response.statusCode}');
-      }
+      return response;
     } on SocketException catch (_) {
       Utils.showFailureFlushbar(
         message: 'No internet connection',
@@ -126,7 +113,7 @@ class Api {
       rethrow;
     } catch (e) {
       Utils.showFailureFlushbar(
-          message: 'Unexpected error: $e', context: context);
+          message: 'Something went wrong. Please try agian', context: context);
       rethrow;
     }
   }
@@ -168,4 +155,3 @@ class Api {
 //     log("Failed to send message: ${response.body}");
 //   }
 // }
-

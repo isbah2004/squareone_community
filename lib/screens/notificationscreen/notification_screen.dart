@@ -47,69 +47,81 @@ class _NotificationScreenState extends State<NotificationScreen> {
               } else if (snapshot.hasError) {
                 return Center(child: Text('Error loading notifications'));
               } else {
-                return Expanded(
-                  child: ListView.builder(
-                    itemCount: provider.notifications.length,
-                    itemBuilder: (context, index) {
-                      NotificationModel notification =
-                          provider.notifications[index];
+                return provider.notifications.isEmpty
+                    ? Center(
+                        child: NoData(),
+                      )
+                    : Column(
+                        children: [
+                          Expanded(
+                            child: ListView.builder(
+                              itemCount: provider.notifications.length,
+                              itemBuilder: (context, index) {
+                              
+                                NotificationModel notification =
+                                    provider.notifications[index];
+                              
+                                return Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 8, horizontal: 16.0),
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onPrimaryContainer,
+                                      borderRadius: BorderRadius.circular(15),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black12,
+                                          blurRadius: 5,
+                                          offset: Offset(0, 5),
+                                        ),
+                                      ],
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 10),
+                                      child: ListTile(
+                                        // leading: Icon(Icons.camera_alt),
+                                        leading: notification.type == 'general'
+                                            ? Icon(Icons.camera_alt)
+                                            : CircleAvatar(
+                                                backgroundImage:
+                                                    CachedNetworkImageProvider(
+                                                  provider.getLogoImage(
+                                                      notification:
+                                                          notification,
+                                                      context: context),
+                                                ),
+                                              ),
+                                        title: Text(
+                                          notification.title,
+                                          style: AppTheme.darkText(
+                                              context: context,
+                                              fontSize: 17,
+                                              isBold: true),
+                                        ),
+                                        subtitle: Text(
+                                          notification.description,
+                                          style: AppTheme.darkText(
+                                              context: context, fontSize: 15),
+                                        ),
 
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 8, horizontal: 16.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .onPrimaryContainer,
-                            borderRadius: BorderRadius.circular(15),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black12,
-                                blurRadius: 5,
-                                offset: Offset(0, 5),
-                              ),
-                            ],
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
-                            child: ListTile(
-                              leading: Icon(Icons.camera_alt),
-                              // leading: notification.type == 'general'
-                              //   ? Icon(Icons.camera_alt)
-                              //   : CircleAvatar(
-                              //     backgroundImage:
-                              //       CachedNetworkImageProvider(
-                              //         notification.type == 'deal'
-                              //           ? deal.banner
-                              //           : event.banner),
-                              //   ),
-                              title: Text(
-                                notification.title,
-                                style: AppTheme.darkText(
-                                    context: context,
-                                    fontSize: 17,
-                                    isBold: true),
-                              ),
-                              subtitle: Text(
-                                notification.description,
-                                style: AppTheme.darkText(
-                                    context: context, fontSize: 15),
-                              ),
-
-                              onTap: () {
-                                // Check if a deal exists with the given dealId
-                                provider.handleNavigation(
-                                    notification: notification,
-                                    context: context);
+                                        onTap: () {
+                                          // Check if a deal exists with the given dealId
+                                          provider.handleNavigation(
+                                              notification: notification,
+                                              context: context);
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                );
                               },
                             ),
                           ),
-                        ),
+                        ],
                       );
-                    },
-                  ),
-                );
               }
             },
           ),

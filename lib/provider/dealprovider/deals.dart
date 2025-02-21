@@ -1,6 +1,5 @@
-import 'dart:developer';
-
 import 'package:squareone_community/constants/app_exports.dart';
+import 'dart:developer';
 
 class DealProvider with ChangeNotifier {
   final List<Brand> _brands = [];
@@ -8,8 +7,9 @@ class DealProvider with ChangeNotifier {
   final List<Deal> _deals = [];
   final List<Deal> _foodDeals = [];
   List<Deal> _searchedDiscounts = [];
-  List<Deal> get searchedDiscounts => _searchedDiscounts;
   List<Deal> _searchedFoodDiscounts = [];
+  List<Deal> get searchedDiscounts => _searchedDiscounts;
+
   List<Deal> get searchedFoodDiscounts => _searchedFoodDiscounts;
   bool _loading = false;
   bool get loading => _loading;
@@ -24,26 +24,29 @@ class DealProvider with ChangeNotifier {
   }
 
   Future<List<Deal>> fetchAllBrands({required context}) async {
-   
+    _fetchAds(context: context);
+    if (_brands.isEmpty) {
+      try {
+        loading = true;
+        final response = await Api.get(context: context, url: Url.allBrands);
 
-if(_brands.isEmpty){    try { loading = true;
-      final response = await Api.get(context: context,url: Url.allBrands);
-
-      if (response.statusCode == 200) {
-        final body = response.body;
-        final Map<String, dynamic> data = jsonDecode(body);
-        _brands.clear();
-        for (Map<String,dynamic> brand in data['data']) {
-          _brands.add(Brand.fromJson(brand, brand['brandid'],brand['category']));
-          log(brand.toString());
+        if (response.statusCode == 200) {
+          final body = response.body;
+          final Map<String, dynamic> data = jsonDecode(body);
+          _brands.clear();
+          for (Map<String, dynamic> brand in data['data']) {
+            _brands.add(
+                Brand.fromJson(brand, brand['brandid'], brand['category']));
+          }
+          filterFoodBrands();
+          filterAllDeals();
         }
-        filterAllDeals();
-            }
-      return _deals;
-    } finally {
-      loading = false;
-    }}
-     return _deals;
+        return _deals;
+      } finally {
+        loading = false;
+      }
+    }
+    return _deals;
   }
 
   void filterAllDeals() {
@@ -91,21 +94,24 @@ if(_brands.isEmpty){    try { loading = true;
   void filterFoodBrands() {
     _foodBrands.clear();
     for (var brand in _brands) {
-      if (brand.category == 'Food') {
+      if (brand.category != 'Food') {
+      } else {
         _foodBrands.add(brand);
         for (var deal in brand.deals) {
           _foodDeals.add(deal);
+          log('Deal Title: ${deal.dealTitle}');
         }
       }
     }
+
     _searchedFoodDiscounts = _foodDeals;
     notifyListeners();
   }
 
-  Future<void> fetchAds({required context}) async {
+  Future<void> _fetchAds({required context}) async {
     loading = true;
     try {
-      final response = await Api.get(context: context,url: Url.ads);
+      final response = await Api.get(context: context, url: Url.ads);
       if (response.statusCode == 200) {
         final body = response.body;
         final Map<String, dynamic> data = jsonDecode(body);
@@ -113,7 +119,7 @@ if(_brands.isEmpty){    try { loading = true;
         for (var ad in data['data']) {
           _ads.add(Ads.fromJson(ad));
         }
-            }
+      }
     } finally {
       loading = false;
       notifyListeners();

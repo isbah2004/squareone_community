@@ -109,6 +109,7 @@ class BrandInfoTab extends StatelessWidget {
   }
 }
 
+
 class ExpandableTile extends StatefulWidget {
   final String title;
   final IconData icon;
@@ -122,11 +123,47 @@ class ExpandableTile extends StatefulWidget {
   });
 
   @override
-  _ExpandableTileState createState() => _ExpandableTileState();
+  State<ExpandableTile> createState() => _ExpandableTileState();
 }
 
-class _ExpandableTileState extends State<ExpandableTile> {
+class _ExpandableTileState extends State<ExpandableTile>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _heightFactor;
+  late Animation<double> _iconRotation;
   bool _isExpanded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 300),
+      vsync: this,
+    );
+    _heightFactor = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+    _iconRotation = Tween<double>(begin: 0, end: 0.5).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _handleTap() {
+    setState(() {
+      _isExpanded = !_isExpanded;
+      if (_isExpanded) {
+        _controller.forward();
+      } else {
+        _controller.reverse();
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -139,30 +176,36 @@ class _ExpandableTileState extends State<ExpandableTile> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ListTile(
-            leading: Icon(widget.icon, color: AppTheme.red),
-            title: Text(
-              widget.title,
-              style: AppTheme.darkText(context: context, isBold: true),
-            ),
-            trailing: IconButton(
-              icon: Icon(
-                _isExpanded ? Icons.expand_less : Icons.expand_more,
-                color: AppTheme.red,
-              ),
-              onPressed: () {
-                setState(() {
-                  _isExpanded = !_isExpanded;
-                });
+            leading: Icon(widget.icon, color: Colors.red),
+            title: Text(widget.title,
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            trailing: AnimatedBuilder(
+              animation: _iconRotation,
+              builder: (context, child) {
+                return Transform.rotate(
+                  angle: _iconRotation.value * 3.1416, // Rotate half turn
+                  child: Icon(Icons.expand_more, color: Colors.red),
+                );
               },
             ),
+            onTap: _handleTap,
           ),
-          Padding(
-            padding: const EdgeInsets.only(left: 40, bottom: 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: _isExpanded
-                  ? widget.children
-                  : widget.children.take(2).toList(),
+          ClipRect(
+            child: AnimatedBuilder(
+              animation: _heightFactor,
+              builder: (context, child) {
+                return Align(
+                  alignment: Alignment.topLeft,
+                  heightFactor: _heightFactor.value,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 40, bottom: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: widget.children,
+                    ),
+                  ),
+                );
+              },
             ),
           ),
         ],
@@ -170,3 +213,5 @@ class _ExpandableTileState extends State<ExpandableTile> {
     );
   }
 }
+
+

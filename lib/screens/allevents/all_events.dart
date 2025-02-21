@@ -38,7 +38,7 @@ class AllEventsScreen extends StatelessWidget {
                 )
               : provider.events.isEmpty && !provider.loading
                   ? Center()
-                  : SingleChildScrollView(
+                  : SingleChildScrollView(   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                     scrollDirection: Axis.vertical,
                     child: Column(
                         children: List.generate(

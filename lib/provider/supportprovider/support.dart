@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:squareone_community/constants/app_exports.dart';
 
 class SupportProvider extends ChangeNotifier {
@@ -16,16 +14,17 @@ class SupportProvider extends ChangeNotifier {
       required context}) async {
     loading = true;
 
+        final user= Provider.of<UserProvider>(context,listen: false).user!;
     try {
-      log(DataStore.userProfile().id);
+    
       final response = await Api.post(context: context,url: Url.support, body: {
         'title': title,
         'message': message,
-        'userId': DataStore.userProfile().id,
+        'userId': user.id,
         'status': 'true',
       });
-      log(response.statusCode.toString());
-      log(response.body.toString());
+      // log(response.statusCode.toString());
+      // log(response.body.toString());
       if (response.statusCode == 201) {
         Utils.showSuccessFlushbar(
             context: context,

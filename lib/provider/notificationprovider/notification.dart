@@ -1,4 +1,3 @@
-
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/models/event.dart';
 import 'package:squareone_community/models/notification.dart';
@@ -10,7 +9,7 @@ class NotificationProvider extends ChangeNotifier {
   List<Event> _event = [];
   List<Event> get event => _event;
 
-  final List<NotificationModel> _notifications = [];
+  List<NotificationModel> _notifications = [];
 
   List<NotificationModel> get notifications => _notifications;
   void fetchDeals(context) async {
@@ -24,46 +23,56 @@ class NotificationProvider extends ChangeNotifier {
   }
 
   Future<void> fetchNotifications(context) async {
-    try {
-      final response = await Api.get(context: context,url: Url.notifications);
-      fetchDeals(context);
-      fetchEvents(context);
-      if (response.statusCode == 200) {
-        final body = response.body;
-        final Map<String, dynamic> data = jsonDecode(body);
-        notifications.clear();
-        for (var data in data['data']) {
-          _notifications.add(NotificationModel.fromJson(
-            data,
-          ));
+    if (_notifications.isEmpty) {
+      try {
+        final response =
+            await Api.get(context: context, url: Url.notifications);
+        fetchDeals(context);
+        fetchEvents(context);
+        if (response.statusCode == 200) {
+          final body = response.body;
+          final Map<String, dynamic> data = jsonDecode(body);
+          notifications.clear();
+          for (var data in data['data']) {
+            _notifications.add(
+              NotificationModel.fromJson(
+                data,
+              ),
+            );
+          }
+          _notifications = _notifications.reversed.toList();
+        //  for (var event in _notifications.where((event) => event.type == 'event')) {
+        //    log(event.eventId.toString());
+        //  }
         }
-            }
-    } catch (e) {
-      Utils.showFailureFlushbar(
-          context: context, message: 'Something went wrong');
-    } finally {}
+      } catch (e) {
+        Utils.showFailureFlushbar(
+            context: context, message: 'Something went wrong');
+      }
+    }
   }
 
-void  handleNavigation(
-      {
-      required NotificationModel notification,
-      
-      required context}) {
-    var dealExists = _deal.any((deal) => deal.dealId == notification.dealId);
-    var eventExists = _event.any((event) => event.id == notification.eventId);
+  void handleNavigation(
+      {required NotificationModel notification, required context}) {
+    bool dealExists = _deal.any((deal) => deal.dealId == notification.dealId);
+    bool eventExists = _event.any((event) => event.id == notification.eventId);
 
     if (notification.type == 'deal') {
       if (dealExists) {
-       
-        var deal =
+        Deal deal =
             _deal.firstWhere((deal) => deal.dealId == notification.dealId);
-        Navigator.push(context, MaterialPageRoute(builder: (context) {
-          return RedeemScreen(deal: deal, brandId: deal.brandId);
-        }));
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) {
+              return RedeemScreen(deal: deal, brandId: deal.brandId);
+            },
+          ),
+        );
       } else {}
     } else if (notification.type == 'event') {
       if (eventExists) {
-        var event =
+        Event event =
             _event.firstWhere((event) => event.id == notification.eventId);
         Navigator.push(context, MaterialPageRoute(builder: (context) {
           return EventScreen(event: event);
@@ -71,31 +80,31 @@ void  handleNavigation(
       } else {}
     } else {}
   }
-void  getLogoImage(
-      {
-      required NotificationModel notification,
-      
-      required context}) {
+
+  String getLogoImage(
+      {required NotificationModel notification, required context}) {
     var dealExists = _deal.any((deal) => deal.dealId == notification.dealId);
     var eventExists = _event.any((event) => event.id == notification.eventId);
 
     if (notification.type == 'deal') {
       if (dealExists) {
-       
         var deal =
             _deal.firstWhere((deal) => deal.dealId == notification.dealId);
-        Navigator.push(context, MaterialPageRoute(builder: (context) {
-          return RedeemScreen(deal: deal, brandId: deal.brandId);
-        }));
-      } else {}
+        return deal.banner;
+      } else {
+        return '';
+      }
     } else if (notification.type == 'event') {
       if (eventExists) {
+       
         var event =
-            _event.firstWhere((event) => event.id == notification.eventId);
-        Navigator.push(context, MaterialPageRoute(builder: (context) {
-          return EventScreen(event: event);
-        }));
-      } else {}
-    } else {}
+            _event.firstWhere((event) => event.id == notification.eventId); 
+        return event.banner;
+      } else {
+        return '';
+      }
+    } else {
+      return '';
+    }
   }
 }

@@ -1,30 +1,28 @@
-import 'dart:developer';
 import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:crypto/crypto.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 
-class ProfileProvider extends ChangeNotifier {
-  static UserData user = DataStore.userProfile();
+class ProfileProvider extends UserProvider {
   final storage = GetStorage();
-  String _dateOfBirth = user.dateOfBirth;
-  String get dateOfBirth => _dateOfBirth;
-  set dateOfBirth(String value) {
+  String? _dateOfBirth ;
+  String? get dateOfBirth => _dateOfBirth;
+  set dateOfBirth(String? value) {
     _dateOfBirth = value;
     notifyListeners();
   }
 
-  String _location = user.location;
-  String get location => _location;
-  set location(String value) {
+  String? _location;
+  String? get location => _location;
+  set location(String? value) {
     _location = value;
     notifyListeners();
   }
 
-  String _gender = user.gender;
-  String get gender => _gender;
-  set gender(String value) {
+  String? _gender;
+  String? get gender => _gender;
+  set gender(String? value) {
     _gender = value;
     notifyListeners();
   }
@@ -42,11 +40,11 @@ class ProfileProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  String _imageUrl = user.profileImage;
+  String? _imageUrl;
   File? _image;
-  String get imageUrl => _imageUrl;
+  String? get imageUrl => _imageUrl;
   File? get image => _image;
-  set imageUrl(String value) {
+  set imageUrl(String? value) {
     _imageUrl = value;
     notifyListeners();
   }
@@ -68,7 +66,6 @@ class ProfileProvider extends ChangeNotifier {
     } catch (e) {
       Utils.showFailureFlushbar(
           context: context, message: 'An unknown error occurred');
-      log('Error picking image: $e');
     } finally {
       pickerLoading = false;
     }
@@ -95,14 +92,11 @@ class ProfileProvider extends ChangeNotifier {
       if (response.statusCode == 200) {
         final responseData = await response.stream.bytesToString();
         final jsonData = json.decode(responseData);
-        log('Upload successful: ${jsonData['secure_url']}');
         return jsonData['secure_url'];
       } else {
-        log('Upload failed: ${response.statusCode} ${response.request}');
         return null;
       }
     } catch (e) {
-      log('Error uploading image: $e');
       return null;
     }
   }
@@ -132,11 +126,11 @@ class ProfileProvider extends ChangeNotifier {
 
     // Process the response
     if (response.statusCode == 200) {
-      final responseData = await response.stream.bytesToString();
-      final jsonData = json.decode(responseData);
-      log('Delete successful: ${jsonData['result']}');
+      // final responseData = await response.stream.bytesToString();
+      // final jsonData = json.decode(responseData);
+      // log('Delete successful: ${jsonData['result']}');
     } else {
-      log('Delete failed: ${response.statusCode} ${response.request}');
+      // log('Delete failed: ${response.statusCode} ${response.request}');
     }
   }
 
@@ -154,48 +148,38 @@ class ProfileProvider extends ChangeNotifier {
   }) async {
     loading = true;
 
-    try {
-      EditProfile profile = EditProfile(
-          id: DataStore.userProfile().id,
-          fullName: fullName,
-          dateOfBirth: _dateOfBirth,
-          location: _location,
-          gender: _gender,
-          profileImage: _imageUrl);
-      if (image != null) {
-        _imageUrl = await uploadToCloudinary(image!) ?? user.profileImage;
-      }
-      final Response response =
-          await Api.put(context: context,url: Url.editProfile, body: profile.toJson());
-      final String message = jsonDecode(response.body)['message'];
-
-      if (response.statusCode == 200) {
-        Navigator.pop(context);
-        Utils.showSuccessFlushbar(context: context, message: message);
-        UserData userData = UserData(
-          id: DataStore.userProfile().id,
-          fullName: fullName,
-          whatsAppNo: DataStore.userProfile().whatsAppNo,
-          password: DataStore.userProfile().password,
-          dateOfBirth: dateOfBirth,
-          location: location,
-          gender: gender,
-          profileImage: _imageUrl,
-          lastLogin: DataStore.userProfile().lastLogin,
-          createdAt: DataStore.userProfile().createdAt,
-        );
-        storage.write('userData', userData.toJson());
-        log(user.profileImage);
-      }
-    } catch (e) {
-      log(e.toString());
-      Utils.showFailureFlushbar(
-          context: context, message: 'An unknown error occurred');
-    } finally {
-      loading = false;
-
-    
+    EditProfile profile = EditProfile(
+        id: loadUser().id,
+        fullName: fullName,
+        dateOfBirth: _dateOfBirth!,
+        location: _location!,
+        gender: _gender!,
+        profileImage: _imageUrl!);
+    if (image != null) {
+      _imageUrl = await uploadToCloudinary(image!) ?? user!.profileImage;
     }
+    final Response response = await Api.put(
+        context: context, url: Url.editProfile, body: profile.toJson());
+    final String message = jsonDecode(response.body)['message'];
+    UserData userData = UserData(
+      id: loadUser().id,
+      fullName: fullName,
+      whatsAppNo: loadUser().whatsAppNo,
+      password: loadUser().password,
+      dateOfBirth: _dateOfBirth!,
+      location: _location!,
+      gender: _gender!,
+      profileImage: _imageUrl!,
+      lastLogin: DateTime.now().toString(),
+      createdAt: loadUser().createdAt,
+    );
+    if (response.statusCode == 200) {
+      updateUser(newUser: userData);
+      loadUser();
+      Navigator.pop(context);
+      Utils.showSuccessFlushbar(context: context, message: message);
+    }
+    loading = false;
   }
 
   // Future<void> uploadImage() async {
@@ -240,7 +224,6 @@ class ProfileProvider extends ChangeNotifier {
   //   // catch (e) {
   //   loading = false;
   // }  final GetStorage _storage = GetStorage();
-
 }
 
 // void login({

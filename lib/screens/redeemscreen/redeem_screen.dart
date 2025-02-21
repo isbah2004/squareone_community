@@ -13,7 +13,7 @@ class RedeemScreen extends StatelessWidget {
         width: context.width,
         decoration: BoxDecoration(
           image: DecorationImage(
-            fit: BoxFit.fill,
+            fit: BoxFit.cover,
             image: CachedNetworkImageProvider(deal.banner),
             colorFilter: ColorFilter.mode(
                 Colors.black.withOpacity(0.3), BlendMode.darken),
@@ -29,24 +29,48 @@ class RedeemScreen extends StatelessWidget {
                 const SizedBox(
                   height: 40,
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    CircleAvatar(
+                SizedBox(width: context.width,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      CircleAvatar(
                       radius: 30,
                       backgroundColor: Theme.of(context).colorScheme.surface,
-                      backgroundImage: NetworkImage(deal.picture),
-                    ),
-                    const SizedBox(
-                      width: 15,
-                    ),
-                    Text(deal.dealTitle,
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold)),
-                  ],
+                      child: ClipOval(
+                        child: CachedNetworkImage(
+                        imageUrl: deal.picture,
+                        placeholder: (context, url) =>
+                          CircularProgressIndicator(
+                          color: Colors.white,
+                        ), // Loader
+                            errorWidget: (context, url, error) => Icon(
+                              Icons.error,
+                              color: Colors.red,
+                            ), // Fallback
+                            fit: BoxFit.fill,
+                            width: 60, // Ensures proper cropping
+                            height: 60,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 15,
+                      ),
+                      Flexible(
+                        child: Text(
+                          deal.dealTitle,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          ),
+                          textAlign: TextAlign.end,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(
                   height: 20,

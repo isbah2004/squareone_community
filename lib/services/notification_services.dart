@@ -35,12 +35,12 @@ class PushNotification {
       sound: true,
     );
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-      debugPrint('User authorized');
+      // debugPrint('User authorized');
     } else if (settings.authorizationStatus ==
         AuthorizationStatus.provisional) {
-      debugPrint('User provisional');
+      // debugPrint('User provisional');
     } else {
-      debugPrint('User declined');
+      // debugPrint('User declined');
       Future.delayed(const Duration(seconds: 3), () {
         AppSettings.openAppSettings(type: AppSettingsType.notification);
       });
@@ -55,10 +55,10 @@ class PushNotification {
     );
     FirebaseMessaging.onMessage.listen((RemoteMessage? message) {
       if (message != null) {
-        log(
-          'Message received in foreground: ${message.notification?.title}, ${message.notification?.body},${message.data['identifier']}, ${message.sentTime}',
-        );
-        debugPrint('Message data: ${message.data}');
+        // log(
+        //   'Message received in foreground: ${message.notification?.title}, ${message.notification?.body},${message.data['identifier']}, ${message.sentTime}',
+        // );
+        // debugPrint('Message data: ${message.data}');
 
         showNotification(message.notification);
       }

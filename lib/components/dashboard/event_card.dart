@@ -47,9 +47,16 @@ class EventCard extends StatelessWidget {
             width: context.width,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: Image.network(
-                event.banner,
-                fit: BoxFit.fill,
+              child: CachedNetworkImage(
+                imageUrl: event.banner,
+                fit: BoxFit.cover,
+                placeholder: (context, url) => Container(
+                  color: Colors.grey[300],
+                ),
+                errorWidget: (context, url, error) => Container(
+                  color: Colors.redAccent,
+                  child: const Center(child: Icon(Icons.error)),
+                ),
               ),
             ),
           ),

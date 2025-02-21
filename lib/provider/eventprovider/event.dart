@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/models/event.dart';
 
@@ -10,6 +8,8 @@ class EventProvider extends ChangeNotifier {
   bool _loading = false;
   bool get loading => _loading;
   List<Event> get events => _events;
+ final List<Event> _allEvents = [];
+  List<Event> get allEvent => _allEvents;
   set loading(bool value) {
     _loading = value;
     notifyListeners();
@@ -30,33 +30,38 @@ class EventProvider extends ChangeNotifier {
   }
 
   Future<List<Event>> fetchAllEvents({required context}) async {
-   
-    if (_events.isEmpty) { loading = false;
+    final user = Provider.of<UserProvider>(context, listen: false).user!;
+
+    if (_allEvents.isEmpty) {
+      loading = false;
       try {
-        final response = await Api.post(context: context,
+        final response = await Api.post(
+          context: context,
           url: Url.event,
+          
           body: {
-            'userId': DataStore.userProfile().id.toString(),
+            'userId': user.id,
           },
         );
-        log(response.body);
         if (response.statusCode == 200) {
           final body = response.body;
           final Map<String, dynamic> data = jsonDecode(body);
           _events.clear();
           for (Map<String, dynamic> event in data['data']) {
-            if (!DateTime.parse(event['end_date']).isAfter(DateTime.now())) {
+            _allEvents.add(Event.fromJson(event));
+            if (DateTime.parse(event['end_date']).isAfter(DateTime.now())) {
               _events.add(Event.fromJson(event));
             }
           }
-                  _searchedEvents = _events;
+          _searchedEvents = _events;
+        
         }
-        return _events;
+        return _allEvents;
       } finally {
         loading = false;
         notifyListeners();
       }
     }
-    return _events;
+    return _allEvents;
   }
 }

@@ -1,9 +1,9 @@
-
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/provider/eventprovider/event_detail.dart';
 import 'package:squareone_community/provider/notificationprovider/notification.dart';
 import 'package:squareone_community/provider/themeprovider/theme_provider.dart';
+
 @pragma('vm:entry-point')
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
@@ -12,9 +12,9 @@ Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-await Firebase.initializeApp(
+  await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
-);
+  );
   FirebaseMessaging.onBackgroundMessage(firebaseBackgroundHandler);
   await GetStorage.init();
   runApp(MultiProvider(providers: [
@@ -29,9 +29,10 @@ await Firebase.initializeApp(
     ChangeNotifierProvider(create: (context) => RedeemProvider()),
     ChangeNotifierProvider(create: (context) => ToggleTabProvider()),
     ChangeNotifierProvider(create: (context) => EventProvider()),
-    ChangeNotifierProvider(create: (context)=> ThemeProvider()),
-    ChangeNotifierProvider(create: (context)=> NotificationProvider()),
-    ChangeNotifierProvider(create: (context)=> EventDetailProvider()),
+    ChangeNotifierProvider(create: (context) => ThemeProvider()),
+    ChangeNotifierProvider(create: (context) => NotificationProvider()),
+    ChangeNotifierProvider(create: (context) => EventDetailProvider()),
+    ChangeNotifierProvider(create: (context) => UserProvider()),
   ], child: const MyApp()));
 }
 
@@ -45,9 +46,7 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
-
     return Consumer<ThemeProvider>(builder: (context, provider, child) {
-   
       SystemChrome.setSystemUIOverlayStyle(
         SystemUiOverlayStyle(
           statusBarColor: AppTheme.transparent,
@@ -55,10 +54,16 @@ class _MyAppState extends State<MyApp> {
           statusBarBrightness: provider.currentBrightness,
         ),
       );
-      return MaterialApp(
-        title: 'SquareOne Community',
-        theme: provider.themeData,
-        home: const SplashScreen(),
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+        child: MaterialApp(
+          title: 'SquareOne Community',
+          theme: provider.themeData,
+          home: const SplashScreen(),
+        ),
       );
     });
   }

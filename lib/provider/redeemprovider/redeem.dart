@@ -1,7 +1,6 @@
-import 'package:squareone_community/components/bottomsheet/redeem_sheet.dart';
+import 'package:squareone_community/components/bottomsheet/deal_success_bottomsheet.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 import 'dart:math';
-import 'dart:developer' as dev;
 
 class RedeemProvider extends ChangeNotifier {
   bool _loading = false;
@@ -32,6 +31,7 @@ class RedeemProvider extends ChangeNotifier {
       {required String dealId,
       required String brandId,
       required context}) async {
+        final user = Provider.of<UserProvider>(context, listen: false).user!;
         loading = true;
     code = generateRandomCode();
     try {
@@ -40,24 +40,30 @@ class RedeemProvider extends ChangeNotifier {
         body: {
           'dealId': dealId,
           'brandId': brandId,
-          'userId': DataStore.userProfile().id,
+          'userId': user.id,
           'code': code,
         },
       );
-      dev.log(response.body);
+      // dev.log(response.body);
       if (response.statusCode == 201) {
-        dev.log('Code sent successfully');
+       
         showModalBottomSheet(
           context: context,
           builder: (context) {
-            return DealBottomSheet(
+            return DealSuccessBottomSheet(
               code: code,
             );
           },
         );
       }
+     else if(response.statusCode == 400){
+      Utils.showFailureFlushbar(context: context, message: 'You have already redeemed this deal');
+     }
+     else{
+        Utils.showFailureFlushbar(context: context, message: 'An unknown error occurred');
+     }
     } catch (e) {
-      dev.log(e.toString());
+       Utils.showFailureFlushbar(context: context, message: 'An unknown error occurred');
     }
     finally {
       loading = false;

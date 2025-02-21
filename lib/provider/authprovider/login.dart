@@ -1,5 +1,7 @@
+import 'dart:developer';
 
 import 'package:squareone_community/constants/app_exports.dart';
+
 class LoginProvider with ChangeNotifier {
   final storage = GetStorage();
   String _phoneCode = '+92';
@@ -22,25 +24,30 @@ class LoginProvider with ChangeNotifier {
     required String password,
   }) async {
     loading = true;
-await PushNotification.getToken();
-  
-    final Response response = await Api.post(context: context,url: Url.login, body: {
-      'whatsAppNo': _phoneCode + whatsAppNo,
-      'password': password,
-      'fcmToken': [PushNotification.fcmToken]
-    }); 
-    final String message = jsonDecode(response.body)['message'];
+    await PushNotification.getToken();
 
+    final Response response = await Api.post(
+      context: context,
+      url: Url.login,
+      body: {
+        'whatsAppNo': _phoneCode + whatsAppNo,
+        'password': password,
+        'fcmToken': [PushNotification.fcmToken]
+      },
+    );
+    log(response.body);
+    final String message = jsonDecode(response.body)['message'];
     if (response.statusCode == 200) {
       Utils.showSuccessFlushbar(context: context, message: message);
-      final Map<String, dynamic> data = jsonDecode(response.body)['data'];
+      final Map<String, dynamic> data = jsonDecode(response.body)['user'];
 
       UserData userData = UserData.fromJson(data);
+      await storage.write('userData', userData.toJson());
+      Provider.of<UserProvider>(context, listen: false).loadUser();
       Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (context) => DashboardScreen()),
           (route) => false);
-      storage.write('userData', userData.toJson());
     } else {
       Utils.showFailureFlushbar(context: context, message: message);
     }

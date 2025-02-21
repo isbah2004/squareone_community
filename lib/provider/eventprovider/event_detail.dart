@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/models/edit_event_detail.dart';
@@ -19,6 +18,7 @@ class EventDetailProvider extends ChangeNotifier {
     _likedLoading = value;
     notifyListeners();
   }
+
   bool _going = false;
   bool _liked = false;
 
@@ -29,61 +29,67 @@ class EventDetailProvider extends ChangeNotifier {
     _going = value;
     notifyListeners();
   }
-setGoingStatus(){
-  _going = !_going;
-  notifyListeners();
-}
-setLikedStatus(){
-  _liked = !_liked;
-  notifyListeners();
-}
+
+  setGoingStatus() {
+    _going = !_going;
+    notifyListeners();
+  }
+
+  setLikedStatus() {
+    _liked = !_liked;
+    notifyListeners();
+  }
+
   set liked(bool value) {
     _liked = value;
     notifyListeners();
   }
 
   setGoing(
-      {required bool going, required bool liked, required String eventId,required context})async {
+      {required bool going,
+      required bool liked,
+      required String eventId,
+      required context}) async {
+    final user = Provider.of<UserProvider>(context, listen: false).user!;
     goingLoading = true;
     EventDetail eventDetail = EventDetail(
-        userId: DataStore.userProfile().id,
-        eventId: eventId,
-        liked: liked,
-        going: !going);
+        userId: user.id, eventId: eventId, liked: liked, going: !going);
     try {
-      final Response response = await
-          Api.post(context: context,url: Url.editEvent, body: eventDetail.toJson());setGoingStatus();
+      final Response response = await Api.post(
+          context: context, url: Url.editEvent, body: eventDetail.toJson());
+      setGoingStatus();
       if (response.statusCode != 200) {
-       
-        Utils.showFailureFlushbar(context: context, message: 'Failed to update status');
+        Utils.showFailureFlushbar(
+            context: context, message: 'Failed to update status');
       }
-    
     } catch (e) {
-      log(e.toString());
-      Utils.showFailureFlushbar(context: context, message: 'An unknown error occured');
+      Utils.showFailureFlushbar(
+          context: context, message: 'An unknown error occured');
     } finally {
       goingLoading = false;
-    
     }
   }
+
   setLiked(
-      {required bool going, required bool liked, required String eventId,required context})async {
+      {required bool going,
+      required bool liked,
+      required String eventId,
+      required context}) async {
+    final user = Provider.of<UserProvider>(context, listen: false).user!;
     likedLoading = true;
     EventDetail eventDetail = EventDetail(
-        userId: DataStore.userProfile().id,
-        eventId: eventId,
-        liked: !liked,
-        going: going);
+        userId: user.id, eventId: eventId, liked: !liked, going: going);
     try {
-      final Response response = await
-          Api.post(context: context,url: Url.editEvent, body: eventDetail.toJson());setLikedStatus();
+      final Response response = await Api.post(
+          context: context, url: Url.editEvent, body: eventDetail.toJson());
+      setLikedStatus();
       if (response.statusCode != 200) {
-        
-        Utils.showFailureFlushbar(context: context, message: 'Failed to update status');
+        Utils.showFailureFlushbar(
+            context: context, message: 'Failed to update status');
       }
-      
     } catch (e) {
-      Utils.showFailureFlushbar(context: context, message: 'An unknown error occured');
+      Utils.showFailureFlushbar(
+          context: context, message: 'An unknown error occured');
     } finally {
       likedLoading = false;
       notifyListeners();
