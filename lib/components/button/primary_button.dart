@@ -4,11 +4,12 @@ class PrimaryButton extends StatelessWidget {
   final VoidCallback onTap;
   final String title;
   final bool isLoading;
+  final double? width;
   const PrimaryButton(
       {super.key,
       required this.onTap,
       required this.title,
-      required this.isLoading});
+      required this.isLoading, this.width});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,7 @@ class PrimaryButton extends StatelessWidget {
       child: Container(
         alignment: Alignment.center,
         height: 60,
-        width: context.width,
+        width: width?? context.width,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             color: Theme.of(context).colorScheme.primary),

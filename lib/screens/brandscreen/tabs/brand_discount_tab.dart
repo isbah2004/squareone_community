@@ -14,6 +14,17 @@ class BrandDiscountTab extends StatelessWidget {
           topLeft: Radius.circular(20),
           topRight: Radius.circular(20),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Theme.of(context)
+                .colorScheme
+                .onSecondary
+                .withValues(alpha: 0.2),
+            spreadRadius: 1,
+            offset: const Offset(0, -5),
+            blurRadius: 5,
+          ),
+        ],
       ),
       child: Column(
         children: [
@@ -43,14 +54,21 @@ class BrandDiscountTab extends StatelessWidget {
               ),
             ),
           ),
-          ...List.generate(
-            brand.deals.length,
-            (index) => DiscountCard(
-              
-              deal: brand.deals[index],
-              category: brand.category, brandId: brand.brandId,
-            ),
-          ),
+          brand.deals.isEmpty
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 80),
+                  child: NoData(),
+                )
+              : Column(
+                  children: List.generate(
+                    brand.deals.length,
+                    (index) => DiscountCard(
+                      deal: brand.deals[index],
+                      category: brand.category,
+                      brandId: brand.brandId,
+                    ),
+                  ),
+                ),
         ],
       ),
     );

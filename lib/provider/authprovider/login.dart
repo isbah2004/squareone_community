@@ -35,6 +35,9 @@ class LoginProvider with ChangeNotifier {
         'fcmToken': [PushNotification.fcmToken]
       },
     );
+    log(_phoneCode + whatsAppNo);
+    log(password);
+    log(response.statusCode.toString());
     log(response.body);
     final String message = jsonDecode(response.body)['message'];
     if (response.statusCode == 200) {

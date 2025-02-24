@@ -1,14 +1,17 @@
+import 'dart:developer';
+
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/models/event.dart';
 
 class EventProvider extends ChangeNotifier {
+  GetStorage storage = GetStorage();
   final List<Event> _events = [];
   List<Event> _searchedEvents = [];
   List<Event> get searchedEvents => _searchedEvents;
   bool _loading = false;
   bool get loading => _loading;
   List<Event> get events => _events;
- final List<Event> _allEvents = [];
+  final List<Event> _allEvents = [];
   List<Event> get allEvent => _allEvents;
   set loading(bool value) {
     _loading = value;
@@ -38,7 +41,6 @@ class EventProvider extends ChangeNotifier {
         final response = await Api.post(
           context: context,
           url: Url.event,
-          
           body: {
             'userId': user.id,
           },
@@ -47,14 +49,17 @@ class EventProvider extends ChangeNotifier {
           final body = response.body;
           final Map<String, dynamic> data = jsonDecode(body);
           _events.clear();
-          for (Map<String, dynamic> event in data['data']) {
-            _allEvents.add(Event.fromJson(event));
-            if (DateTime.parse(event['end_date']).isAfter(DateTime.now())) {
-              _events.add(Event.fromJson(event));
+          storage.write('eventData', data['data']);
+          log(data['data'].toString());
+          for (Map<String, dynamic> event in storage.read('eventData')) {
+            if (event['id'].isNotEmpty) {
+              _allEvents.add(Event.fromJson(event));
+              if (DateTime.parse(event['end_date']).isAfter(DateTime.now())) {
+                _events.add(Event.fromJson(event));
+              }
             }
           }
           _searchedEvents = _events;
-        
         }
         return _allEvents;
       } finally {

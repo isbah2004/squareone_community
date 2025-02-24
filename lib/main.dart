@@ -1,8 +1,10 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:get/get.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/provider/eventprovider/event_detail.dart';
 import 'package:squareone_community/provider/notificationprovider/notification.dart';
 import 'package:squareone_community/provider/themeprovider/theme_provider.dart';
+import 'package:squareone_community/services/connectivity.dart';
 
 @pragma('vm:entry-point')
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -12,11 +14,13 @@ Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
   FirebaseMessaging.onBackgroundMessage(firebaseBackgroundHandler);
   await GetStorage.init();
+  Get.put<InternetController>(InternetController(), permanent: true);
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(create: (context) => DashboardProviders()),
     ChangeNotifierProvider(create: (context) => ResetPasswordProvider()),
@@ -59,7 +63,7 @@ class _MyAppState extends State<MyApp> {
         onTap: () {
           FocusManager.instance.primaryFocus?.unfocus();
         },
-        child: MaterialApp(
+        child: GetMaterialApp(
           title: 'SquareOne Community',
           theme: provider.themeData,
           home: const SplashScreen(),

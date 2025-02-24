@@ -55,18 +55,17 @@ class DiscountCard extends StatelessWidget {
                     borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(10),
                         bottomLeft: Radius.circular(10)),
-                    child:CachedNetworkImage(
-                          imageUrl: deal.picture,
-                          fit: BoxFit.cover,
-                          placeholder: (context, url) => Container(
-                            color: Colors.grey[300],
-                           
-                          ),
-                          errorWidget: (context, url, error) => Container(
-                            color: Colors.redAccent,
-                            child: const Center(child: Icon(Icons.error)),
-                          ),
-                        ),
+                    child: CachedNetworkImage(
+                      imageUrl: deal.picture,
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) => Container(
+                        color: Colors.grey[300],
+                      ),
+                      errorWidget: (context, url, error) => Container(
+                        color: Colors.redAccent,
+                        child: const Center(child: Icon(Icons.error)),
+                      ),
+                    ),
                   ),
                 ),
                 const SizedBox(
@@ -88,10 +87,14 @@ class DiscountCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(overflow: TextOverflow.ellipsis,
-                      deal.dealTitle,
-                      style: AppTheme.darkText(
-                          context: context, isBold: true, fontSize: 14),
+                    SizedBox(
+                      width: context.width / 2.4,
+                      child: Text(
+                        deal.dealTitle,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.darkText(
+                            context: context, isBold: true, fontSize: 14),
+                      ),
                     ),
                     Text(
                       deal.category,

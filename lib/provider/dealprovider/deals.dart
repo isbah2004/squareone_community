@@ -53,7 +53,9 @@ class DealProvider with ChangeNotifier {
     _deals.clear();
     for (var brand in _brands) {
       for (var deal in brand.deals) {
-        _deals.add(deal);
+        if (deal.dealId.isNotEmpty) {
+          _deals.add(deal);
+        }
       }
     }
     _searchedDiscounts = _deals;
@@ -94,8 +96,7 @@ class DealProvider with ChangeNotifier {
   void filterFoodBrands() {
     _foodBrands.clear();
     for (var brand in _brands) {
-      if (brand.category != 'Food') {
-      } else {
+      if (brand.category == 'Food') {
         _foodBrands.add(brand);
         for (var deal in brand.deals) {
           _foodDeals.add(deal);

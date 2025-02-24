@@ -35,7 +35,6 @@ export 'package:squareone_community/screens/authscreens/otpreceiver/otp_receiver
 export 'package:squareone_community/screens/authscreens/resetpassword/reset_password_screen.dart';
 export 'package:squareone_community/components/fields/reusabletextfield/searchfield/reusable_text_field.dart';
 export 'package:squareone_community/screens/brandscreen/brand_screen.dart';
-export 'package:auto_scroll_row/auto_scroll_row.dart';
 export 'package:squareone_community/provider/toggletab/toggle_tab.dart';
 export 'package:squareone_community/screens/redeemscreen/redeem_screen.dart';
 export 'package:squareone_community/screens/brandscreen/tabs/brand_discount_tab.dart';
@@ -73,3 +72,5 @@ export 'package:cached_network_image/cached_network_image.dart';
 export 'package:squareone_community/models/ads.dart';
 export 'package:squareone_community/components/common/no_data.dart';
 export 'package:squareone_community/components/bottomsheet/redeem_bottom_sheet.dart';
+export 'package:connectivity_plus/connectivity_plus.dart';
+

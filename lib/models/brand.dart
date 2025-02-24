@@ -37,7 +37,7 @@ class WorkingHour {
   }
 }
 
-class Deal {
+class Deal {final String code;
   final String dealId;
   final String dealTitle;
   final String dealDescription;
@@ -53,6 +53,7 @@ class Deal {
   Deal( {required this.brandId,
     required this.category,
     required this.dealId,
+    required this.code,
     required this.type,
     required this.dealTitle,
     required this.dealDescription,
@@ -66,6 +67,7 @@ class Deal {
 
   factory Deal.fromJson(Map<String, dynamic> json,String brandId ,String category) {
     return Deal(
+      code: json['code'] ?? '',
       type: json['type'] ?? '',
       category: category,
       dealId: json['dealid'] ?? '',
@@ -118,7 +120,7 @@ class Brand {
     List<WorkingHour> workingHourList =
         workingHoursFromJson.map((i) => WorkingHour.fromJson(i)).toList();
     var dealsFromJson = json['deals'] as List;
-    List<Deal> dealList = dealsFromJson.map((i) => Deal.fromJson(i, brandId,category)).toList();
+    List<Deal> dealList = dealsFromJson.map((i) => Deal.fromJson(i, brandId, category)).where((deal) => deal.dealId.isNotEmpty).toList();
 
     return Brand(
       brandId: json['brandid'],

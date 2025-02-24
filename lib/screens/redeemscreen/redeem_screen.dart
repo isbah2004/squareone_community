@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:squareone_community/constants/app_exports.dart';
 
 class RedeemScreen extends StatelessWidget {
@@ -7,6 +9,7 @@ class RedeemScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    log(deal.code);
     return Scaffold(
       body: Container(
         height: context.height,
@@ -29,21 +32,22 @@ class RedeemScreen extends StatelessWidget {
                 const SizedBox(
                   height: 40,
                 ),
-                SizedBox(width: context.width,
+                SizedBox(
+                  width: context.width,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       CircleAvatar(
-                      radius: 30,
-                      backgroundColor: Theme.of(context).colorScheme.surface,
-                      child: ClipOval(
-                        child: CachedNetworkImage(
-                        imageUrl: deal.picture,
-                        placeholder: (context, url) =>
-                          CircularProgressIndicator(
-                          color: Colors.white,
-                        ), // Loader
+                        radius: 30,
+                        backgroundColor: Theme.of(context).colorScheme.surface,
+                        child: ClipOval(
+                          child: CachedNetworkImage(
+                            imageUrl: deal.picture,
+                            placeholder: (context, url) =>
+                                CircularProgressIndicator(
+                              color: Colors.white,
+                            ), // Loader
                             errorWidget: (context, url, error) => Icon(
                               Icons.error,
                               color: Colors.red,
@@ -62,9 +66,9 @@ class RedeemScreen extends StatelessWidget {
                           deal.dealTitle,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
                           ),
                           textAlign: TextAlign.end,
                         ),
@@ -110,10 +114,15 @@ class RedeemScreen extends StatelessWidget {
                         builder: (context, provider, child) {
                       return GestureDetector(
                         onTap: () {
-                          provider.sendCode(
-                              dealId: deal.dealId,
-                              brandId: brandId ?? '',
-                              context: context);
+                          showModalBottomSheet(
+                            context: context,
+                            builder: (context) {
+                              return RedeemBottomSheet(
+                                  code: deal.code,
+                                  dealId: deal.dealId,
+                                  brandId: deal.brandId);
+                            },
+                          );
                         },
                         child: Container(
                           alignment: Alignment.center,

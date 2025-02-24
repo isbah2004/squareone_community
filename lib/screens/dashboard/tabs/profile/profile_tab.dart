@@ -28,11 +28,11 @@ class _ProfileTabState extends State<ProfileTab> {
     return Consumer<UserProvider>(
       builder: (context, provider, child) {
         List<String> values = [
-          provider.user?.fullName??'',
-          provider.user?.whatsAppNo??'',
-          provider.user?.dateOfBirth??'',
-          provider.user?.location??'',
-          provider.user?.gender??''
+          provider.user!.fullName,
+          provider.user!.whatsAppNo,
+          provider.user!.dateOfBirth,
+          provider.user!.location,
+          provider.user!.gender
         ];
         return Stack(
           children: [

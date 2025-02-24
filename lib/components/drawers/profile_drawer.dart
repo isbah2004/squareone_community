@@ -116,15 +116,17 @@ class ProfileDrawer extends StatelessWidget {
                   'Sign Out',
                   style: AppTheme.darkText(context: context, fontSize: 16),
                 ),
-                onTap: () {
-                  storage.remove('userData');
-                  Navigator.pushAndRemoveUntil(
+                onTap: () { Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(
                       builder: (context) => const LoginScreen(),
                     ),
                     (route) => false,
                   );
+
+                  Timer(Duration(seconds: 3), (){storage.remove('userData');});
+                  
+                 
                 },
               ),
               Consumer<ThemeProvider>(builder: (context, provider, child) {

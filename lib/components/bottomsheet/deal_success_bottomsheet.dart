@@ -1,16 +1,14 @@
 import 'package:squareone_community/constants/app_exports.dart';
 
 class DealSuccessBottomSheet extends StatelessWidget {
-  final String code;
-
   const DealSuccessBottomSheet({
     super.key,
-    required this.code,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: context.width,
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -21,7 +19,7 @@ class DealSuccessBottomSheet extends StatelessWidget {
           Container(
             width: 40,
             height: 4,
-            margin: EdgeInsets.symmetric(vertical: 12),
+            margin: EdgeInsets.only(top: 12, bottom: 5),
             decoration: BoxDecoration(
               color: Colors.grey[600],
               borderRadius: BorderRadius.circular(2),
@@ -49,15 +47,9 @@ class DealSuccessBottomSheet extends StatelessWidget {
                 ),
                 SizedBox(height: 24),
                 Text(
-                  'Your code is $code',
-                  style: AppTheme.darkText(
-                      context: context, fontSize: 24, isBold: true),
-                ),
-                SizedBox(height: 16),
-                Text(
-                  'Please show this code to the cashier to redeem your deal',
+                  'Congratulations!',
                   textAlign: TextAlign.center,
-                  style: AppTheme.darkText(context: context, fontSize: 16),
+                  style: AppTheme.darkText(context: context, fontSize: 20),
                 ),
                 SizedBox(height: 8),
                 Text('Thank you for using our app',
