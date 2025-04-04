@@ -64,7 +64,6 @@ class BrandDiscountTab extends StatelessWidget {
                     brand.deals.length,
                     (index) => DiscountCard(
                       deal: brand.deals[index],
-                      category: brand.category,
                       brandId: brand.brandId,
                     ),
                   ),

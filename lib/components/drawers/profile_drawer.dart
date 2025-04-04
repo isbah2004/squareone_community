@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:squareone_community/constants/app_exports.dart';
-import 'package:squareone_community/provider/themeprovider/theme_provider.dart';
 import 'package:squareone_community/screens/notificationscreen/notification_screen.dart';
+import 'package:squareone_community/screens/redeemeddeals/redeemed_deals.dart';
 
 class ProfileDrawer extends StatelessWidget {
   const ProfileDrawer({super.key});
@@ -12,15 +12,16 @@ class ProfileDrawer extends StatelessWidget {
     return Consumer<UserProvider>(builder: (context, provider, child) {
       UserData user = provider.user!;
       return Drawer(
+        width: context.width * 0.7,
         backgroundColor: Theme.of(context).colorScheme.surface,
         child: SafeArea(
           child: Column(
             children: [
               CircleAvatar(
-                radius: 62,
+                radius: 57,
                 backgroundColor: AppTheme.red,
                 child: CircleAvatar(
-                  radius: 60,
+                  radius: 55,
                   backgroundColor:
                       Colors.grey.shade300, // Placeholder background
                   child: ClipOval(
@@ -52,7 +53,9 @@ class ProfileDrawer extends StatelessWidget {
                     context: context, fontSize: 14, isBold: true),
               ),
               Divider(
-                color: Theme.of(context).colorScheme.inversePrimary,
+                indent: 5,
+                endIndent: 5,
+                color: Theme.of(context).colorScheme.tertiaryFixedDim,
               ),
               ListTile(
                 leading: Icon(
@@ -61,7 +64,7 @@ class ProfileDrawer extends StatelessWidget {
                 ),
                 title: Text(
                   'Edit Profile',
-                  style: AppTheme.darkText(context: context, fontSize: 16),
+                  style: AppTheme.darkText(context: context, fontSize: 14),
                 ),
                 onTap: () {
                   Navigator.push(
@@ -85,10 +88,26 @@ class ProfileDrawer extends StatelessWidget {
                 ),
                 title: Text(
                   'Rate Us',
-                  style: AppTheme.darkText(context: context, fontSize: 16),
+                  style: AppTheme.darkText(context: context, fontSize: 14),
+                ),
+                onTap: () {},
+              ),
+              ListTile(
+                leading: Icon(
+                  Icons.shopping_cart,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                title: Text(
+                  'Redeemed Deals',
+                  style: AppTheme.darkText(context: context, fontSize: 14),
                 ),
                 onTap: () {
-                  // Handle rate us tap
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => RedeemedDeals(),
+                    ),
+                  );
                 },
               ),
               ListTile(
@@ -98,7 +117,7 @@ class ProfileDrawer extends StatelessWidget {
                 ),
                 title: Text(
                   'Notifications',
-                  style: AppTheme.darkText(context: context, fontSize: 16),
+                  style: AppTheme.darkText(context: context, fontSize: 14),
                 ),
                 onTap: () {
                   Navigator.push(
@@ -114,9 +133,10 @@ class ProfileDrawer extends StatelessWidget {
                 ),
                 title: Text(
                   'Sign Out',
-                  style: AppTheme.darkText(context: context, fontSize: 16),
+                  style: AppTheme.darkText(context: context, fontSize: 14),
                 ),
-                onTap: () { Navigator.pushAndRemoveUntil(
+                onTap: () {
+                  Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(
                       builder: (context) => const LoginScreen(),
@@ -124,9 +144,9 @@ class ProfileDrawer extends StatelessWidget {
                     (route) => false,
                   );
 
-                  Timer(Duration(seconds: 3), (){storage.remove('userData');});
-                  
-                 
+                  Timer(Duration(seconds: 3), () {
+                    storage.remove('userData');
+                  });
                 },
               ),
               Consumer<ThemeProvider>(builder: (context, provider, child) {
@@ -137,16 +157,20 @@ class ProfileDrawer extends StatelessWidget {
                   ),
                   title: Text(
                     'Dark Mode',
-                    style: AppTheme.darkText(context: context, fontSize: 16),
+                    style: AppTheme.darkText(context: context, fontSize: 14),
                   ),
                   onTap: () {
                     provider.toggleTheme();
                   },
-                  trailing: CupertinoSwitch(
+                  trailing: Transform.scale(
+                    scale: 0.8, // Reduce the size of the switch
+                    child: CupertinoSwitch(
                       value: provider.isDarkMode,
                       onChanged: (bool value) {
                         provider.toggleTheme();
-                      }),
+                      },
+                    ),
+                  ),
                 );
               }),
             ],

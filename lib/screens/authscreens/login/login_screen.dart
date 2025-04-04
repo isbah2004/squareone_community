@@ -31,7 +31,8 @@ class _LoginScreenState extends State<LoginScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: SingleChildScrollView(   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             scrollDirection: Axis.vertical,
             child: Consumer<LoginProvider>(builder: (context, provider, child) {
               return Form(
@@ -42,23 +43,25 @@ class _LoginScreenState extends State<LoginScreen> {
                     Center(
                       child: SvgPicture.asset(
                         'assets/svg/logo.svg',
-                        height: 120, colorFilter: const ColorFilter.mode(AppTheme.red, BlendMode.srcIn),
+                        height: 120,
+                        colorFilter: const ColorFilter.mode(
+                            AppTheme.red, BlendMode.srcIn),
                       ),
                     ),
                     SizedBox(
                       height: context.height / 12,
                     ),
                     PhoneNumberField(
-                     onChanged: (phone){
-                      provider.phoneCode = phone.countryCode;
-                     },
+                      onChanged: (phone) {
+                        provider.phoneCode = phone.countryCode;
+                      },
                       enabled: !provider.loading,
                       hintText: 'Whatsapp Number',
                       controller: whatsappNumberController,
                       focusNode: whatsappNumberFocusNode,
-                      onFieldSubmitted: (value) {  
-                        Utils.fieldFocusChange(
-                            context, whatsappNumberFocusNode, passwordFocusNode);
+                      onFieldSubmitted: (value) {
+                        Utils.fieldFocusChange(context, whatsappNumberFocusNode,
+                            passwordFocusNode);
                       },
                     ),
                     SizedBox(
@@ -73,7 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       enabled: !provider.loading,
                     ),
                     const SizedBox(
-                      height: 15,
+                      height: 8,
                     ),
                     Align(
                       alignment: Alignment.centerRight,
@@ -87,24 +90,24 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                         child: Text(
                           'Forgot Password?',
-                          style: AppTheme.redText(context: context, fontSize: 16),
+                          style:
+                              AppTheme.redText(context: context, fontSize: 13),
                         ),
                       ),
                     ),
                     const SizedBox(
-                      height: 50,
+                      height: 30,
                     ),
                     PrimaryButton(
                         onTap: () {
                           if (_formKey.currentState!.validate()) {
-                         provider.login(context: context,
-                              whatsAppNo: whatsappNumberController.text,
-                              password: passwordController.text); 
+                            provider.login(
+                                context: context,
+                                whatsAppNo: whatsappNumberController.text,
+                                password: passwordController.text);
                           }
-                          
                         },
                         title: 'Login',
-                
                         isLoading: provider.loading),
                     const SizedBox(
                       height: 20,
@@ -116,9 +119,20 @@ class _LoginScreenState extends State<LoginScreen> {
                             MaterialPageRoute(
                                 builder: (context) => const SignupScreen()));
                       },
-                      child: Text(
-                        "Don't have an account? Sign Up",
-                        style: AppTheme.redText(fontSize: 16, context: context),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "Don't have an account? ",
+                            style: AppTheme.darkText(
+                                fontSize: 14, context: context),
+                          ),
+                          Text(
+                            'Signup',
+                            style: AppTheme.redText(
+                                fontSize: 14, context: context),
+                          )
+                        ],
                       ),
                     ),
                   ],

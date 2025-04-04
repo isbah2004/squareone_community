@@ -46,7 +46,6 @@ class AllDealsScreen extends StatelessWidget {
                           
                                   return DiscountCard(
                                     deal: deal,
-                                    category: deal.category,
                                     brandId: deal.brandId,
                                   );
                                 },

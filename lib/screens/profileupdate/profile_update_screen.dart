@@ -52,7 +52,8 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: SingleChildScrollView(   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             child:
                 Consumer<ProfileProvider>(builder: (context, provider, child) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -187,7 +188,7 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
                     },
                     child: AbsorbPointer(
                       child: VisibleTextField(
-                        suffix: const Icon(Icons.arrow_drop_down),
+                        suffix: const Icon(Icons.calendar_month_rounded),
                         hintText: 'Date of Birth',
                         controller: dobController,
                         keyboardType: TextInputType.datetime,

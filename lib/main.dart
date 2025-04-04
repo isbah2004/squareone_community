@@ -1,11 +1,5 @@
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
 import 'package:squareone_community/constants/app_exports.dart';
-import 'package:squareone_community/provider/eventprovider/event_detail.dart';
-import 'package:squareone_community/provider/notificationprovider/notification.dart';
-import 'package:squareone_community/provider/themeprovider/theme_provider.dart';
-import 'package:squareone_community/services/connectivity.dart';
-
 @pragma('vm:entry-point')
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
@@ -20,7 +14,6 @@ void main() async {
   );
   FirebaseMessaging.onBackgroundMessage(firebaseBackgroundHandler);
   await GetStorage.init();
-  Get.put<InternetController>(InternetController(), permanent: true);
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(create: (context) => DashboardProviders()),
     ChangeNotifierProvider(create: (context) => ResetPasswordProvider()),
@@ -37,6 +30,7 @@ void main() async {
     ChangeNotifierProvider(create: (context) => NotificationProvider()),
     ChangeNotifierProvider(create: (context) => EventDetailProvider()),
     ChangeNotifierProvider(create: (context) => UserProvider()),
+    ChangeNotifierProvider(create: (context)=> RedeemDataProvider()),
   ], child: const MyApp()));
 }
 
@@ -48,6 +42,13 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    Get.put<InternetController>(InternetController(context: context),
+        permanent: true);
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<ThemeProvider>(builder: (context, provider, child) {
@@ -123,3 +124,5 @@ class _MyAppState extends State<MyApp> {
 //     print('Failed to send message: ${response.statusCode} - ${response.body}');
 //   }
 // }
+
+

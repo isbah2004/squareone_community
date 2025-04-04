@@ -39,7 +39,8 @@ class _SignupScreenState extends State<SignupScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: SingleChildScrollView(   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             scrollDirection: Axis.vertical,
             child: Form(
               key: _formKey,
@@ -120,7 +121,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       },
                       child: AbsorbPointer(
                         child: VisibleTextField(
-                          suffix: const Icon(Icons.arrow_drop_down),
+                          suffix: const Icon(Icons.calendar_month_rounded),
                           hintText: 'Date of Birth',
                           controller: dobController,
                           keyboardType: TextInputType.datetime,
@@ -156,7 +157,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       enabled: !provider.loading,
                     ),
                     const SizedBox(
-                      height: 30,
+                      height: 40,
                     ),
 
                     PrimaryButton(
@@ -186,11 +187,25 @@ class _SignupScreenState extends State<SignupScreen> {
                             MaterialPageRoute(
                                 builder: (context) => const LoginScreen()));
                       },
-                      child: Text(
-                        "Already have an Account? Login",
-                        style: AppTheme.redText(context: context, fontSize: 16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "Already have an Account? ",
+                            style: AppTheme.darkText(
+                                context: context, fontSize: 14),
+                          ),
+                          Text(
+                            "Login",
+                            style: AppTheme.redText(
+                                context: context, fontSize: 14),
+                          ),
+                        ],
                       ),
                     ),
+                    SizedBox(
+                      height: 60,
+                    )
                   ],
                 );
               }),

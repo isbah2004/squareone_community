@@ -12,6 +12,16 @@ class EventScreen extends StatefulWidget {
 
 class _EventScreenState extends State<EventScreen> {
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final provider = Provider.of<EventDetailProvider>(context, listen: false);
+      provider.going = widget.event.going;
+      provider.liked = widget.event.liked;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
@@ -64,19 +74,32 @@ class _EventScreenState extends State<EventScreen> {
                   itemCount: widget.event.activities.length,
                   itemBuilder: (context, index) {
                     String url = widget.event.activities[index];
-                    return ClipRRect(
-                      borderRadius: BorderRadius.circular(15),
-                      child: SizedBox(
-                        height: context.height / 4,
-                        child: CachedNetworkImage(
-                          imageUrl: url,
-                          fit: BoxFit.cover,
-                          placeholder: (context, url) => Container(
-                            color: Colors.grey[300],
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ImageViewer(
+                              imageUrls: widget.event.activities,
+                              initialIndex: index,
+                            ),
                           ),
-                          errorWidget: (context, url, error) => Container(
-                            color: Colors.redAccent,
-                            child: const Center(child: Icon(Icons.error)),
+                        );
+                      },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(15),
+                        child: SizedBox(
+                          height: context.height / 4,
+                          child: CachedNetworkImage(
+                            imageUrl: url,
+                            fit: BoxFit.cover,
+                            placeholder: (context, url) => Container(
+                              color: Colors.grey[300],
+                            ),
+                            errorWidget: (context, url, error) => Container(
+                              color: Colors.redAccent,
+                              child: const Center(child: Icon(Icons.error)),
+                            ),
                           ),
                         ),
                       ),
@@ -89,10 +112,6 @@ class _EventScreenState extends State<EventScreen> {
                   ? SizedBox()
                   : Consumer<EventDetailProvider>(
                       builder: (context, provider, child) {
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        provider.going = widget.event.going;
-                        provider.liked = widget.event.liked;
-                      });
                       return Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         crossAxisAlignment: CrossAxisAlignment.end,

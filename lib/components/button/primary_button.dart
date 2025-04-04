@@ -9,7 +9,8 @@ class PrimaryButton extends StatelessWidget {
       {super.key,
       required this.onTap,
       required this.title,
-      required this.isLoading, this.width});
+      required this.isLoading,
+      this.width});
 
   @override
   Widget build(BuildContext context) {
@@ -17,18 +18,20 @@ class PrimaryButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         alignment: Alignment.center,
-        height: 60,
-        width: width?? context.width,
+        height: 50,
+        width: width ?? context.width,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             color: Theme.of(context).colorScheme.primary),
         child: isLoading
             ? const CircularProgressIndicator(
-                color: Colors.white,
+              strokeWidth: 2.0, // Reduced the stroke width
+              color: Colors.white,
               )
             : Text(
                 title,
-                style: AppTheme.whiteText(fontSize: 20, fontWeight: FontWeight.normal),
+                style: AppTheme.whiteText(
+                    fontSize: 18, fontWeight: FontWeight.w500),
               ),
       ),
     );

@@ -46,9 +46,7 @@ class _FoodDiscountTabState extends State<FoodDiscountTab> {
                               (j) {
                                 final deal = provider.searchedFoodDiscounts[j];
                                 return DiscountCard(
-                                  deal: deal,
-                                  category: deal.category,
-                                  brandId: deal.brandId,
+                                  deal: deal,   brandId: deal.brandId,
                                 );
                               },
                             ),

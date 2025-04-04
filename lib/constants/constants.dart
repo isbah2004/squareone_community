@@ -17,6 +17,7 @@ class Url {
   static const String event = '${baseUrl}event/user/get';
   static const String notifications = '${baseUrl}notification/get';
   static const String editEvent = '${baseUrl}event/eventstatus';
+  static const String redeemData = '${baseUrl}redeem/get';
 }
 
 class Constants {

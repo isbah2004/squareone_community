@@ -37,7 +37,8 @@ class _ProfileTabState extends State<ProfileTab> {
         return Stack(
           children: [
             SizedBox(height: 300, child: FabricBackground()),
-            SingleChildScrollView(   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               scrollDirection: Axis.vertical,
               child: Column(
                 children: [
@@ -110,7 +111,7 @@ class _ProfileTabState extends State<ProfileTab> {
                                 ),
                                 Padding(
                                   padding:
-                                      const EdgeInsets.fromLTRB(15, 30, 15, 0),
+                                      const EdgeInsets.fromLTRB(15, 10, 15, 0),
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
@@ -120,6 +121,8 @@ class _ProfileTabState extends State<ProfileTab> {
                                           padding:
                                               const EdgeInsets.only(bottom: 20),
                                           child: Container(
+                                            alignment: Alignment.topCenter,
+                                            height: 70,
                                             decoration: BoxDecoration(
                                               color: Theme.of(context)
                                                   .colorScheme
@@ -136,13 +139,14 @@ class _ProfileTabState extends State<ProfileTab> {
                                                 keys[index],
                                                 style: AppTheme.darkText(
                                                     context: context,
+                                                    fontSize: 16,
                                                     isBold: true),
                                               ),
                                               subtitle: Text(
                                                 values[index],
                                                 style: AppTheme.darkText(
                                                     context: context,
-                                                    fontSize: 14),
+                                                    fontSize: 12),
                                               ),
                                             ),
                                           ),
@@ -162,7 +166,7 @@ class _ProfileTabState extends State<ProfileTab> {
                         child: Align(
                           alignment: Alignment.topCenter,
                           child: CircleAvatar(
-                            radius: 72,
+                            radius: 62,
                             backgroundColor: AppTheme.red,
                             child: ClipOval(
                               child: CachedNetworkImage(
@@ -172,8 +176,8 @@ class _ProfileTabState extends State<ProfileTab> {
                                 errorWidget: (context, url, error) =>
                                     Icon(Icons.error), // Fallback
                                 fit: BoxFit.cover,
-                                width: 140, // Ensures proper cropping
-                                height: 140,
+                                width: 120, // Ensures proper cropping
+                                height: 120,
                               ),
                             ),
                           ),

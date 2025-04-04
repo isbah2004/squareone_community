@@ -7,25 +7,41 @@ class DashboardProviders extends ChangeNotifier {
     _selectedIndex = index;
     notifyListeners();
   }
+
   List<DotNavigationBarItem> bottomBarItem = [
     DotNavigationBarItem(
-      icon: const Icon(Icons.discount),
+      icon: const Icon(
+        Icons.discount,
+        size: 22,
+      ),
       selectedColor: AppTheme.red,
     ),
     DotNavigationBarItem(
-      icon: const Icon(Icons.local_pizza),
+      icon: const Icon(
+        Icons.local_pizza,
+        size: 22,
+      ),
       selectedColor: AppTheme.red,
     ),
     DotNavigationBarItem(
-      icon: const Icon(Icons.local_activity),
+      icon: const Icon(
+        Icons.local_activity,
+        size: 22,
+      ),
       selectedColor: AppTheme.red,
     ),
     DotNavigationBarItem(
-      icon: const Icon(Icons.support_agent),
+      icon: const Icon(
+        Icons.support_agent,
+        size: 22,
+      ),
       selectedColor: AppTheme.red,
     ),
     DotNavigationBarItem(
-      icon: const Icon(Icons.person),
+      icon: const Icon(
+        Icons.person,
+        size: 22,
+      ),
       selectedColor: AppTheme.red,
     ),
   ];

@@ -17,7 +17,7 @@ class ReusableDropdownField extends StatelessWidget {
     this.onChanged,
     this.validator,
     this.focusNode,
-    required this.enabled ,
+    required this.enabled,
   });
 
   @override
@@ -27,17 +27,17 @@ class ReusableDropdownField extends StatelessWidget {
       children: [
         Text(
           hintText,
-          style: AppTheme.darkText(context: context, isBold: true),
+          style:
+              AppTheme.darkText(context: context, isBold: true, fontSize: 16),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 4),
         DropdownButtonFormField<String>(
-          
-          style: AppTheme.darkText(context: context),
+          style: AppTheme.darkText(context: context, fontSize: 14),
           validator: validator,
           focusNode: focusNode,
           menuMaxHeight: context.height / 1.7,
           decoration: InputDecoration(
-            hintStyle: AppTheme.darkText(context: context),
+            hintStyle: AppTheme.darkText(context: context, fontSize: 14),
             hintText: hintText,
           ),
           value: value,

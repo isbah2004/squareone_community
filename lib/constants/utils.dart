@@ -1,16 +1,13 @@
-
-
 import 'app_exports.dart';
 
 class Utils {
-
-
-  static void fieldFocusChange(BuildContext context, FocusNode currentFocus, FocusNode nextFocus) {
+  static void fieldFocusChange(
+      BuildContext context, FocusNode currentFocus, FocusNode nextFocus) {
     currentFocus.unfocus();
     FocusScope.of(context).requestFocus(nextFocus);
   }
 
- static String? validateEmail(String email) {
+  static String? validateEmail(String email) {
     if (email.isEmpty) {
       return 'Please enter your email';
     }
@@ -22,7 +19,7 @@ class Utils {
     return null;
   }
 
- static String? validatePassword(String password) {
+  static String? validatePassword(String password) {
     if (password.isEmpty) return 'Enter your password';
     if (password.length < 8) return 'At least 8 characters';
     if (!RegExp(r'[A-Z]').hasMatch(password)) return 'Add an uppercase letter';
@@ -35,30 +32,41 @@ class Utils {
 
     return null;
   }
- static String? validatePhoneNumber(PhoneNumber number) {
+
+  static String? validatePhoneNumber(PhoneNumber number) {
     if (!number.isValidNumber()) return 'Invalid phone number';
-   
 
     return null;
   }
 
-  static void showSuccessFlushbar( {required   BuildContext context,required String message}) {
+  static void showSuccessFlushbar(
+      {required BuildContext context, required String message}) {
     Flushbar(
+      icon: Icon(Icons.check_circle, color: Colors.green),
       message: message,
-      backgroundColor: Theme.of(context).colorScheme.primary,
+      messageText: Text(message,
+          style: AppTheme.darkText(context: context, fontSize: 13)),
+      backgroundColor: Theme.of(context).colorScheme.surface,
       duration: const Duration(seconds: 3),
     ).show(context);
   }
 
-  static void showFailureFlushbar({required BuildContext context,required String message}) {
+  static void showFailureFlushbar(
+      {required BuildContext context, required String message}) {
     Flushbar(
-      message: message,
-      backgroundColor: Theme.of(context).colorScheme.error,
+      icon: Icon(
+        Icons.error,
+        color: AppTheme.red,
+      ),
+      messageText: Text(message,
+          style: AppTheme.darkText(context: context, fontSize: 13)),
+      backgroundColor: Theme.of(context).colorScheme.surface,
       duration: const Duration(seconds: 3),
     ).show(context);
   }
 
-  static void showNeutralFlushbar({required BuildContext context,required String message}) {
+  static void showNeutralFlushbar(
+      {required BuildContext context, required String message}) {
     Flushbar(
       message: message,
       backgroundColor: Theme.of(context).colorScheme.secondary,

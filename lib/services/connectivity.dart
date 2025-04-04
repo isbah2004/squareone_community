@@ -1,12 +1,12 @@
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:get/get.dart';
 class InternetController extends GetxController {
-  Connectivity connectivity = Connectivity();
-  @override
-  void onInit() {
-    super.onInit();
-    connectivity.onConnectivityChanged.listen(netStatus);
+  final BuildContext context;
+  InternetController({required this.context}){
+connectivity.onConnectivityChanged.listen(netStatus);
   }
+  Connectivity connectivity = Connectivity();
+
 
   netStatus(List<ConnectivityResult> connectivityResults) {
     if (connectivityResults.contains(ConnectivityResult.none)) {
@@ -14,21 +14,21 @@ class InternetController extends GetxController {
           titleText: SizedBox(
             width: double.maxFinite,
             height: Get.height * 0.954,
-            child: const Column(
+            child:  Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Center(
                   child: Icon(
                     Icons.wifi_off_rounded,
                     size: 120,
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.onSurface, 
                   ),
                 )
               ],
             ),
           ),
           messageText: const SizedBox(),
-          backgroundColor: Colors.black87,
+          backgroundColor: Theme.of(context).colorScheme.surface,
           isDismissible: false,
           duration: const Duration(days: 9999));
     } else {

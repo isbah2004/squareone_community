@@ -16,7 +16,7 @@ class DealProvider with ChangeNotifier {
   List<Brand> get brands => _brands;
   List<Ads> get ads => _ads;
   List<Deal> get deals => _deals;
-  List<Deal> get foodDeals => _foodDeals;
+  List<Deal> get foodDheals => _foodDeals;
 
   set loading(bool value) {
     _loading = value;
@@ -94,6 +94,7 @@ class DealProvider with ChangeNotifier {
   List<Brand> get foodBrands => _foodBrands;
 
   void filterFoodBrands() {
+    _foodDeals.clear();
     _foodBrands.clear();
     for (var brand in _brands) {
       if (brand.category == 'Food') {

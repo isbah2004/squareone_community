@@ -19,7 +19,8 @@ class PhoneNumberField extends StatefulWidget {
     this.onFieldSubmitted,
     this.margin,
     this.padding,
-    required this.enabled, this.onChanged,
+    required this.enabled,
+    this.onChanged,
   });
 
   @override
@@ -36,22 +37,25 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
         children: [
           Text(
             widget.hintText,
-            style: AppTheme.darkText(context: context, isBold: true),
+            style:
+                AppTheme.darkText(context: context, isBold: true, fontSize: 16),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 4),
           IntlPhoneField(
+            style: AppTheme.darkText(context: context, fontSize: 13),
             enabled: widget.enabled,
             keyboardType: TextInputType.phone,
             controller: widget.controller,
             focusNode: widget.focusNode,
             decoration: InputDecoration(
-              hintStyle: AppTheme.darkText(context: context),
-              hintText: widget.hintText,
-              contentPadding: widget.padding,
-            ),
+                hintStyle: AppTheme.darkText(context: context, fontSize: 14),
+                hintText: widget.hintText,
+                contentPadding: EdgeInsets.only(top: 13)),
             initialCountryCode: 'PK',
             validator: widget.validator,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly], // Add this line
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly
+            ], // Add this line
             onChanged: widget.onChanged,
             onSubmitted: widget.onFieldSubmitted,
           ),

@@ -74,3 +74,13 @@ export 'package:squareone_community/components/common/no_data.dart';
 export 'package:squareone_community/components/bottomsheet/redeem_bottom_sheet.dart';
 export 'package:connectivity_plus/connectivity_plus.dart';
 
+export 'package:squareone_community/components/dashboard/deal_and_event_section.dart';
+export 'package:squareone_community/screens/alldeals/all_deals.dart';
+export 'package:squareone_community/screens/allevents/all_events.dart';
+export 'package:squareone_community/provider/eventprovider/event_detail.dart';
+export 'package:squareone_community/provider/notificationprovider/notification.dart';
+export 'package:squareone_community/provider/themeprovider/theme_provider.dart';
+export 'package:squareone_community/services/connectivity.dart';
+export 'package:firebase_messaging/firebase_messaging.dart';
+export 'package:squareone_community/components/event/image_viewer_dialog.dart';
+export 'package:squareone_community/provider/redeemdataprovider/redeem_data.dart';

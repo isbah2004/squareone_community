@@ -1,3 +1,4 @@
+import 'dart:developer';
 
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/models/signup.dart';
@@ -44,7 +45,7 @@ class SignUpProvider with ChangeNotifier {
     required String whatsAppNo,
     required String password,
   }) async {
-   final loginProvider = Provider.of<LoginProvider>(context,listen: false);
+     final loginProvider = Provider.of<LoginProvider>(context,listen: false);
     loading = true;
     SignupModel userData = SignupModel(
         profileImage: '',
@@ -56,19 +57,19 @@ class SignUpProvider with ChangeNotifier {
         gender: gender);
 
     try {
-      final Response response =
-          await Api.post(context: context,url: Url.signUp, body: userData.toJson());
-     
+      final Response response = await Api.post(
+          context: context, url: Url.signUp, body: userData.toJson());
+
       final String message = jsonDecode(response.body)['message'];
 loginProvider.login(context: context, whatsAppNo: whatsAppNo, password: password);
+      log('${response.statusCode}: $message');
       if (response.statusCode == 201) {
-
         Utils.showSuccessFlushbar(context: context, message: message);
-      
       } else {
         Utils.showFailureFlushbar(context: context, message: message);
       }
     } catch (e) {
+      log(e.toString());
       Utils.showFailureFlushbar(
           context: context, message: 'An unexpected error occurred');
     } finally {

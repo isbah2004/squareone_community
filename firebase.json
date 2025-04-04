@@ -1,1 +1,30 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"squareone-community","appId":"1:337491002114:android:85c9c9adf361f6fa29f81b","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"squareone-community","appId":"1:337491002114:ios:4037a16b1ee412a629f81b","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"squareone-community","configurations":{"android":"1:337491002114:android:85c9c9adf361f6fa29f81b","ios":"1:337491002114:ios:4037a16b1ee412a629f81b"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "squareone-community",
+          "appId": "1:337491002114:android:85c9c9adf361f6fa29f81b",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "squareone-community",
+          "appId": "1:337491002114:ios:4037a16b1ee412a629f81b",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "squareone-community",
+          "configurations": {
+            "android": "1:337491002114:android:85c9c9adf361f6fa29f81b",
+            "ios": "1:337491002114:ios:4037a16b1ee412a629f81b"
+          }
+        }
+      }
+    }
+  }
+}

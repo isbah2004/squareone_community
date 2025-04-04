@@ -5,7 +5,9 @@ import 'package:squareone_community/constants/app_exports.dart';
 class RedeemScreen extends StatelessWidget {
   final Deal deal;
   final String? brandId;
-  const RedeemScreen({super.key, required this.deal, this.brandId});
+  final bool? isRedeemed;
+  const RedeemScreen(
+      {super.key, required this.deal, this.brandId, this.isRedeemed});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +21,7 @@ class RedeemScreen extends StatelessWidget {
             fit: BoxFit.cover,
             image: CachedNetworkImageProvider(deal.banner),
             colorFilter: ColorFilter.mode(
-                Colors.black.withOpacity(0.3), BlendMode.darken),
+                Colors.black.withValues(alpha: 0.3), BlendMode.darken),
           ),
         ),
         child: SafeArea(
@@ -110,40 +112,43 @@ class RedeemScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Consumer<RedeemProvider>(
-                        builder: (context, provider, child) {
-                      return GestureDetector(
-                        onTap: () {
-                          showModalBottomSheet(
-                            context: context,
-                            builder: (context) {
-                              return RedeemBottomSheet(
-                                  code: deal.code,
-                                  dealId: deal.dealId,
-                                  brandId: deal.brandId);
-                            },
-                          );
-                        },
-                        child: Container(
-                          alignment: Alignment.center,
-                          height: 50,
-                          width: context.width / 2.7,
-                          decoration: BoxDecoration(
-                              color: AppTheme.red,
-                              borderRadius: BorderRadius.circular(30)),
-                          child: provider.loading
-                              ? CircularProgressIndicator(
-                                  color: Colors.white,
-                                )
-                              : Text(
-                                  'Redeem',
-                                  style: AppTheme.whiteText(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.normal),
+                    isRedeemed == false || isRedeemed == null
+                        ? Consumer<RedeemProvider>(
+                            builder: (context, provider, child) {
+                              return GestureDetector(
+                                onTap: () {
+                                  showModalBottomSheet(
+                                    context: context,
+                                    builder: (context) {
+                                      return RedeemBottomSheet(
+                                          code: deal.code,
+                                          dealId: deal.dealId,
+                                          brandId: deal.brandId);
+                                    },
+                                  );
+                                },
+                                child: Container(
+                                  alignment: Alignment.center,
+                                  height: 50,
+                                  width: context.width / 2.7,
+                                  decoration: BoxDecoration(
+                                      color: AppTheme.red,
+                                      borderRadius: BorderRadius.circular(30)),
+                                  child: provider.loading
+                                      ? CircularProgressIndicator(
+                                          color: Colors.white,
+                                        )
+                                      : Text(
+                                          'Redeem',
+                                          style: AppTheme.whiteText(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.normal),
+                                        ),
                                 ),
-                        ),
-                      );
-                    }),
+                              );
+                            },
+                          )
+                        : SizedBox(),
                     Consumer<DealProvider>(builder: (context, provider, child) {
                       return GestureDetector(
                         onTap: () {

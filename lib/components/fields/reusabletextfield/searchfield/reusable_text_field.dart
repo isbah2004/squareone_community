@@ -22,7 +22,7 @@ class GreyBgField extends StatelessWidget {
     super.key,
     this.hintText = 'Search Discounts',
     this.prefixIcon = Icons.search,
-    this.fillColor ,
+    this.fillColor,
     this.maxLines = 1,
     this.prefix,
     this.suffix,
@@ -30,45 +30,47 @@ class GreyBgField extends StatelessWidget {
     this.focusNode,
     this.validator,
     this.onFieldSubmitted,
-     this.keyboardType,
+    this.keyboardType,
     this.obscureText,
     this.maxLength,
     this.inputFormatters,
     this.margin,
-    this.padding, this.onChanged,
+    this.padding,
+    this.onChanged,
   });
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: margin ?? const EdgeInsets.symmetric(horizontal: 15),
-      child: TextFormField(
-        controller: controller,
-        focusNode: focusNode,
-        validator: validator,
-        onFieldSubmitted: onFieldSubmitted,
-        keyboardType: keyboardType?? 
-        TextInputType.text,
-        obscureText: obscureText ?? false,
-        maxLength: maxLength,
-        inputFormatters: inputFormatters,
-        maxLines: maxLines,
-        decoration: InputDecoration(
-          prefixIconColor: Theme.of(context).colorScheme.inversePrimary,
-          filled: true,
-          fillColor: fillColor??Theme.of(context).colorScheme.onPrimary,
-          prefixIcon: prefix ?? Icon(prefixIcon),
-          suffixIcon: suffix,
-          hintStyle: AppTheme.darkText(context: context),
-          hintText: hintText,
-          contentPadding: padding,
-          
-          border: OutlineInputBorder(
-            borderSide: BorderSide.none,
-            borderRadius: BorderRadius.circular(20),
+      padding: margin ?? const EdgeInsets.only(top: 15, right: 15, left: 15),
+      child: SizedBox(
+        height: 55,
+        child: TextFormField(
+          controller: controller,
+          focusNode: focusNode,
+          validator: validator,
+          onFieldSubmitted: onFieldSubmitted,
+          keyboardType: keyboardType ?? TextInputType.text,
+          obscureText: obscureText ?? false,
+          maxLength: maxLength,
+          inputFormatters: inputFormatters,
+          maxLines: maxLines,
+          decoration: InputDecoration(
+            prefixIconColor: Theme.of(context).colorScheme.inversePrimary,
+            filled: true,
+            fillColor: fillColor ?? Theme.of(context).colorScheme.onPrimary,
+            prefixIcon: prefix ?? Icon(prefixIcon),
+            suffixIcon: suffix,
+            hintStyle: AppTheme.darkText(context: context, fontSize: 16),
+            hintText: hintText,
+            contentPadding: padding,
+            border: OutlineInputBorder(
+              borderSide: BorderSide.none,
+              borderRadius: BorderRadius.circular(10),
+            ),
           ),
+          onChanged: onChanged,
         ),
-        onChanged: onChanged,
       ),
     );
   }

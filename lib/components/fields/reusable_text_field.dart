@@ -13,7 +13,7 @@ class ReusableTextField extends StatelessWidget {
   final int? maxLength;
   final List<TextInputFormatter>? inputFormatters;
   final EdgeInsetsGeometry? margin, padding;
-  final bool enabled ;
+  final bool enabled;
   const ReusableTextField(
       {super.key,
       this.prefix,
@@ -31,7 +31,7 @@ class ReusableTextField extends StatelessWidget {
       this.margin,
       required this.enabled,
       this.padding});
-  
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -39,12 +39,12 @@ class ReusableTextField extends StatelessWidget {
       children: [
         Text(
           hintText,
-          style: AppTheme.darkText(context: context, isBold: true),
+          style:
+              AppTheme.darkText(context: context, isBold: true, fontSize: 16),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 4),
         TextFormField(
           enabled: enabled,
-          
           inputFormatters: inputFormatters,
           maxLines: maxLines,
           obscureText: obscureText ?? false,
@@ -55,10 +55,12 @@ class ReusableTextField extends StatelessWidget {
           focusNode: focusNode,
           cursorColor: AppTheme.red,
           maxLength: maxLength,
-          decoration: InputDecoration(suffixIconColor: Theme.of(context).colorScheme.inversePrimary,  
-            hintStyle: AppTheme.darkText(context: context),
+          decoration: InputDecoration(
+            suffixIconColor: Theme.of(context).colorScheme.inversePrimary,
+
+            hintStyle: AppTheme.darkText(
+                context: context, fontSize: 14, isBold: false),
             hintText: hintText,
-          
             prefixIcon: prefix,
             suffixIcon: suffix,
           ),

@@ -2,15 +2,12 @@ import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/screens/eventscreen/event_screen.dart';
 
 class DiscountCard extends StatelessWidget {
-  final String category, brandId;
-
+  final String brandId;
+  final bool? isRedeemed;
   final Deal deal;
 
   const DiscountCard(
-      {super.key,
-      required this.category,
-      required this.deal,
-      required this.brandId});
+      {super.key, required this.deal, required this.brandId, this.isRedeemed});
   @override
   Widget build(BuildContext context) {
     if (deal.dealId == '') {
@@ -20,12 +17,15 @@ class DiscountCard extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => RedeemScreen(
-                      deal: deal,
-                      brandId: brandId,
-                    )));
+          context,
+          MaterialPageRoute(
+            builder: (context) => RedeemScreen(
+              isRedeemed: isRedeemed,
+              deal: deal,
+              brandId: brandId,
+            ),
+          ),
+        );
       },
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
