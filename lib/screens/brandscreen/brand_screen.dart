@@ -16,19 +16,30 @@ class BrandScreen extends StatelessWidget {
               SizedBox(
                 height: context.height / 2.5,
                 width: context.width,
-                child: CachedNetworkImage(
-                  imageUrl: brand.logoImage,
-                  fit: BoxFit.cover,
-                  placeholder: (context, url) => Container(
-                    color: Colors.grey[300],
-                  ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CachedNetworkImage(
+                      imageUrl: brand.logoImage,
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) => Container(
+                        color: Colors.grey[300],
+                      ),
+                    ),
+                    Container(
+                      color: Colors.black
+                          .withOpacity(0.5), // Black filter with 50% opacity
+                    ),
+                  ],
                 ),
               ),
               SizedBox(
                 width: context.width,
                 height: context.height - (context.height / 2.5),
               ),
-              SingleChildScrollView(   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 scrollDirection: Axis.vertical,
                 child: Column(
                   children: [

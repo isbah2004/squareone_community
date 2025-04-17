@@ -90,7 +90,7 @@ class NotificationProvider extends ChangeNotifier {
       if (dealExists) {
         var deal =
             _deal.firstWhere((deal) => deal.dealId == notification.dealId);
-        return deal.banner;
+        return deal.picture;
       } else {
         return '';
       }

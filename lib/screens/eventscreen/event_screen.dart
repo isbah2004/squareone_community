@@ -28,58 +28,66 @@ class _EventScreenState extends State<EventScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const ButtonBack(),
-              const SizedBox(height: 20),
-              Text(
-                widget.event.title,
-                style: AppTheme.darkText(
-                    context: context, fontSize: 28, isBold: true),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                widget.event.description,
-                style: AppTheme.darkText(context: context, fontSize: 18),
-              ),
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  const Icon(Icons.calendar_month_outlined, size: 20),
-                  const SizedBox(width: 8),
-                  Text(
-                    formatDate(widget.event.startDate),
-                    style: AppTheme.darkText(context: context, fontSize: 18),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.vertical,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const ButtonBack(),
+                const SizedBox(height: 20),
+                Text(
+                  widget.event.title,
+                  style: AppTheme.darkText(
+                    context: context,
+                    fontSize: 24,
+                    isBold: true,
                   ),
-                  const SizedBox(width: 8),
-                  const Text(
-                    ' - ',
-                    style: TextStyle(fontSize: 18),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  widget.event.description,
+                  style: AppTheme.darkText(
+                    context: context,
+                    fontSize: 14,
                   ),
-                  const SizedBox(width: 8),
-                  Text(
-                    formatDate(widget.event.endDate),
-                    style: AppTheme.darkText(context: context, fontSize: 18),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Expanded(
-                child: GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                      crossAxisCount: 2),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    const Icon(Icons.calendar_month_outlined, size: 20),
+                    const SizedBox(width: 8),
+                    Text(
+                      formatDate(widget.event.startDate),
+                      style: AppTheme.darkText(context: context, fontSize: 14),
+                    ),
+                    const SizedBox(width: 8),
+                    const Text(' - ', style: TextStyle(fontSize: 18)),
+                    const SizedBox(width: 8),
+                    Text(
+                      formatDate(widget.event.endDate),
+                      style: AppTheme.darkText(context: context, fontSize: 14),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
                   itemCount: widget.event.activities.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    crossAxisCount: 2,
+                    childAspectRatio: 1,
+                  ),
                   itemBuilder: (context, index) {
-                    String url = widget.event.activities[index];
+                    final url = widget.event.activities[index];
                     return GestureDetector(
                       onTap: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => ImageViewer(
+                            builder: (_) => ImageViewer(
                               imageUrls: widget.event.activities,
                               initialIndex: index,
                             ),
@@ -88,130 +96,131 @@ class _EventScreenState extends State<EventScreen> {
                       },
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(15),
-                        child: SizedBox(
-                          height: context.height / 4,
-                          child: CachedNetworkImage(
-                            imageUrl: url,
-                            fit: BoxFit.cover,
-                            placeholder: (context, url) => Container(
-                              color: Colors.grey[300],
-                            ),
-                            errorWidget: (context, url, error) => Container(
-                              color: Colors.redAccent,
-                              child: const Center(child: Icon(Icons.error)),
-                            ),
+                        child: CachedNetworkImage(
+                          imageUrl: url,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) => Container(
+                            color: Colors.grey[300],
+                          ),
+                          errorWidget: (context, url, error) => Container(
+                            color: Colors.redAccent,
+                            child: const Center(child: Icon(Icons.error)),
                           ),
                         ),
                       ),
                     );
                   },
                 ),
-              ),
-              const SizedBox(height: 20),
-              widget.event.endDate.isBefore(DateTime.now())
-                  ? SizedBox()
-                  : Consumer<EventDetailProvider>(
-                      builder: (context, provider, child) {
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              provider.setGoing(
-                                  going: widget.event.going,
-                                  liked: widget.event.liked,
-                                  eventId: widget.event.id,
-                                  context: context);
-                            },
-                            child: Container(
-                              alignment: Alignment.center,
-                              height: 50,
-                              width: context.width / 2.7,
-                              decoration: BoxDecoration(
-                                  color: AppTheme.red,
-                                  borderRadius: BorderRadius.circular(30)),
-                              child: provider.goingLoading
-                                  ? CircularProgressIndicator(
-                                      color: Colors.white,
-                                    )
-                                  : Padding(
-                                      padding: const EdgeInsets.only(left: 25),
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            provider.going
-                                                ? Icons.check
-                                                : Icons.cancel,
-                                            size: 25,
-                                            color: AppTheme.white,
+                const SizedBox(height: 20),
+                widget.event.endDate.isBefore(DateTime.now())
+                    ? const SizedBox()
+                    : Consumer<EventDetailProvider>(
+                        builder: (context, provider, child) {
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  provider.setGoing(
+                                    going: widget.event.going,
+                                    liked: widget.event.liked,
+                                    eventId: widget.event.id,
+                                    context: context,
+                                  );
+                                },
+                                child: Container(
+                                  alignment: Alignment.center,
+                                  height: 40,
+                                  width: context.width / 2.7,
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.red,
+                                    borderRadius: BorderRadius.circular(30),
+                                  ),
+                                  child: provider.goingLoading
+                                      ? const CircularProgressIndicator(
+                                          color: Colors.white,
+                                        )
+                                      : Padding(
+                                          padding:
+                                              const EdgeInsets.only(left: 25),
+                                          child: Row(
+                                            children: [
+                                              Icon(
+                                                provider.going
+                                                    ? Icons.check
+                                                    : Icons.cancel,
+                                                size: 20,
+                                                color: AppTheme.white,
+                                              ),
+                                              const SizedBox(width: 10),
+                                              Text(
+                                                'Going',
+                                                style: AppTheme.whiteText(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.normal,
+                                                ),
+                                              ),
+                                            ],
                                           ),
-                                          SizedBox(
-                                            width: 10,
+                                        ),
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  provider.setLiked(
+                                    going: widget.event.going,
+                                    liked: widget.event.liked,
+                                    eventId: widget.event.id,
+                                    context: context,
+                                  );
+                                },
+                                child: Container(
+                                  alignment: Alignment.center,
+                                  height: 40,
+                                  width: context.width / 2.7,
+                                  decoration: BoxDecoration(
+                                    color:
+                                        Theme.of(context).colorScheme.onPrimary,
+                                    borderRadius: BorderRadius.circular(30),
+                                  ),
+                                  child: provider.likedLoading
+                                      ? CircularProgressIndicator(
+                                          color: AppTheme.red,
+                                        )
+                                      : Padding(
+                                          padding:
+                                              const EdgeInsets.only(left: 25),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.start,
+                                            children: [
+                                              Icon(
+                                                provider.liked
+                                                    ? Icons.check
+                                                    : Icons.cancel,
+                                                size: 20,
+                                              ),
+                                              const SizedBox(width: 10),
+                                              Text(
+                                                'Liked',
+                                                style: AppTheme.lightText(
+                                                  context: context,
+                                                  fontSize: 18,
+                                                ),
+                                              ),
+                                            ],
                                           ),
-                                          Text(
-                                            'Going',
-                                            style: AppTheme.whiteText(
-                                                fontSize: 18,
-                                                fontWeight: FontWeight.normal),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              provider.setLiked(
-                                  going: widget.event.going,
-                                  liked: widget.event.liked,
-                                  eventId: widget.event.id,
-                                  context: context);
-                            },
-                            child: Container(
-                              alignment: Alignment.center,
-                              height: 50,
-                              width: context.width / 2.7,
-                              decoration: BoxDecoration(
-                                  color:
-                                      Theme.of(context).colorScheme.onPrimary,
-                                  borderRadius: BorderRadius.circular(30)),
-                              child: provider.likedLoading
-                                  ? CircularProgressIndicator(
-                                      color: AppTheme.red,
-                                    )
-                                  : Padding(
-                                      padding: const EdgeInsets.only(left: 25),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
-                                          Icon(
-                                            provider.liked
-                                                ? Icons.check
-                                                : Icons.cancel,
-                                            size: 25,
-                                          ),
-                                          SizedBox(
-                                            width: 10,
-                                          ),
-                                          Text(
-                                            'Liked',
-                                            style: AppTheme.lightText(
-                                              context: context,
-                                              fontSize: 18,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                            ),
-                          ),
-                        ],
-                      );
-                    }),
-              const SizedBox(height: 20),
-            ],
+                                        ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                const SizedBox(height: 20),
+              ],
+            ),
           ),
         ),
       ),

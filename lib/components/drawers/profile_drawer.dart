@@ -163,7 +163,7 @@ class ProfileDrawer extends StatelessWidget {
                     provider.toggleTheme();
                   },
                   trailing: Transform.scale(
-                    scale: 0.8, // Reduce the size of the switch
+                    scale: 0.8,
                     child: CupertinoSwitch(
                       value: provider.isDarkMode,
                       onChanged: (bool value) {

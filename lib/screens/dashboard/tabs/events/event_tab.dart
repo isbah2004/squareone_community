@@ -22,33 +22,34 @@ class _EventsTabState extends State<EventsTab> {
     return Scaffold(
       body: Consumer<EventProvider>(builder: (context, provider, child) {
         return SafeArea(
-            child: SingleChildScrollView(
-          scrollDirection: Axis.vertical,
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          child: Column(
-            children: [
-              GreyBgField(
-                controller: searchController,
-                onChanged: provider.searchEvent,
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              AdsCarousel(),
-              provider.searchedEvents.isEmpty
-                  ? NoData()
-                  : Column(
-                      children: List.generate(
-                        provider.searchedEvents.length,
-                        (index) {
-                          Event event = provider.searchedEvents[index];
-                          return EventCard(event: event);
-                        },
-                      ),
-                    )
-            ],
-          ),
-        ));
+            child: provider.searchedEvents.isEmpty
+                ? NoData()
+                : SingleChildScrollView(
+                    scrollDirection: Axis.vertical,
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    child: Column(
+                      children: [
+                        GreyBgField(
+                          controller: searchController,
+                          onChanged: provider.searchEvent,
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        AdsCarousel(),
+                        Column(
+                          children: List.generate(
+                            provider.searchedEvents.length,
+                            (index) {
+                              Event event = provider.searchedEvents[index];
+                              return EventCard(event: event);
+                            },
+                          ),
+                        )
+                      ],
+                    ),
+                  ));
       }),
     );
   }

@@ -1,15 +1,17 @@
 import 'package:squareone_community/constants/app_exports.dart';
+
 class AllDealsScreen extends StatelessWidget {
   const AllDealsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppBar(
+      appBar: AppBar(
         centerTitle: true,
         title: Text(
           'All Deals',
-          style: AppTheme.darkText(context: context, fontSize: 22,isBold: true),
+          style:
+              AppTheme.darkText(context: context, fontSize: 22, isBold: true),
         ),
         leading: IconButton(
             onPressed: () {
@@ -28,31 +30,34 @@ class AllDealsScreen extends StatelessWidget {
             )),
       ),
       backgroundColor: Theme.of(context).colorScheme.surface,
-      body: 
-      Consumer<DealProvider>(builder: (context,provider,child){
-        return    provider.brands.isEmpty && provider.loading
-                    ? Center(
-                        child: CircularProgressIndicator(),
-                      )
-                    : provider.brands.isEmpty && !provider.loading
-                        ? Center()
-                        : SingleChildScrollView(scrollDirection: Axis.vertical,
-                        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                          child: Column(
-                              children: List.generate(
-                                provider.searchedDiscounts.length,
-                                (j) {
-                                  final deal = provider.searchedDiscounts[j];
-                          
-                                  return DiscountCard(
-                                    deal: deal,
-                                    brandId: deal.brandId,
-                                  );
-                                },
-                              ),
-                            ),
-                        );
-      },),
+      body: Consumer<DealProvider>(
+        builder: (context, provider, child) {
+          return provider.brands.isEmpty && provider.loading
+              ? Center(
+                  child: CircularProgressIndicator(),
+                )
+              : provider.brands.isEmpty && !provider.loading
+                  ? NoData()
+                  : SingleChildScrollView(
+                      scrollDirection: Axis.vertical,
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      child: Column(
+                        children: List.generate(
+                          provider.searchedDiscounts.length,
+                          (j) {
+                            final deal = provider.searchedDiscounts[j];
+
+                            return DiscountCard(
+                              deal: deal,
+                              brandId: deal.brandId,
+                            );
+                          },
+                        ),
+                      ),
+                    );
+        },
+      ),
     );
   }
 }

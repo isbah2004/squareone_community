@@ -1,2 +1,0 @@
-/Users/abdulahkhan/Documents/Flutter Projects/Under Development/squareone_community/android/app/.cxx/Debug/3m6j4d5y/arm64-v8a/CMakeFiles/edit_cache.dir
-/Users/abdulahkhan/Documents/Flutter Projects/Under Development/squareone_community/android/app/.cxx/Debug/3m6j4d5y/arm64-v8a/CMakeFiles/rebuild_cache.dir

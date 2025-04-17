@@ -12,7 +12,7 @@ class _SupportTabState extends State<SupportTab> {
   FocusNode titleFocusNode = FocusNode();
   FocusNode messageFocusNode = FocusNode();
   TextEditingController messageController = TextEditingController();
-  final formKey = GlobalKey<FormState>(); 
+  final formKey = GlobalKey<FormState>();
   @override
   void dispose() {
     titleController.dispose();
@@ -28,43 +28,56 @@ class _SupportTabState extends State<SupportTab> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: SingleChildScrollView(   keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          child: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             scrollDirection: Axis.vertical,
             child:
                 Consumer<SupportProvider>(builder: (context, provider, child) {
-              return Form(key: formKey,
+              return Form(
+                key: formKey,
                 child: Column(
                   children: [
                     const SizedBox(
                       height: 25,
                     ),
                     SvgPicture.asset(
-                        'assets/svg/logo.svg',
-                        height: 100, colorFilter: const ColorFilter.mode(AppTheme.red, BlendMode.srcIn),
-                      ),
+                      'assets/svg/logo.svg',
+                      height: 100,
+                      colorFilter:
+                          const ColorFilter.mode(AppTheme.red, BlendMode.srcIn),
+                    ),
                     SizedBox(
                       height: context.height / 12,
                     ),
-                    ReusableTextField(
-                        focusNode: titleFocusNode,
-                        enabled: true,
+                    TextFormField(
+                      validator: (p0) {
+                        if (p0!.isEmpty) {
+                          return 'Title is required';
+                        }
+                        return null;
+                      },
+                      maxLines: 1,
+                      minLines: 1,
+                      controller: titleController,
+                      focusNode: titleFocusNode,
+                      onFieldSubmitted: (value) {
+                        Utils.fieldFocusChange(
+                            context, titleFocusNode, messageFocusNode);
+                      },
+                      cursorColor: AppTheme.red,
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        hintStyle: GoogleFonts.poppins(),
                         hintText: 'Title',
-                        controller: titleController,
-                        validator: (p0) {
-                          if (p0!.isEmpty) {
-                            return 'Title is required';
-                          }
-                          return null;
-                        },
-                        onFieldSubmitted: (p0) {
-                          Utils.fieldFocusChange(
-                              context, titleFocusNode, messageFocusNode);
-                        },
-                        keyboardType: TextInputType.text),
+                      ),
+                    ),
                     const SizedBox(
                       height: 30,
                     ),
                     TextFormField(
+                      focusNode: messageFocusNode,
                       validator: (p0) {
                         if (p0!.isEmpty) {
                           return 'Message is required';
@@ -88,11 +101,13 @@ class _SupportTabState extends State<SupportTab> {
                     ),
                     PrimaryButton(
                       onTap: () {
-                      if(formKey.currentState!.validate()){  provider.sendMessage(
-                          title: titleController.text,
-                          message: messageController.text,
-                          context: context,
-                        );}
+                        if (formKey.currentState!.validate()) {
+                          provider.sendMessage(
+                            title: titleController.text,
+                            message: messageController.text,
+                            context: context,
+                          );
+                        }
                       },
                       title: 'Send',
                       isLoading: provider.loading,
@@ -100,7 +115,6 @@ class _SupportTabState extends State<SupportTab> {
                     const SizedBox(
                       height: 50,
                     ),
-
                   ],
                 ),
               );

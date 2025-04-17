@@ -14,7 +14,7 @@ class _BrandListState extends State<BrandList> {
     return widget.brand.isNotEmpty
         ? CarouselSlider(
             options: CarouselOptions(
-              height: 100,
+              height: 90,
               autoPlayCurve: Curves.linear,
               autoPlayAnimationDuration: const Duration(milliseconds: 2000),
               autoPlay: true,
@@ -37,8 +37,8 @@ class _BrandListState extends State<BrandList> {
                     );
                   },
                   child: Container(
-                    height: 65,
-                    width: 65,
+                    height: 55,
+                    width: 55,
                     decoration: BoxDecoration(
                       boxShadow: [
                         BoxShadow(

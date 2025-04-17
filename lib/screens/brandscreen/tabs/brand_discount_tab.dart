@@ -48,11 +48,17 @@ class BrandDiscountTab extends StatelessWidget {
                     textAlign: TextAlign.left,
                     brand.description,
                     style: AppTheme.darkText(
-                        context: context, isBold: false, fontSize: 17),
+                        context: context, isBold: false, fontSize: 14),
                   ),
                 ],
               ),
             ),
+          ),
+          Divider(
+            height: 24,
+            color: Theme.of(context).colorScheme.tertiaryFixedDim,
+            indent: 10,
+            endIndent: 10,
           ),
           brand.deals.isEmpty
               ? Padding(

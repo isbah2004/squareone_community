@@ -20,40 +20,42 @@ class _FoodDiscountTabState extends State<FoodDiscountTab> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          scrollDirection: Axis.vertical,
-          child: Consumer<DealProvider>(builder: (context, provider, child) {
-            return Column(
-              children: [
-                GreyBgField(
-                  controller: searchController,
-                  onChanged: provider.searchFoodDiscounts,
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                AdsCarousel(),
-                provider.searchedFoodDiscounts.isEmpty && provider.loading
-                    ? Center(
-                        child: CircularProgressIndicator(),
-                      )
-                    : provider.searchedFoodDiscounts.isEmpty && !provider.loading
+        child: Consumer<DealProvider>(
+          builder: (context,provider,child) {
+            return provider.searchedFoodDiscounts.isEmpty && !provider.loading
                         ? NoData()
-                        : Column(
-                            children: List.generate(
-                              provider.searchedFoodDiscounts.length,
-                              (j) {
-                                final deal = provider.searchedFoodDiscounts[j];
-                                return DiscountCard(
-                                  deal: deal,   brandId: deal.brandId,
-                                );
-                              },
+                        :  SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              scrollDirection: Axis.vertical,
+              child: Column(
+                children: [
+                  GreyBgField(
+                    controller: searchController,
+                    onChanged: provider.searchFoodDiscounts,
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  AdsCarousel(),
+                  provider.searchedFoodDiscounts.isEmpty && provider.loading
+                      ? Center(
+                          child: CircularProgressIndicator(),
+                        )
+                      : Column(
+                              children: List.generate(
+                                provider.searchedFoodDiscounts.length,
+                                (j) {
+                                  final deal = provider.searchedFoodDiscounts[j];
+                                  return DiscountCard(
+                                    deal: deal,   brandId: deal.brandId,
+                                  );
+                                },
+                              ),
                             ),
-                          ),
-              ],
+                ],
+              ),
             );
-          }),
+          }
         ),
       ),
     );

@@ -3,7 +3,7 @@ import 'package:squareone_community/constants/app_exports.dart';
 // Add this formatter class
 class TripleDashFormatter extends TextInputFormatter {
   final int maxLength;
-  
+
   TripleDashFormatter({this.maxLength = 11});
 
   @override
@@ -16,7 +16,7 @@ class TripleDashFormatter extends TextInputFormatter {
     }
 
     String cleanedText = newValue.text.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '');
-    
+
     if (cleanedText.length > maxLength) {
       return oldValue;
     }
@@ -75,7 +75,7 @@ class _RedeemBottomSheetState extends State<RedeemBottomSheet> {
     return Form(
       key: key,
       child: Container(
-        height: context.height / 1,
+        height: context.height * 1.5,
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -86,7 +86,7 @@ class _RedeemBottomSheetState extends State<RedeemBottomSheet> {
             Container(
               width: 40,
               height: 4,
-              margin: EdgeInsets.symmetric(vertical: 12),
+              margin: EdgeInsets.only(top: 12),
               decoration: BoxDecoration(
                 color: Colors.grey[600],
                 borderRadius: BorderRadius.circular(2),
@@ -139,25 +139,23 @@ class _RedeemBottomSheetState extends State<RedeemBottomSheet> {
                       return null;
                     },
                     inputFormatters: [
-
-                      TripleDashFormatter(maxLength: 9), // Use the custom formatter
+                      TripleDashFormatter(
+                          maxLength: 9), // Use the custom formatter
                     ],
                   ),
                   Consumer<RedeemProvider>(builder: (context, provider, child) {
                     return PrimaryButton(
-                      width: context.width / 2,
-                      onTap: () {
-                        if (key.currentState!.validate()) {
-                          provider.redeemCode(
-                            dealId: widget.dealId,
-                            brandId: widget.brandId,
-                            context: context
-                          );
-                        }
-                      },
-                      title: 'Redeem',
-                      isLoading: provider.loading
-                    );
+                        width: context.width / 2,
+                        onTap: () {
+                          if (key.currentState!.validate()) {
+                            provider.redeemCode(
+                                dealId: widget.dealId,
+                                brandId: widget.brandId,
+                                context: context);
+                          }
+                        },
+                        title: 'Redeem',
+                        isLoading: provider.loading);
                   }),
                   SizedBox(height: 24),
                 ],

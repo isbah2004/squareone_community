@@ -84,7 +84,7 @@ class RedeemScreen extends StatelessWidget {
                 Container(
                   width: context.width,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Padding(
@@ -110,72 +110,73 @@ class RedeemScreen extends StatelessWidget {
                 const Spacer(),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    isRedeemed == false || isRedeemed == null
-                        ? Consumer<RedeemProvider>(
-                            builder: (context, provider, child) {
-                              return GestureDetector(
-                                onTap: () {
-                                  showModalBottomSheet(
-                                    context: context,
-                                    builder: (context) {
-                                      return RedeemBottomSheet(
-                                          code: deal.code,
-                                          dealId: deal.dealId,
-                                          brandId: deal.brandId);
-                                    },
-                                  );
+                    if (isRedeemed == false || isRedeemed == null) ...[
+                      Consumer<RedeemProvider>(
+                        builder: (context, provider, child) {
+                          return GestureDetector(
+                            onTap: () {
+                              showModalBottomSheet(
+                                context: context,
+                                builder: (context) {
+                                  return RedeemBottomSheet(
+                                      code: deal.code,
+                                      dealId: deal.dealId,
+                                      brandId: deal.brandId);
                                 },
-                                child: Container(
-                                  alignment: Alignment.center,
-                                  height: 50,
-                                  width: context.width / 2.7,
-                                  decoration: BoxDecoration(
-                                      color: AppTheme.red,
-                                      borderRadius: BorderRadius.circular(30)),
-                                  child: provider.loading
-                                      ? CircularProgressIndicator(
-                                          color: Colors.white,
-                                        )
-                                      : Text(
-                                          'Redeem',
-                                          style: AppTheme.whiteText(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.normal),
-                                        ),
-                                ),
                               );
                             },
-                          )
-                        : SizedBox(),
-                    Consumer<DealProvider>(builder: (context, provider, child) {
-                      return GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => BrandScreen(
-                                brand: provider.brands.firstWhere(
-                                    (brand) => brand.brandId == brandId),
-                              ),
+                            child: Container(
+                              alignment: Alignment.center,
+                              height: 40,
+                              width: context.width / 2.7,
+                              decoration: BoxDecoration(
+                                  color: AppTheme.red,
+                                  borderRadius: BorderRadius.circular(30)),
+                              child: provider.loading
+                                  ? CircularProgressIndicator(
+                                      color: Colors.white,
+                                    )
+                                  : Text(
+                                      'Redeem',
+                                      style: AppTheme.whiteText(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.normal),
+                                    ),
                             ),
                           );
                         },
-                        child: Container(
-                          alignment: Alignment.center,
-                          height: 50,
-                          width: context.width / 2.7,
-                          decoration: BoxDecoration(
-                              color: AppTheme.white,
-                              borderRadius: BorderRadius.circular(30)),
-                          child: Text(
-                            'All offers',
-                            style: AppTheme.blackText(fontSize: 16),
+                      ),
+                    ],
+                    Consumer<DealProvider>(
+                      builder: (context, provider, child) {
+                        return GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => BrandScreen(
+                                  brand: provider.brands.firstWhere(
+                                      (brand) => brand.brandId == brandId),
+                                ),
+                              ),
+                            );
+                          },
+                          child: Container(
+                            alignment: Alignment.center,
+                            height: 40,
+                            width: context.width / 2.7,
+                            decoration: BoxDecoration(
+                                color: AppTheme.white,
+                                borderRadius: BorderRadius.circular(30)),
+                            child: Text(
+                              'All offers',
+                              style: AppTheme.blackText(fontSize: 16),
+                            ),
                           ),
-                        ),
-                      );
-                    }),
+                        );
+                      },
+                    ),
                   ],
                 ),
                 const SizedBox(height: 20),

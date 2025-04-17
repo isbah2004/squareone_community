@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:squareone_community/constants/app_exports.dart';
+
 @pragma('vm:entry-point')
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
@@ -30,7 +31,7 @@ void main() async {
     ChangeNotifierProvider(create: (context) => NotificationProvider()),
     ChangeNotifierProvider(create: (context) => EventDetailProvider()),
     ChangeNotifierProvider(create: (context) => UserProvider()),
-    ChangeNotifierProvider(create: (context)=> RedeemDataProvider()),
+    ChangeNotifierProvider(create: (context) => RedeemDataProvider()),
   ], child: const MyApp()));
 }
 
@@ -65,6 +66,7 @@ class _MyAppState extends State<MyApp> {
           FocusManager.instance.primaryFocus?.unfocus();
         },
         child: GetMaterialApp(
+          debugShowCheckedModeBanner: false,
           title: 'SquareOne Community',
           theme: provider.themeData,
           home: const SplashScreen(),
@@ -124,5 +126,3 @@ class _MyAppState extends State<MyApp> {
 //     print('Failed to send message: ${response.statusCode} - ${response.body}');
 //   }
 // }
-
-

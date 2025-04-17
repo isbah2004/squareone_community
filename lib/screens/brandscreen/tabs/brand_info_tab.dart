@@ -12,22 +12,23 @@ class BrandInfoTab extends StatelessWidget {
       ),
       width: context.width,
       decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surface,
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(20),
-            topRight: Radius.circular(20),
+        color: Theme.of(context).colorScheme.surface,
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Theme.of(context)
+                .colorScheme
+                .onSecondary
+                .withValues(alpha: 0.2),
+            spreadRadius: 1,
+            offset: const Offset(0, -5),
+            blurRadius: 5,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Theme.of(context)
-                  .colorScheme
-                  .onSecondary
-                  .withValues(alpha: 0.2),
-              spreadRadius: 1,
-              offset: const Offset(0, -5),
-              blurRadius: 5,
-            ),
-          ],),
+        ],
+      ),
       child: Column(
         children: [
           Padding(
@@ -50,7 +51,7 @@ class BrandInfoTab extends StatelessWidget {
                     textAlign: TextAlign.left,
                     brand.description,
                     style: AppTheme.darkText(
-                        context: context, isBold: false, fontSize: 17),
+                        context: context, isBold: false, fontSize: 14),
                   ),
                   const SizedBox(height: 20),
                   Container(
