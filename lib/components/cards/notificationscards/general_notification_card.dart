@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:squareone_community/theme/theme_data.dart';
 
 class GeneralNotificationCard extends StatelessWidget {
   final String title;
@@ -12,10 +13,14 @@ class GeneralNotificationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        title: Text(title),
-        subtitle: Text(subtitle),
+    return ListTile(
+      title: Text(
+        title,
+        style: AppTheme.darkText(context: context, fontSize: 16, isBold: true),
+      ),
+      subtitle: Text(
+        subtitle,
+        style: AppTheme.greyText(context: context, fontSize: 12),
       ),
     );
   }

@@ -1,65 +1,54 @@
-import 'package:flutter/material.dart';
 import 'package:squareone_community/constants/app_exports.dart';
 
 class NonGeneralNotificationCard extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final String avatarUrl;
+  final String title, subtitle, avatarUrl, tagLine, brandName, bannerUrl;
 
   const NonGeneralNotificationCard({
     super.key,
     required this.title,
     required this.subtitle,
     required this.avatarUrl,
+    required this.tagLine,
+    required this.brandName,
+    required this.bannerUrl,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12.0),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 24.0,
-              backgroundColor: Colors.grey[200],
-              child: CachedNetworkImage(
-                imageUrl: avatarUrl,
-                placeholder: (context, url) =>
-                    const CircularProgressIndicator(),
-                errorWidget: (context, url, error) => const Icon(Icons.error),
-              ),
-            ),
-            const SizedBox(width: 16.0),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 4.0),
-                  Text(
-                    subtitle,
-                    style: const TextStyle(
-                      fontSize: 14.0,
-                      color: Colors.grey,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style:
+              AppTheme.darkText(context: context, isBold: true, fontSize: 16),
         ),
-      ),
+        SizedBox(
+          height: 4,
+        ),
+        Text(
+          title,
+          style: AppTheme.greyText(context: context, fontSize: 12),
+        ),
+        SizedBox(
+          height: 16,
+        ),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: CachedNetworkImage(
+            imageUrl: bannerUrl,
+            placeholder: (context, url) => CircularProgressIndicator(),
+            errorWidget: (context, url, error) => Icon(Icons.error),
+            fit: BoxFit.fill,
+            width: context.width / 2,
+            height: context.width / 2,
+          ),
+        ),
+        // SizedBox(
+        //   height: 8,
+        // ),
+        // DealTagline(tagline: tagLine),
+      ],
     );
   }
 }

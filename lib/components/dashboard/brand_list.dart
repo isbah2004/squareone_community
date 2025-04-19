@@ -18,9 +18,9 @@ class _BrandListState extends State<BrandList> {
               autoPlayCurve: Curves.linear,
               autoPlayAnimationDuration: const Duration(milliseconds: 2000),
               autoPlay: true,
-              enlargeCenterPage: false,
+              enlargeCenterPage: true,
               autoPlayInterval: const Duration(seconds: 2),
-              aspectRatio: 16 / 8,
+              aspectRatio: 2.1,
               viewportFraction: 0.23,
               scrollDirection: Axis.horizontal,
               enableInfiniteScroll: true,
@@ -37,8 +37,8 @@ class _BrandListState extends State<BrandList> {
                     );
                   },
                   child: Container(
-                    height: 55,
-                    width: 55,
+                    height: 65,
+                    width: 65,
                     decoration: BoxDecoration(
                       boxShadow: [
                         BoxShadow(

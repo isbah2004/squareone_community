@@ -4,6 +4,8 @@ import 'package:app_settings/app_settings.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:squareone_community/constants/app_exports.dart';
+import 'package:squareone_community/models/notification.dart';
+import 'package:squareone_community/services/payload_action_services.dart';
 
 class PushNotification {
   static FirebaseMessaging messaging = FirebaseMessaging.instance;
@@ -77,7 +79,31 @@ class PushNotification {
       showNotification(message!.notification);
     });
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage? message) {
-      if (message != null) {}
+      if (message != null) {
+         log(message.data.toString());
+        NotificationModel notification =
+            NotificationModel.fromJson(message.data);
+
+        // Check if the user is logged in
+        final userProvider = Provider.of<UserProvider>(
+            navigatorKey.currentContext??context,
+            listen: false);
+
+        if (userProvider.user != null) {
+          // User is logged in, handle the notification
+
+         
+          PayloadActions.onNotificationOpened(
+              notification, navigatorKey.currentContext!);
+        } else {
+          // User is not logged in, redirect to login screen
+          navigatorKey.currentState!.push(
+            MaterialPageRoute(
+              builder: (context) => LoginScreen(),
+            ),
+          );
+        }
+      }
     });
   }
 

@@ -1,6 +1,7 @@
 import 'package:squareone_community/constants/app_exports.dart';
 import 'package:squareone_community/models/event.dart';
 import 'package:squareone_community/models/notification.dart';
+import 'package:squareone_community/models/notification_result.dart';
 import 'package:squareone_community/screens/eventscreen/event_screen.dart';
 
 class NotificationProvider extends ChangeNotifier {
@@ -41,9 +42,9 @@ class NotificationProvider extends ChangeNotifier {
             );
           }
           _notifications = _notifications.reversed.toList();
-        //  for (var event in _notifications.where((event) => event.type == 'event')) {
-        //    log(event.eventId.toString());
-        //  }
+          //  for (var event in _notifications.where((event) => event.type == 'event')) {
+          //    log(event.eventId.toString());
+          //  }
         }
       } catch (e) {
         Utils.showFailureFlushbar(
@@ -81,6 +82,28 @@ class NotificationProvider extends ChangeNotifier {
     } else {}
   }
 
+  NotificationResult? getCurrentNotification({
+    required NotificationModel notification,
+    required BuildContext context,
+  }) {
+    if (notification.type == 'deal') {
+      var dealExists = _deal.any((deal) => deal.dealId == notification.dealId);
+      if (dealExists) {
+        return NotificationResult(
+          deal: _deal.firstWhere((deal) => deal.dealId == notification.dealId),
+        );
+      }
+    } else if (notification.type == 'event') {
+      var eventExists = _event.any((event) => event.id == notification.eventId);
+      if (eventExists) {
+        return NotificationResult(
+          event: _event.firstWhere((event) => event.id == notification.eventId),
+        );
+      }
+    }
+    return null;
+  }
+
   String getLogoImage(
       {required NotificationModel notification, required context}) {
     var dealExists = _deal.any((deal) => deal.dealId == notification.dealId);
@@ -96,9 +119,8 @@ class NotificationProvider extends ChangeNotifier {
       }
     } else if (notification.type == 'event') {
       if (eventExists) {
-       
         var event =
-            _event.firstWhere((event) => event.id == notification.eventId); 
+            _event.firstWhere((event) => event.id == notification.eventId);
         return event.banner;
       } else {
         return '';

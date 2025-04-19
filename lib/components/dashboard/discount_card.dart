@@ -152,37 +152,35 @@ class DealTagline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(10, 10, 20, 10),
-        child: Align(
-          alignment: Alignment.topLeft,
-          child: RichText(
-            textAlign: TextAlign.start,
-            text: TextSpan(
-              children: tagline.split(' ').map((word) {
-                final isKeyword =
-                    word.toLowerCase() == 'free' || int.tryParse(word) != null;
-                return TextSpan(
-                  text: '$word ',
-                  style: isKeyword
-                      ? AppTheme.redText(
-                          context: context,
-                          fontSize: 20,
-                          isBold: true,
-                        )
-                      : AppTheme.darkText(
-                          fontSize: 20, isBold: true, context: context),
-                  // ?    AppTheme.redText(
-                  //     fontSize: 20, isBold: true, context: context)
-                  // : AppTheme.darkText(
-                  //     fontSize: 20, isBold: true, context: context),
-                );
-              }).toList(),
-            ),
-            overflow: TextOverflow.visible,
-            softWrap: true,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(10, 10, 20, 10),
+      child: Align(
+        alignment: Alignment.topLeft,
+        child: RichText(
+          textAlign: TextAlign.start,
+          text: TextSpan(
+            children: tagline.split(' ').map((word) {
+              final isKeyword =
+                  word.toLowerCase() == 'free' || int.tryParse(word) != null;
+              return TextSpan(
+                text: '$word ',
+                style: isKeyword
+                    ? AppTheme.redText(
+                        context: context,
+                        fontSize: 20,
+                        isBold: true,
+                      )
+                    : AppTheme.darkText(
+                        fontSize: 20, isBold: true, context: context),
+                // ?    AppTheme.redText(
+                //     fontSize: 20, isBold: true, context: context)
+                // : AppTheme.darkText(
+                //     fontSize: 20, isBold: true, context: context),
+              );
+            }).toList(),
           ),
+          overflow: TextOverflow.visible,
+          softWrap: true,
         ),
       ),
     );

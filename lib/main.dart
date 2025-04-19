@@ -1,8 +1,7 @@
 import 'package:get/get.dart';
 import 'package:squareone_community/constants/app_exports.dart';
-
-@pragma('vm:entry-point')
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+@pragma('vm:entry-point')
 Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
   Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 }
